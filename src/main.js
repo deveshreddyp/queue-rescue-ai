@@ -166,13 +166,24 @@ document.addEventListener('click',e=>{
  case 'history':return history()
  case 'restore':return run(journal[i].scenario)
  case 'reset':filter='All';$('search').value='';return run(baseline)
- case 'example':return run(s,id)
+ case 'example':return sendCommand(id)
  }
 })
 $('search').oninput=renderRows
 $('desk').onclick=()=>window.scrollTo({top:0,behavior:'smooth'})
 dialog.onchange=e=>{const id=e.target.dataset.lang;if(id)$('msg'+id).textContent=draft(patient(+id),e.target.value)}
-$('ask').onsubmit=e=>{e.preventDefault();if($('command').value.trim())run(s,$('command').value.trim())}
+async function sendCommand(text){
+  if(!text)return
+  if(!voice?.sendText)return run(s,text)
+  if(pending)return notify('Please wait for the current plan.')
+  const field=$('command')
+  try{
+    $('speech').textContent='Waiting for Voqalize…'
+    await voice.sendText(text)
+    if(field.value.trim()===text)field.value=''
+  }catch{$('speech').textContent='Could not send. Stop voice and retry by typing.'}
+}
+$('ask').onsubmit=e=>{e.preventDefault();sendCommand($('command').value.trim())}
 $('language').onchange=()=>{$('prompts').innerHTML=tips[lang()].map(t=>btn('example',t,'prompt',t)).join('');$('speech').textContent=''}
 $('language').onchange()
 
@@ -185,34 +196,40 @@ function showVoice(mode=''){
   $('mic').innerHTML=icon(active?'square':'mic')
   $('mic').setAttribute('aria-label',active?'End voice command':'Start voice command')
   $('language').disabled=active
+  $('handsfree').hidden=active||!config
   $('waves').classList.toggle('active',active)
   $('provider').textContent=mode||(config?'Tap to speak · Voqalize':'Tap to speak · Browser voice')
   icons()
 }
 let callNumber=0
-async function talk(){
+async function talk(enableMic=true){
  if(active){
   callNumber++;const current=voice;voice=null;showVoice()
-  if(current?.disconnect)await current.disconnect().catch(()=>{})
+  if(current?.disconnect){
+    try{current.disconnectBot()}catch{}
+    await current.disconnect().catch(()=>{})
+  }
   else current?.abort()
   return
  }
  const token=++callNumber
- const end=(message)=>{if(token!==callNumber)return;voice=null;showVoice();if(message)$('speech').textContent=message}
+ const end=(message)=>{if(token!==callNumber)return;callNumber++;voice=null;showVoice();$('speech').textContent=message||'Voice session ended. You can still type.'}
  showVoice('Connecting…')
  $('speech').textContent='Use fictional data only. Voice may be processed remotely.'
  try{
+ await checkProvider
+ if(token!==callNumber)return
  if(config){
    const {startVoice}=await import('./voice.js')
    if(token!==callNumber)return
    revision=0
-   const client=await startVoice({config,lang:lang(),scenario:s,onPlan:p=>{
+   const client=await startVoice({config,enableMic,lang:lang(),scenario:s,onPlan:p=>{
     if(token!==callNumber)return
     if(p.revision!==revision||pending){sync();notify('The plan changed. Repeat that command.');return}
     run(p.scenario,'',p)
-   },onEnd:end,onReady:()=>{if(token===callNumber)showVoice('Listening · Voqalize')}})
+   },onEnd:end,onReady:()=>{if(token===callNumber)showVoice(enableMic?'Listening · Voqalize':'Type to talk · Voqalize')}})
    if(token!==callNumber||!active){await client.disconnect();return}
-   voice=client;sync()
+   voice=client;sync();$('speech').textContent=enableMic?'Speak or type a command.':'Mic off. Type a command or choose an example.'
  }else{
    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
    if(!Recognition)return end('Browser speech unavailable. Type or select a command below.')
@@ -224,9 +241,13 @@ async function talk(){
    rec.onend=()=>{clearTimeout(deadline);if(voice===rec)end()}
    rec.start()
  }
- }catch{end('Could not start voice. Check the microphone and connection, or type below.')}
+ }catch(e){
+   const why=/^Voqalize returned [0-9]{3}$|^Voice connection timed out$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
+   end(why+'. You can still type below.')
+ }
 }
-$('mic').onclick=talk
+$('mic').onclick=()=>talk()
+$('handsfree').onclick=()=>talk(false)
 showVoice()
-fetch('/api/health').then(r=>r.json()).then(d=>{config=d.voice;if(!active)showVoice()}).catch(()=>{})
+const checkProvider=fetch('/api/health',{signal:AbortSignal.timeout(12000)}).then(r=>r.json()).then(d=>{config=d.voice;if(!active)showVoice()}).catch(()=>{})
 run(s)

@@ -11,7 +11,7 @@ HELP = ["Try a delay in minutes, patient 14 must leave by 4 PM, or compare plans
         "ನಿಮಿಷಗಳಲ್ಲಿ ತಡ ಹೇಳಿ ಅಥವಾ ಯೋಜನೆಗಳನ್ನು ಹೋಲಿಸಿ.", "నిమిషాల్లో ఆలస్యం చెప్పండి లేదా ప్రణాళికలను పోల్చండి.", "मिनटों में देरी बताइए या योजनाओं की तुलना कीजिए।"]
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 NUM = {w:str(i) for i,w in enumerate(WORDS)}
-NUM.update(dict(thirty="30",forty="40",sixty="60",ninety="90",नब्बे="90",साठ="60",तीस="30"))
+NUM.update(dict(thirty="30",forty="40",fifty="50",sixty="60",seventy="70",eighty="80",ninety="90",नब्बे="90",साठ="60",तीस="30"))
 NUM.update({"ತೊಂಬತ್ತು":"90","ಅರವತ್ತು":"60","ಮೂವತ್ತು":"30","తొంభై":"90","అరవై":"60","ముప్పై":"30"})
 
 class Request(BaseModel):
@@ -29,6 +29,8 @@ def interpret(req):
     for word,val in NUM.items():
         if not word.isascii():
             t=t.replace(word,val)
+    # Speech recognition can spell out times, e.g. "forty-five minutes".
+    t = re.sub(r'\b([2-9]0)[ -]([1-9])\b',lambda m:str(int(m[1])+int(m[2])),t)
     def reply(action,text,patient=None):
         return dict(scenario=s.model_dump(),action=action,text=text,patient=patient)
     if not t:
@@ -72,15 +74,25 @@ def interpret(req):
         s.cover=False
     elif re.search('allow cover|enable cover|use cover',t):
         s.cover=True
-    elif re.search('balanced|balanced|balance|संतुलित|ಸಮತೋಲನ|సమతుల్య',t):
+    elif re.search('balance|संतुलित|ಸಮತೋಲನ|సమతుల్య',t):
         s.plan='balanced'
     elif re.search('same doctor|continuity|original doctor',t):
         s.plan='continuity'
     elif re.search('minimal|stable|fewest|minimum|fewer changes',t):
         s.plan='stable'
-    elif re.search('delay|late|running behind|तत्काल|देरी|देर|ತಡ|ವಿಳಂಬ|ఆలస్యం|minutes?',t):
+    elif re.search(r'delay|late|running behind|तत्काल|देरी|देर|ತಡ|ವಿಳಂಬ|ఆలస్యం|minutes?|hours?|\bhrs?\b|\bmins?\b',t):
+        if re.search(r'[-−]\s*\d|\b(?:negative|minus|half|quarter|not|cancel|or|hundred)\b|no delay|\d[.:]\d',t):
+            return reply("help",HELP[l])
+        t=re.sub(r'\b(an? )hour\b','1 hour',t)
+        mixed=re.search(r'\b(\d+)\s*(?:hours?|hrs?)\s*(?:and\s+)?(\d+)\s*min',t)
+        if mixed:
+            if int(mixed[2])>=60:
+                return reply("help",HELP[l])
+            t=t[:mixed.start()]+str(int(mixed[1])*60+int(mixed[2]))+' min'+t[mixed.end():]
+        if len(re.findall(r'\d+', t))!=1:
+            return reply("help",HELP[l])
         m=re.search(r'(?<![\d.])(\d+)\s*[- ]?(min|hour|hr|मिनट|निमिष|ನಿಮಿಷ|నిమిష|గంట|ಗಂಟೆ|घंट)',t)
-        if not m or re.search(r'-\d|\d[.:]\d|not |no delay|cancel|\d+\s*(?:hours?|hrs?)\s*(?:and )?\d',t):
+        if not m:
             return reply("help",HELP[l])
         delay=int(m[1])*(60 if m[2] in ('hour','hr','గంట','ಗಂಟೆ','घंट') else 1)
         if delay>300:
@@ -92,7 +104,7 @@ def interpret(req):
         s.protect=not bool(re.search("unlock|release|unprotect",t))
     result=schedule(s,s.plan)
     n,c=result['scheduled'],result['callbacks']
-    msg=[f"{n} visits fit. {c} need a callback.",f"{n} ಭೇಟಿಗಳು ಸಾಧ್ಯ. {c} ಜನರಿಗೆ ಕರೆ ಮಾಡಬೇಕು.",f"{n} మందికి సమయం ఉంది. {c} మందికి ఫోన్ చేయాలి.",f"{n} मुलाकातें संभव हैं। {c} लोगों को फोन करना होगा।"][l]
+    msg=[f"{n} {'visit fits' if n==1 else 'visits fit'}. {c} {'needs' if c==1 else 'need'} a callback.",f"{n} ಭೇಟಿಗಳು ಸಾಧ್ಯ. {c} ಜನರಿಗೆ ಕರೆ ಮಾಡಬೇಕು.",f"{n} మందికి సమయం ఉంది. {c} మందికి ఫోన్ చేయాలి.",f"{n} मुलाकातें संभव हैं। {c} लोगों को फोन करना होगा।"][l]
     if patient:
         r=result['rows'][patient-1]
         slot=clock(r['start']) if r['start'] is not None else '—'
@@ -105,6 +117,6 @@ def interpret(req):
         elif action=="review":
             msg+=" Review the changes and tap to apply."
         else:
-            msg=f"With a {s.delay} minute delay, "+msg
+            msg=f"With a {s.delay}-minute delay, "+msg
     return reply(action,msg,patient)
 

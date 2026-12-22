@@ -1,5 +1,7 @@
 # QueueRescue AI
 
+[Open the live recovery desk](https://queue-rescue-ai.vercel.app/)
+
 A fresh Developers Assemble project for clinic receptionists. When a doctor is late, which appointments can still fit, whose constraints break, and which changes need human agreement?
 
 This is an administrative simulation. The 18 names, schedules and availability flags are fictional. Do not enter any real patient information. No medical prioritisation, real bookings or outgoing notifications. Draft translations are illustrative.
@@ -41,7 +43,7 @@ A custom Python Brain receives text turns over an authenticated SDK WebSocket, c
 
 Create a dedicated inbound agent in the [Voqalize console](https://app.voqalize.com/). Set its brain URL to wss://YOUR-DOMAIN/api/voice. Add the agent ID as VOQALIZE_AGENT_ID and an origin-restricted publishable pk_live_ key as VOQALIZE_PUBLIC_KEY in the deployment environment, then redeploy. Allow only the precise HTTPS app origin. No secret key is needed. The SDK verifies the inbound token and agent. Use a credit cap on the provider account for public demos. Calls are subject to the function duration limit.
 
-The client labels the provider. Without configuration the microphone uses browser recognition where available. Typed commands and quick actions remain available. The browser fallback is separate from Voqalize. Microphone input may be processed by a remote speech provider. Voqalize session recording is requested off. Use only the supplied synthetic identifiers.
+Select the microphone for a spoken session or **Try Voqalize without a mic** to send typed turns and hear spoken replies. Once connected, examples and typed commands use the Voqalize data channel. Stop with the square button to return to the direct planner. The client labels the provider. Without configuration the microphone uses browser recognition where available. Typed commands and quick actions remain available. The browser fallback is separate from Voqalize. Microphone input may be processed by a remote speech provider. Voqalize session recording is requested off. Use only the supplied synthetic identifiers.
 
 ## Verify
 

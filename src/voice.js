@@ -1,27 +1,49 @@
 import {PipecatClient} from '@pipecat-ai/client-js'
-import {createVoqalizeTransport} from '@voqalize/client-transport'
+import {VoqalizeMediaManager,createVoqalizeTransport} from '@voqalize/client-transport'
 
-export async function startVoice({config,lang,scenario,onPlan,onEnd,onReady}){
+export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,onReady}){
   if (!config.key.startsWith('pk_live_')) throw Error('Missing publishable key')
-  const client=new PipecatClient({
-    transport:createVoqalizeTransport(), enableMic:true, enableCam:false,
-    callbacks:{
-      onUICommand:({command,payload})=>{if(command==='show_plan')onPlan(payload)},
-      onBotReady:onReady,onDisconnected:onEnd,
-      onError:()=>onEnd('Voice session failed. Try typing instead.')
-    }
-  })
   const response=await fetch('https://signal.voqalize.com/api/v1/sessions.connect',{
     method:'POST',headers:{Authorization:'Bearer '+config.key,'Content-Type':'application/json'},
     body:JSON.stringify({agent_id:config.agent,init:{lang,scenario},
       config:{tts:{language:lang,voice:'aurivox-1/kavya'},stt:{languages:[lang]},record:false}}),
     signal:AbortSignal.timeout(15000)
   })
-  if(!response.ok)throw Error('Voice session unavailable')
+  if(!response.ok)throw Error('Voqalize returned '+response.status)
   const params=await response.json()
   params.webrtc_request_params.headers=new Headers(params.webrtc_request_params.headers)
+  const audio=new Audio()
+  audio.autoplay=true
+  const mediaManager=new VoqalizeMediaManager()
+  const detach=mediaManager.bindOutputElement(audio)
+  function cleanup(){
+    detach()
+    audio.pause()
+    audio.srcObject=null
+  }
+  const client=new PipecatClient({
+    transport:createVoqalizeTransport({mediaManager}), enableMic, enableCam:false,
+    callbacks:{
+      onTrackStarted:(track,participant)=>{
+        if(track.kind!=='audio'||participant?.local)return
+        audio.srcObject=new MediaStream([track])
+        audio.play().catch(()=>{}) // Media manager retries on the next gesture.
+      },
+      onUICommand:({command,payload})=>{if(command==='show_plan')onPlan(payload)},
+      onBotReady:onReady,onDisconnected:()=>{cleanup();onEnd()},
+      onError:()=>{
+        onEnd('Voice session failed. Try typing instead.')
+        client.disconnect().catch(()=>{})
+      }
+    }
+  })
   try{
-    await client.connect(params)
+    let timer
+    try {
+      await Promise.race([client.connect(params),new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(Error('Voice connection timed out')),25000)
+      })])
+    } finally { clearTimeout(timer) }
     return client
-  }catch(err){await client.disconnect().catch(()=>{});throw err}
+  }catch(err){cleanup();await client.disconnect().catch(()=>{});throw err}
 }

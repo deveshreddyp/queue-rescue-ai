@@ -44,13 +44,18 @@ def test_languages(cmd,lang):
     r=interpret(Request(command=cmd,lang=lang,scenario=Scenario(delay=0)))
     assert r['scenario']['delay']==90 and r['action']=='preview'
 
-@pytest.mark.parametrize("cmd",["-30 minutes","patient 0 by 4 PM","patient 14 by 4 am","patient 14 by 4:65", "1 hour and 30 minutes late","500 minutes late","book everyone","patient 19 leave by 3 pm","delete all"])
+@pytest.mark.parametrize("cmd",["-30 minutes","patient 0 by 4 PM","patient 14 by 4 am","patient 14 by 4:65", "1 hour and 70 minutes late", "minus 45 minutes","30 or 60 minutes late","one hundred minutes","two and a half hours late","500 minutes late","book everyone","patient 19 leave by 3 pm","delete all"])
 def test_reject(cmd):
     assert interpret(Request(command=cmd))['action']=='help'
 
 @pytest.mark.parametrize("scenario",[{'delay':-1},{'delay':999},{'delay':True},{'locked':[0]},{'deadlines':{'14':350}},{'plan':'custom'},{'locked':[1,1]}])
 def test_api_reject(scenario):
     assert client.post('/api/plan',json={'scenario':scenario}).status_code==422
+
+@pytest.mark.parametrize("command,delay",[("one hour and thirty minutes late",90),("two hours 15 minutes",135),("forty-five minutes",45),("an hour late",60),("75 min",75)])
+def test_duration(command,delay):
+    result=interpret(Request(command=command,scenario=Scenario(delay=0)))
+    assert result['action']=='preview' and result['scenario']['delay']==delay
 
 def test_health(monkeypatch):
     monkeypatch.setenv('VOQALIZE_PUBLIC_KEY','sk_invalid')
