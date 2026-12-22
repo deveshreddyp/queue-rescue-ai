@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueueRescue AI · Recovery desk</title>
+<meta name="description" content="Preview a clinic delay, adjust patient constraints and compare same-day recovery plans using fictional data.">
+<link rel="icon" href="/brand.svg"></head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="/brand.svg" alt="">QueueRescue <b>AI</b></div>
+  <nav><button id="desk" class="active"><i data-lucide="panels-top-left"></i>Recovery desk</button><button data-do="messages"><i data-lucide="messages-square"></i>Drafts</button><button data-do="history"><i data-lucide="history"></i>Activity</button></nav>
+  <div class="utility"><span class="demo"><i data-lucide="flask-conical"></i>Simulation</span><button data-do="help" aria-label="Help"><i data-lucide="circle-help"></i></button><span class="avatar">DR</span></div>
+</div></header>
+<main class="wrap">
+<section class="title"><div><h1>Schedule recovery</h1><div class="sub"><i data-lucide="calendar-days"></i>Afternoon clinic <span>·</span> 12–5 PM IST <span>·</span> Synthetic data</div></div>
+<div class="actions"><button data-do="reset" class="plain" title="Reset simulation"><i data-lucide="rotate-ccw"></i>Reset</button><button data-do="settings" class="secondary"><i data-lucide="sliders-horizontal"></i>Edit scenario</button></div>
+</section>
+<div id="load" role="status">Calculating recovery plans…</div>
+<div id="workspace" hidden>
+<div id="incident"></div>
+<div id="stats"></div>
+<div class="grid">
+<section class="sheet queue">
+ <div class="queueTop"><h2>Patient queue <small>18</small></h2><button data-do="compare" class="link"><i data-lucide="chart-no-axes-column"></i>Compare plans</button></div>
+ <div class="filters"><div id="filters"></div><label class="search"><i data-lucide="search"></i><input id="search" aria-label="Find a patient" placeholder="Search queue"></label></div>
+ <div class="table"><div class="row headings"><span>Patient</span><span>Booked</span><span>Proposed</span><span>Doctor</span><span>Status</span><span></span></div><div id="rows"></div></div>
+ <div class="note">Each visit takes 15 minutes. Select a patient to see the reason or change availability.</div>
+</section>
+<aside>
+<section class="agent">
+ <div class="line"><strong><i data-lucide="audio-lines"></i>Voice assistant</strong>
+ <select id="language" aria-label="Command language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
+ <div class="voice"><svg viewBox="0 0 360 90" preserveAspectRatio="none" id="waves" aria-hidden="true"></svg><button id="mic" aria-label="Start voice command"><i data-lucide="mic"></i></button></div>
+ <div id="provider"></div><div id="speech" aria-live="polite"></div>
+ <form id="ask"><input autocomplete="off" maxlength="280" required id="command" aria-label="Queue command" placeholder="Or type a command…"><button aria-label="Run command"><i data-lucide="arrow-up"></i></button></form>
+ <div id="prompts"></div>
+</section>
+<section class="sheet plans"><div id="planList"></div>
+<button class="primary" id="review" data-do="review">Review changes <i data-lucide="arrow-right"></i></button>
+<div id="saved"></div></section>
+</aside>
+</div>
+</div>
+</main>
+<dialog><div id="modal"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script></body></html>
