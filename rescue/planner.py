@@ -143,3 +143,29 @@ def schedule(s,plan):
 def report(s):
     return {plan:schedule(s,plan) for plan in ('fifo','greedy',*PLANS)}
 
+
+
+def return_window(s):
+    """Find the latest possible return that fits everyone under this plan.
+
+    A later arrival only removes slots. Search the 21 quarter-hour boundaries
+    for the last feasible one, then compute the adjacent counterexample.
+    """
+    def check(delay):
+        return schedule(s.model_copy(update={'delay':delay}),s.plan)
+    low,high=-1,CLOSE//DURATION+1
+    while high-low>1:
+        mid=(low+high)//2
+        if check(mid*DURATION)['callbacks']:
+            high=mid
+        else:
+            low=mid
+    if low<0:
+        first=check(0)
+        return dict(latest=None,missed=first['callbacks'],next_fit=None,recovered=[])
+    t=low*DURATION
+    solution=check(t)
+    current=check(s.delay)
+    return dict(latest=t,missed=0,next_fit=check(t+DURATION)['scheduled'] if t<CLOSE else None,
+                recovered=[dict(id=r['id'],start=solution['rows'][r['id']-1]['start'])
+                           for r in current['rows'] if r['start'] is None])

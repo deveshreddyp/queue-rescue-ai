@@ -112,3 +112,24 @@ if __name__=="__main__":
         delta.append(r['balanced']['scheduled']-r['greedy']['scheduled'])
     print('scheduled vs first-fit',dict(more=sum(i>0 for i in delta),same=delta.count(0),fewer=sum(i<0 for i in delta),extra=sum(delta)))
 
+
+
+def test_return_window():
+    original=Scenario(delay=120,deadlines={'14':210})
+    response=client.post('/api/plan',json={'scenario':original.model_dump(),'command':'Can we fit everyone?'}).json()
+    assert response['action']=='window'
+    assert response['scenario']==original.model_dump()
+    assert response['window']==dict(latest=105,next_fit=17,missed=0,recovered=[{'id':5,'start':120}])
+    assert "1:45 PM" in response['text']
+
+
+def test_return_window_exhaustive():
+    from rescue.planner import return_window
+    for i,s in enumerate(list(scenarios())[:27]+[Scenario(deadlines={'1':0}),Scenario(cover=False)]):
+        s.plan=PLANS[i%3]
+        original=s.model_copy(deep=True)
+        values=[(t,schedule(s.model_copy(update={'delay':t}),s.plan)['scheduled']) for t in range(0,301,15)]
+        actual=return_window(s)
+        assert actual['latest']==max((t for t,n in values if n==18),default=None)
+        assert actual['missed']==18-max(n for _,n in values)
+        assert s==original

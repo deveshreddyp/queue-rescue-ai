@@ -13,6 +13,10 @@ This is an administrative simulation. The 18 names, schedules and availability f
 3. Try “Doctor is delayed by 120 minutes”, “Patient 14 must leave by 4 PM”, “Explain patient 14”, “Lock patient 3” or “Compare plans”. Change the cover assumption and watch the result change.
 4. Review the simulated transfers and callbacks. Apply with a click, inspect message drafts, then try “Undo” and confirm. The last 20 applied plans are kept in local storage on this device. Reset previews the starting example.
 
+## Ask for the latest safe return time
+
+Try **120 min delay**, then **Fit everyone**. With the five existing cover slots the last return time that fits 18 visits is 1:45 PM. Returning at 2 PM fits 17. The app finds the boundary by binary search because a later start can only remove slots. It checks the next slot as a counterexample and shows who regains a visit. Previewing the earlier return is optional. The receptionist still has to confirm the doctor's availability.
+
 ## Why this works
 
 The FastAPI planner solves a minimum-cost assignment of visits to non-overlapping 15-minute clinician slots using a rectangular Hungarian algorithm. Each person has a callback alternative. Forbidden times, ineligible transfers, finishing late and starting before the original booking are hard exclusions. The primary doctor returns on the next quarter hour. Cover offers five independent slots, subject to eligibility. Locks preserve time or require a callback.
@@ -57,6 +61,8 @@ npm run build
 The SDK conformance driver uses a local test issuer, a real WebSocket and text turns. It does not measure hosted recognition, audio or latency. The optimisation tests include 50 small exhaustive comparisons and 300 seeded queue scenarios. For browser checks install Playwright, serve the built dist directory alongside FastAPI on port 8100, and run CHROMIUM=/path/to/chromium node tests/browser.cjs.
 
 Run `node tests/voice.cjs` on the same local setup for the transport test. A simulated WebRTC peer receives the installed client’s messages, plays a synthetic tone and returns a test screen command. It uses simulated media and no hosted API credits.
+
+For a live check, see [the hosted call test](https://github.com/deveshreddyp/queue-rescue-ai/actions/runs/51155127233). It drives the public app with a computer-generated spoken command and checks an actual remote audio stream, a change to the simulated schedule, and a second turn. The workflow uses Playwright, eSpeak NG and FFmpeg. It consumes one Voqalize session per execution.
 
 ## Credits
 

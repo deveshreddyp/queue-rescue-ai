@@ -12,7 +12,15 @@ const fs=require('node:fs')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,
   args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
         '--use-file-for-fake-audio-capture='+wav+'%noloop']})
- const page=await browser.newPage({viewport:{width:1400,height:960}})
+ const capture=process.env.DEMO==='yes'
+ if(capture)fs.mkdirSync('capture',{recursive:true})
+ const page=await browser.newPage({viewport:{width:1400,height:960},deviceScaleFactor:capture?1.5:1})
+ const shot=async id=>{
+   if(!capture)return
+   await page.evaluate(()=>document.fonts.ready)
+   await page.screenshot({path:'capture/'+id+'.png'})
+ }
+ const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
  let stage='boot'
  // Only log fixed state labels. Never log signal headers or negotiation data.
  page.on('response',r=>{
@@ -37,11 +45,35 @@ const fs=require('node:fs')
    await page.goto('https://queue-rescue-ai.vercel.app/',{waitUntil:'domcontentloaded'})
    await page.waitForSelector('#rows .row')
    await page.waitForSelector('#handsfree')
+   await page.waitForSelector('#capacity')
+   await shot('start')
+   if(capture){
+     await page.locator('[data-do="compare"]').click()
+     await shot('before')
+     await page.click('[data-do="close"]')
+   }
    stage='WebRTC + bot-ready'
    await page.click('#mic')
    await page.waitForFunction(()=>document.querySelector('#provider').textContent.includes('Listening · Voqalize')||!!document.querySelector('#speech').textContent.match(/unavailable|returned|time[d] out|failed|ended/i),null,{timeout:45000})
    assert.match(await page.innerText('#provider'),/Listening · Voqalize/)
    console.log('Bot ready')
+   if(capture){
+     await page.waitForFunction(()=>window.testPlayer?.srcObject,null,{timeout:4500})
+     await page.evaluate(()=>{
+       const recorder=window.testAudio=new MediaRecorder(window.testPlayer.srcObject,{mimeType:'audio/webm;codecs=opus'})
+       const frames=[]
+       window.recorded=new Promise(resolve=>{
+         recorder.ondataavailable=e=>frames.push(e.data)
+         recorder.onstop=()=>{
+          const reader=new FileReader()
+          reader.onload=()=>resolve(reader.result.split(',')[1])
+          reader.readAsDataURL(new Blob(frames))
+         }
+       })
+       recorder.start()
+     })
+     await shot('listening')
+   }
    stage='synthetic speech to schedule'
    const recognized=await page.waitForFunction(()=>document.querySelector('#incident').textContent.includes('120 min'),null,{timeout:20000}).then(()=>true,()=>false)
    console.log('Audio command changed the schedule:',recognized)
@@ -60,11 +92,43 @@ const fs=require('node:fs')
      return [...stats.values()].some(s=>s.type==='inbound-rtp'&&s.kind==='audio'&&s.totalAudioEnergy>0)
    },null,{timeout:9000})
    console.log('Decoded remote audio with nonzero energy and active playback')
+   await shot('delay')
+   if(capture)await pause(5100)
+   stage='find latest return'
+   await page.click('[data-id="Fit everyone"]')
+   await page.waitForSelector('[data-do="try-window"]',{timeout:9000})
+   assert.match(await page.innerText('dialog'),/1:45 PM/)
+   console.log('Agent found the last return time that fits all visits')
+   await shot('window')
+   if(capture){
+     await pause(7000)
+     const bytes=await page.evaluate(()=>{window.testAudio.stop();return window.recorded})
+     fs.writeFileSync('capture/synthetic-reply.webm',Buffer.from(bytes,'base64'))
+   }
+   await page.click('[data-do="try-window"]')
+   await page.waitForFunction(()=>document.querySelector('#incident').textContent.includes('105 min'))
+   await shot('preview')
    stage='comparison'
    await page.click('[data-id="Compare plans"]')
    await page.waitForSelector('dialog[open]',{timeout:9000})
-   console.log('Second turn opened comparison')
+   assert.match(await page.innerText('dialog'),/105 minutes/)
+   console.log('Agent comparison used updated manual preview')
+   await shot('compare')
    await page.click('[data-do="close"]')
+   if(capture){
+     await page.click('#mic')
+     await page.fill('#command','Explain patient 14')
+     await page.press('#command','Enter')
+     await page.waitForSelector('#limit')
+     await shot('detail')
+     await page.click('[data-do="close"]')
+     await page.click('#review')
+     await shot('review')
+     await page.click('[data-do="apply"]')
+     await page.click('[data-do="messages"]')
+     await page.selectOption('[data-lang="1"]','te')
+     await shot('draft')
+   }
    stage='speech recognition'
    assert.ok(recognized)
    console.log('Hosted test passed')

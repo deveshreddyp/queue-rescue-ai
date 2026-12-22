@@ -10,11 +10,11 @@ const baseline={delay:90,cover:true,protect:false,plan:'balanced',deadlines:{14:
 const names={balanced:'Balanced',continuity:'Same doctor',stable:'Fewest changes',fifo:'Original queue',greedy:'First available'}
 const descriptions={balanced:'Limit long delays and favour arrivals',continuity:'Keep every visit with Dr Pradeep',stable:'Preserve original bookings where possible'}
 const langs={en:'English',kn:'Kannada',te:'Telugu',hi:'Hindi'}
-const tips={en:['Compare plans','120 min delay','Explain patient 14'],hi:['तुलना करें','120 मिनट देरी','मरीज 14 क्यों'],te:['పోల్చండి','120 నిమిషాలు ఆలస్యం','రోగి 14 ఎందుకు'],kn:['ಹೋಲಿಸಿ','120 ನಿಮಿಷ ತಡ','ರೋಗಿ 14 ಏಕೆ']}
+const tips={en:['Compare plans','120 min delay','Fit everyone'],hi:['तुलना करें','120 मिनट देरी','मरीज 14 क्यों'],te:['పోల్చండి','120 నిమిషాలు ఆలస్యం','రోగి 14 ఎందుకు'],kn:['ಹೋಲಿಸಿ','120 ನಿಮಿಷ ತಡ','ರೋಗಿ 14 ಏಕೆ']}
 const store='qr-desk-v1'
 let journal=[]
 try{journal=JSON.parse(localStorage.getItem(store)||'[]')}catch{}
-let s=journal[0]?.scenario||baseline,plans,cur,filter='All',pending=false,config,voice,revision=0,timer,active=false
+let s=journal[0]?.scenario||baseline,capacity,plans,cur,filter='All',pending=false,config,voice,revision=0,timer,active=false
 const saved=()=>JSON.stringify(journal[0]?.scenario)===JSON.stringify(s)
 const lang=()=>$('language').value
 function notify(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4400)}
@@ -42,6 +42,9 @@ function render(){
   $('planList').innerHTML='<div class="line"><h2>Recovery plan</h2><span class="flag '+(saved()?'ok':'')+'">'+(saved()?'Applied':'Preview')+'</span></div>'+Object.keys(descriptions).map(k=>btn('choose','<span class="radio"></span><div><b>'+names[k]+'</b><small>'+descriptions[k]+'</small></div><strong>'+plans[k].scheduled+'/18</strong>','plan '+(s.plan===k?'chosen':''),k)).join('')
   $('review').innerHTML=saved()?'View applied plan':('Review changes '+icon('arrow-right'))
   $('saved').innerHTML=journal.length?btn('undo',icon('rotate-ccw')+' Undo last plan','link'):'Changes require your approval'
+  const gap=capacity.latest===null?null:s.delay-capacity.latest
+  const summary=gap===null?'Some limits prevent a full recovery':gap>0?'Can we avoid a callback?':gap===0?'No spare time left':(-gap)+' min to spare'
+  $('capacity').innerHTML=icon('clock')+'<strong>'+summary+'</strong><span>'+(gap===null?'Review constraints':'Latest return for all 18 visits · '+clock(capacity.latest))+'</span><b>Check timing '+icon('chevron-right')+'</b>'
   renderRows();icons()
 }
 function renderRows(){
@@ -68,6 +71,19 @@ function detail(id){
 function settings(){
   modal('Edit scenario','<p>18 fictional visits, four checked in, one delayed doctor. Starts round up to 15-minute slots. Nobody moves earlier.</p><label class="field">Dr Pradeep’s delay in minutes<input type="number" id="delay" min="0" max="300" step="1" required value="'+s.delay+'"></label><label class="check"><input type="checkbox" id="cover" '+(s.cover?'checked':'')+'> Use Dr Meera’s five spare slots</label><label class="check"><input type="checkbox" id="protect" '+(s.protect?'checked':'')+'> Lock the four arrivals to their booked times</label><p>A locked patient who cannot be accommodated needs a callback. Locking keeps the time, but allows eligible transfers.</p>',btn('close','Cancel')+btn('scenario','Recalculate','primary'))
 }
+function showWindow(){
+ const limit=capacity.latest
+ const head='<p>'+names[s.plan]+' plan · Same staff, visit lengths and departure limits.</p>'
+ if(limit===null){
+  return modal('A faster return won’t be enough',head+'<div class="explain">Even starting at noon leaves '+capacity.missed+' unassigned. Check locked bookings, departure limits and cover eligibility.</div>',btn('close','Keep current plan')+btn('settings','Review scenario','primary'))
+ }
+ const diff=s.delay-limit
+ const detail=diff>0?'Dr Pradeep would need to return '+diff+' minutes earlier. Confirm availability before changing the delay.':diff===0?'There is no buffer left.':'The current plan has '+(-diff)+' minutes to spare.'
+ const compare=[['Expected return',s.delay,cur.scheduled],['Latest full schedule',limit,18],['One slot later',limit+15,capacity.next_fit]]
+ const results=compare.map(([label,t,n])=>'<div class="line case"><span>'+label+'</span><strong>'+clock(t)+'</strong><b>'+n+'/18</b></div>').join('')
+ const savedRows=capacity.recovered.map(r=>'<div class="line change"><b>#'+r.id+' '+patient(r.id).name+'</b><span>Callback → '+clock(r.start)+'</span></div>').join('')
+ modal('When can all 18 fit?',head+'<div class="explain"><b>Back by '+clock(limit)+'</b><br>'+detail+'</div>'+results+(savedRows?'<h3>Recovered in this preview</h3>'+savedRows:'')+'<p>Each visit takes 15 minutes. This check keeps the current plan and adds no staff.</p>',btn('close','Keep current plan')+(diff!==0?btn('try-window','Preview '+clock(limit),'primary'):''))
+}
 function compare(){
   modal('Compare recovery plans','<p>Same 18 visits, '+s.delay+' minutes of delay. First available uses the same cover setting as Balanced. Original queue uses Dr Pradeep alone.</p>'+
    ['fifo','greedy','balanced','continuity','stable'].map(k=>{
@@ -93,7 +109,7 @@ function history(){
   modal('Activity','<p>Last 20 applied simulations on this device. Restore any as a preview.</p>'+journal.map((e,i)=>'<div class="case"><div class="line"><b>'+esc(e.title)+'</b>'+btn('restore','Preview','link',i)+'</div><small>'+esc(new Date(e.date).toLocaleString())+'</small></div>').join('')+(journal.length?'':'<p>No plans applied yet.</p>'))
 }
 function help(){
-  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by 120 minutes','Patient 14 must leave by 4 PM','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config?'Voqalize with recording disabled':'browser speech recognition when available. Voqalize commissioning is pending')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
+  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by 120 minutes','Patient 14 must leave by 4 PM','When can we fit everyone?','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config?'Voqalize with recording disabled':'browser speech recognition when available. Voqalize commissioning is pending')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
 }
 function undo(){
   if(!journal.length)return notify('There is no applied plan to undo.')
@@ -118,7 +134,7 @@ async function run(scenario,command='',spoken=null,after=null,readBack=false){
     const data=await res.json()
     const {action,text,patient:id}=spoken||data
     if(after&&!after())return
-    close();plans=data.plans;s=data.scenario;cur=plans[s.plan]
+    close();capacity=data.window;plans=data.plans;s=data.scenario;cur=plans[s.plan]
     if(!spoken){revision++;sync()}
     $('load').hidden=true;$('workspace').hidden=false
     if(text)$('speech').textContent=text
@@ -126,6 +142,7 @@ async function run(scenario,command='',spoken=null,after=null,readBack=false){
     if(command)$('command').value=''
     render()
     if(action==='detail'||(action==='preview'&&id))detail(id)
+    else if(action==='window')showWindow()
     else if(action==='compare')compare()
     else if(action==='review')review()
     else if(action==='messages')drafts()
@@ -154,6 +171,8 @@ document.addEventListener('click',e=>{
   if(+$('limit').value===300)delete deadlines[id];else deadlines[id]=+$('limit').value
   return run({...s,deadlines,locked})
  }
+ case 'window':return showWindow()
+ case 'try-window':if(capacity.latest!==null)return run({...s,delay:capacity.latest});return
  case 'compare':return compare()
  case 'draft':return drafts(i)
  case 'messages':return drafts()

@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from voqalize.sdk import (Brain, Action, AppEvent, AppEvents, SpeechChunk, SpeechEnd,
                            SpeechStart, SessionRejected, run_session)
 from rescue.commands import Request, Language, GREET, interpret
-from rescue.planner import Scenario, LANGS, report
+from rescue.planner import Scenario, LANGS, report, return_window
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -95,5 +95,6 @@ def health():
 @app.post('/api/plan')
 def plan(req:Request):
     result=interpret(req)
-    return dict(**result,plans=report(Scenario(**result['scenario'])))
+    state=Scenario(**result['scenario'])
+    return dict(**result,plans=report(state),window=return_window(state))
 

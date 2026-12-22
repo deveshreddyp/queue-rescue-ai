@@ -3,7 +3,7 @@ import re
 import unicodedata
 from typing import Literal
 from pydantic import BaseModel, Field
-from .planner import Scenario, schedule, clock, LANGS
+from .planner import Scenario, schedule, clock, LANGS, return_window
 
 Language = Literal["en","kn","te","hi"]
 GREET = ["Tell me the delay or ask me to compare plans.", "ತಡ ಎಷ್ಟು ಎಂದು ಹೇಳಿ ಅಥವಾ ಯೋಜನೆಗಳನ್ನು ಹೋಲಿಸಿ.", "ఆలస్యం ఎంత చెప్పండి లేదా ప్రణాళికలను పోల్చండి.", "देरी बताइए या योजनाओं की तुलना कीजिए।"]
@@ -38,6 +38,15 @@ def interpret(req):
     action = "preview"
     patient = None
     m = re.search(r'(?:patient|token|रोगी|मरीज|ಪೇಷಂಟ್|ರೋಗಿ|రోగి|పేషెంట్|#|^p)\s*(?:number|no\.?|#)?\s*(\d+)',t)
+    if re.search(r'latest return|return window|when (?:must|should|does|can).*doctor.*(?:back|return)|how (?:early|soon|late).*doctor|(?:fit|save|see) (?:everyone|all)|avoid (?:the |a |all )?call[ -]?backs?|rescue (?:the )?queue',t):
+        window=return_window(s)
+        limit=window['latest']
+        if limit is None:
+            return reply("window","Even a noon start leaves a callback. Check departure limits and locked times.")
+        shift=s.delay-limit
+        extra=(f"That is {shift} minutes earlier than expected." if shift>0
+               else f"There are {-shift} minutes to spare." if shift<0 else "There is no time to spare.")
+        return reply("window",f"The doctor must be back by {clock(limit)} to fit all 18 visits. {extra}")
     if m:
         patient=int(m[1])
         if not 1<=patient<=18:
@@ -111,7 +120,7 @@ def interpret(req):
         msg=[f"Patient {patient}, {slot}. {r['reason']}",f"ರೋಗಿ {patient}, {slot}. "+msg,f"రోగి {patient}, {slot}. "+msg,f"मरीज {patient}, {slot}. "+msg][l]
     elif l==0:
         if action=="compare":
-            msg=f"With {s.delay} minutes of delay, the balanced plan fits {schedule(s,'balanced')['scheduled']} visits. Keeping the original doctor fits {schedule(s,'continuity')['scheduled']}."
+            msg=f"With the same staff, first available fits {schedule(s,'greedy')['scheduled']} visits. Balanced fits {schedule(s,'balanced')['scheduled']}. The original doctor alone fits {schedule(s,'continuity')['scheduled']}."
         elif action=="messages":
             msg="Here are the drafts. No messages have been sent."
         elif action=="review":
