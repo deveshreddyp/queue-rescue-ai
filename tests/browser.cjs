@@ -28,6 +28,13 @@ for(const width of [1400,390]){
  assert.equal(await p.inputValue('#limit'),'240')
  await click('[data-do="close"]')
  await click('#review')
+ const download=p.waitForEvent('download')
+ await click('[data-do="export"]')
+ const csv=await download
+ assert.equal(csv.suggestedFilename(),'queue-rescue-simulation.csv')
+ const rows=require('node:fs').readFileSync(await csv.path(),'utf8').trim().split('\n')
+ assert.equal(rows.length,19)
+ assert.equal(rows.filter(line=>line.includes('Callback')).length,1)
  await click('[data-do="apply"]')
  await p.reload()
  await p.waitForSelector('#rows .row')
@@ -50,7 +57,7 @@ for(const width of [1400,390]){
  await click('#mic')
  await p.waitForFunction(()=>document.querySelector('#speech').textContent.includes('type')||document.querySelector('#speech').textContent.includes('Type'))
  assert.deepEqual(errors,[])
- console.log('Passed queue, compare, delay, filters, departure, apply, reload, undo, drafts, unavailable slots, mic fallback',width)
+ console.log('Passed queue, compare, delay, filters, departure, CSV, apply, reload, undo, drafts, unavailable slots, mic fallback',width)
  await p.close()
 }
 }finally{await browser.close()}

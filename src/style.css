@@ -132,5 +132,5 @@ input{accent-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 
-#handsfree:not([hidden]){display:block;margin:7px auto 0;font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
-#handsfree[hidden]{display:none}
+#handsfree:not([hidden]),#fallback:not([hidden]){display:block;margin:7px auto 0;font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+#handsfree[hidden],#fallback[hidden]{display:none}

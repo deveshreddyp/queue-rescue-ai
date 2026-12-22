@@ -130,7 +130,7 @@ async function run(scenario,command='',spoken=null,after=null,readBack=false){
     else if(action==='review')review()
     else if(action==='messages')drafts()
     else if(action==='undo')undo()
-    if(command&&text&&readBack&&!config&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang=lang()+'-IN';speechSynthesis.speak(u)}
+    if(command&&text&&readBack&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang=lang()+'-IN';speechSynthesis.speak(u)}
   }catch{
     const msg='Could not calculate this plan. Check the connection and retry.'
     if(!plans){$('load').innerHTML=msg+' '+btn('reset','Retry')}else notify(msg)
@@ -197,14 +197,17 @@ function showVoice(mode=''){
   $('mic').setAttribute('aria-label',active?'End voice command':'Start voice command')
   $('language').disabled=active
   $('handsfree').hidden=active||!config
+  $('fallback').hidden=active||!config||!failed||!(window.SpeechRecognition||window.webkitSpeechRecognition)
   $('waves').classList.toggle('active',active)
   $('provider').textContent=mode||(config?'Tap to speak · Voqalize':'Tap to speak · Browser voice')
   icons()
 }
-let callNumber=0
-async function talk(enableMic=true){
+let callNumber=0,failed=false,attempt
+async function talk(enableMic=true,browserOnly=false){
  if(active){
-  callNumber++;const current=voice;voice=null;showVoice()
+  callNumber++;const current=voice;voice=null
+  if(!current)attempt?.abort()
+  showVoice();$('speech').textContent='Voice stopped.'
   if(current?.disconnect){
     try{current.disconnectBot()}catch{}
     await current.disconnect().catch(()=>{})
@@ -213,23 +216,27 @@ async function talk(enableMic=true){
   return
  }
  const token=++callNumber
- const end=(message)=>{if(token!==callNumber)return;callNumber++;voice=null;showVoice();$('speech').textContent=message||'Voice session ended. You can still type.'}
+ attempt=new AbortController()
+ const end=(message)=>{if(token!==callNumber)return;callNumber++;voice=null
+   if(!browserOnly&&config&&message)failed=true
+   showVoice()
+   if(message||config&&!browserOnly)$('speech').textContent=message||'Voice session ended. You can still type.'}
  showVoice('Connecting…')
  $('speech').textContent='Use fictional data only. Voice may be processed remotely.'
  try{
  await checkProvider
  if(token!==callNumber)return
- if(config){
+ if(config&&!browserOnly){
    const {startVoice}=await import('./voice.js')
    if(token!==callNumber)return
    revision=0
-   const client=await startVoice({config,enableMic,lang:lang(),scenario:s,onPlan:p=>{
+   const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,onPlan:p=>{
     if(token!==callNumber)return
     if(p.revision!==revision||pending){sync();notify('The plan changed. Repeat that command.');return}
     run(p.scenario,'',p)
    },onEnd:end,onReady:()=>{if(token===callNumber)showVoice(enableMic?'Listening · Voqalize':'Type to talk · Voqalize')}})
    if(token!==callNumber||!active){await client.disconnect();return}
-   voice=client;sync();$('speech').textContent=enableMic?'Speak or type a command.':'Mic off. Type a command or choose an example.'
+   failed=false;voice=client;sync();$('speech').textContent=enableMic?'Speak or type a command.':'Mic off. Type a command or choose an example.'
  }else{
    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
    if(!Recognition)return end('Browser speech unavailable. Type or select a command below.')
@@ -247,6 +254,7 @@ async function talk(enableMic=true){
  }
 }
 $('mic').onclick=()=>talk()
+$('fallback').onclick=()=>talk(true,true)
 $('handsfree').onclick=()=>talk(false)
 showVoice()
 const checkProvider=fetch('/api/health',{signal:AbortSignal.timeout(12000)}).then(r=>r.json()).then(d=>{config=d.voice;if(!active)showVoice()}).catch(()=>{})

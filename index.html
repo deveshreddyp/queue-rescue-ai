@@ -30,7 +30,7 @@
  <div class="line"><strong><i data-lucide="audio-lines"></i>Voice assistant</strong>
  <select id="language" aria-label="Command language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
  <div class="voice"><svg viewBox="0 0 360 90" preserveAspectRatio="none" id="waves" aria-hidden="true"></svg><button id="mic" aria-label="Start voice command"><i data-lucide="mic"></i></button></div>
- <div id="provider"></div><button type="button" id="handsfree" hidden>Try Voqalize without a mic</button><div id="speech" aria-live="polite"></div>
+ <div id="provider"></div><button type="button" id="handsfree" hidden>Try Voqalize without a mic</button><button id="fallback" type="button" hidden>Use browser speech instead</button><div id="speech" aria-live="polite"></div>
  <form id="ask"><input autocomplete="off" maxlength="280" required id="command" aria-label="Queue command" placeholder="Or type a command…"><button aria-label="Run command"><i data-lucide="arrow-up"></i></button></form>
  <div id="prompts"></div>
 </section>

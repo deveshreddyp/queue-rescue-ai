@@ -1,7 +1,7 @@
 import {PipecatClient} from '@pipecat-ai/client-js'
 import {VoqalizeMediaManager,createVoqalizeTransport} from '@voqalize/client-transport'
 
-export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,onReady}){
+export async function startVoice({config,enableMic,lang,scenario,signal,onPlan,onEnd,onReady}){
   if (!config.key.startsWith('pk_live_')) throw Error('Missing publishable key')
   // English is the hosted default. For other languages specify both legs.
   const settings=lang==='en'?{record:false}:{
@@ -11,7 +11,7 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
     method:'POST',headers:{Authorization:'Bearer '+config.key,'Content-Type':'application/json'},
     body:JSON.stringify({agent_id:config.agent,init:{lang,scenario},
       config:settings}),
-    signal:AbortSignal.timeout(15000)
+    signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])
   })
   if(!response.ok){
     const body=await response.json().catch(()=>({}))
@@ -22,6 +22,11 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
   }
   const params=await response.json()
   params.webrtc_request_params.headers=new Headers(params.webrtc_request_params.headers)
+  signal.throwIfAborted()
+  if(params.ice_config?.ice_servers&&!params.ice_config.iceServers){
+    params.ice_config.iceServers=params.ice_config.ice_servers
+  }
+  let ready=false
   const audio=new Audio()
   audio.autoplay=true
   const mediaManager=new VoqalizeMediaManager()
@@ -32,7 +37,7 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
     audio.srcObject=null
   }
   const client=new PipecatClient({
-    transport:createVoqalizeTransport({mediaManager}), enableMic, enableCam:false,
+    transport:createVoqalizeTransport({mediaManager,waitForICEGathering:true}), enableMic, enableCam:false,
     callbacks:{
       onTrackStarted:(track,participant)=>{
         if(track.kind!=='audio'||participant?.local)return
@@ -40,7 +45,8 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
         audio.play().catch(()=>{}) // Media manager retries on the next gesture.
       },
       onUICommand:({command,payload})=>{if(command==='show_plan')onPlan(payload)},
-      onBotReady:onReady,onDisconnected:()=>{cleanup();onEnd()},
+      onBotReady:()=>{ready=true;onReady()},
+      onDisconnected:()=>{cleanup();if(ready)onEnd()},
       onError:()=>{
         onEnd('Voice session failed. Try typing instead.')
         client.disconnect().catch(()=>{})
@@ -48,6 +54,7 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
     }
   })
   try{
+    signal.addEventListener('abort',()=>{client.disconnect().catch(()=>{})},{once:true})
     let timer
     try {
       await Promise.race([client.connect(params),new Promise((_,reject)=>{
@@ -55,5 +62,5 @@ export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,on
       })])
     } finally { clearTimeout(timer) }
     return client
-  }catch(err){cleanup();await client.disconnect().catch(()=>{});throw err}
+  }catch(err){cleanup();client.disconnect().catch(()=>{});throw err}
 }

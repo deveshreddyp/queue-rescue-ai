@@ -43,7 +43,7 @@ A custom Python Brain receives text turns over an authenticated SDK WebSocket, c
 
 Create a dedicated inbound agent in the [Voqalize console](https://app.voqalize.com/). Set its brain URL to wss://YOUR-DOMAIN/api/voice. Add the agent ID as VOQALIZE_AGENT_ID and an origin-restricted publishable pk_live_ key as VOQALIZE_PUBLIC_KEY in the deployment environment, then redeploy. Allow only the precise HTTPS app origin. No secret key is needed. The SDK verifies the inbound token and agent. Use a credit cap on the provider account for public demos. Calls are subject to the function duration limit.
 
-Select the microphone for a spoken session or **Try Voqalize without a mic** to send typed turns and hear spoken replies. Once connected, examples and typed commands use the Voqalize data channel. Stop with the square button to return to the direct planner. The client labels the provider. Without configuration the microphone uses browser recognition where available. Typed commands and quick actions remain available. The browser fallback is separate from Voqalize. Microphone input may be processed by a remote speech provider. Voqalize session recording is requested off. Use only the supplied synthetic identifiers.
+Select the microphone for a spoken session or **Try Voqalize without a mic** to send typed turns and hear spoken replies. Once connected, examples and typed commands use the Voqalize data channel. Stop with the square button to return to the direct planner. The client labels the provider. Without configuration the microphone uses browser recognition where available. A failed hosted session offers an explicit browser speech fallback on supported devices. Typed commands and quick actions remain available. The browser fallback is separate from Voqalize. Microphone input may be processed by a remote speech provider. Voqalize session recording is requested off. Use only the supplied synthetic identifiers.
 
 ## Verify
 
@@ -55,6 +55,8 @@ npm run build
 ```
 
 The SDK conformance driver uses a local test issuer, a real WebSocket and text turns. It does not measure hosted recognition, audio or latency. The optimisation tests include 50 small exhaustive comparisons and 300 seeded queue scenarios. For browser checks install Playwright, serve the built dist directory alongside FastAPI on port 8100, and run CHROMIUM=/path/to/chromium node tests/browser.cjs.
+
+Run `node tests/voice.cjs` on the same local setup for the transport test. A simulated WebRTC peer receives the installed client’s messages, plays a synthetic tone and returns a test screen command. It uses simulated media and no hosted API credits.
 
 ## Credits
 
