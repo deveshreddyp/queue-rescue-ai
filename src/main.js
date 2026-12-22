@@ -242,7 +242,7 @@ async function talk(enableMic=true){
    rec.start()
  }
  }catch(e){
-   const why=/^Voqalize returned [0-9]{3}$|^Voice connection timed out$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
+   const why=/^Voqalize returned [0-9]{3}|^Voice connection timed out$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
    end(why+'. You can still type below.')
  }
 }

@@ -3,13 +3,23 @@ import {VoqalizeMediaManager,createVoqalizeTransport} from '@voqalize/client-tra
 
 export async function startVoice({config,enableMic,lang,scenario,onPlan,onEnd,onReady}){
   if (!config.key.startsWith('pk_live_')) throw Error('Missing publishable key')
+  // English is the hosted default. For other languages specify both legs.
+  const settings=lang==='en'?{record:false}:{
+    tts:{language:lang,voice:'aurivox-1/aditya'},stt:{language:lang},record:false
+  }
   const response=await fetch('https://signal.voqalize.com/api/v1/sessions.connect',{
     method:'POST',headers:{Authorization:'Bearer '+config.key,'Content-Type':'application/json'},
     body:JSON.stringify({agent_id:config.agent,init:{lang,scenario},
-      config:{tts:{language:lang,voice:'aurivox-1/kavya'},stt:{languages:[lang]},record:false}}),
+      config:settings}),
     signal:AbortSignal.timeout(15000)
   })
-  if(!response.ok)throw Error('Voqalize returned '+response.status)
+  if(!response.ok){
+    const body=await response.json().catch(()=>({}))
+    const code=body.error?.code
+    const info=(body.info||body.error?.message||'').toString().replace(/(?:sk_|pk_|Bearer )[^ ]+/g,'…').slice(0,140)
+    const detail=code==='concurrency_limit'?'Another call is active. Try again shortly.':info
+    throw Error(['Voqalize returned '+response.status,code,detail].filter(Boolean).join(' · '))
+  }
   const params=await response.json()
   params.webrtc_request_params.headers=new Headers(params.webrtc_request_params.headers)
   const audio=new Audio()
