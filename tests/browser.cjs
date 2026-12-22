@@ -54,6 +54,9 @@ for(const width of [1400,390]){
  await click('[data-do="messages"]')
  await p.selectOption('[data-lang="1"]','te')
  assert.match(await p.innerText('#msg1'),/సమయం/)
+ for(const [family,text] of [['Telugu','సమయం'],['Kannada','ಭೇಟಿ'],['Devanagari','समय']]){
+  assert.ok(await p.evaluate(async([f,t])=>(await document.fonts.load('14px "Noto Sans '+f+' Variable"',t)).length>0,[family,text]))
+ }
  await click('[data-do="close"]')
  await click('[data-do="settings"]')
  await p.fill('#delay','300')

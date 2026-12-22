@@ -1,4 +1,7 @@
 import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/noto-sans-telugu'
+import '@fontsource-variable/noto-sans-kannada'
+import '@fontsource-variable/noto-sans-devanagari'
 import './style.css'
 import {createIcons,PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert} from 'lucide'
 const icons=()=>createIcons({icons:{PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert}})

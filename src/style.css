@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{font:14px 'DM Sans Variable',system-ui,sans-serif;color:#1a233b;background:#f6f7fb;--muted:#646f85;--ink:#1a233b;--edge:#e3e6ef;--accent:#5144da;--soft:#f0efff}
+:root{font:14px 'DM Sans Variable','Noto Sans Telugu Variable','Noto Sans Kannada Variable','Noto Sans Devanagari Variable',system-ui,sans-serif;color:#1a233b;background:#f6f7fb;--muted:#646f85;--ink:#1a233b;--edge:#e3e6ef;--accent:#5144da;--soft:#f0efff}
 body,h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:.15s}button:hover{color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8c88fa;outline-offset:2px}
 svg{width:17px;height:17px;stroke-width:1.85;flex-shrink:0}
 .wrap{width:min(1240px,92%);margin:auto}
