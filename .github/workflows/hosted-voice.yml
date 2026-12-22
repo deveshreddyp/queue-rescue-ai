@@ -1,0 +1,28 @@
+name: Hosted voice check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hosted-voice.yml']
+permissions:
+  contents: read
+concurrency: queuerescue-voice
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare a synthetic command and test browser
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg
+          espeak-ng -v en-us -s 138 -w input.wav "Doctor is delayed by two hours."
+          ffmpeg -loglevel error -i input.wav -af 'adelay=6000,apad=pad_dur=47' -ar 48000 -ac 1 test-command.wav
+      - name: Check the public demo with a single test call
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+        run: node tests/hosted.cjs
