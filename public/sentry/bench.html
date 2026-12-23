@@ -66,7 +66,7 @@ summary{color:var(--sea);padding-top:9px;font-size:14px;font-weight:650}
 @media(max-width:390px){.wrap{padding-inline:12px}.bar{gap:5px}.brand{font-size:16px}.tabs button{font-size:13px}.legend{font-size:11px}nav a{font-size:12px}.controls button{padding:7px}.controls{gap:4px}.controls select{font-size:15px}.eyebrow{font-size:11px}}
 </style></head>
 <body>
-<header><div class="wrap bar"><a href="./" class="brand"><i class="logo"></i>QueueRescue</a><nav><a href="./">The case</a><a href="./#words">Word test ↗</a></nav></div></header>
+<header><div class="wrap bar"><a href="./" class="brand"><i class="logo"></i>QueueRescue</a><nav><a href="./">The case</a><a href="./limits.html">NHS data</a><a href="./watch.html">Demo</a></nav></div></header>
 <main class="wrap">
 <div class="heading"><div class="eyebrow">QueueRescue &nbsp; / &nbsp; Synthetic shift</div><h1 id="title">Where do the models disagree?</h1></div>
 <div class="tabs" role="group" aria-label="Choose experiment"><button id="replayTab" aria-pressed="true">Compare traces</button><button id="liveTab" aria-pressed="false">Try a new question</button></div>
@@ -84,8 +84,8 @@ summary{color:var(--sea);padding-top:9px;font-size:14px;font-weight:650}
 <p class="sub">A match means the final action agrees with the label. Clarifying is correct on an unsupported request. A wrong call means a tool ran that the label did not ask for. All four use the same planner and final response model. Q09 hit a final confidence check after the tool ran. Times include local inference on a shared CPU.</p></div>
 </section>
 <section id="live" hidden>
-<div class="panel"><div class="eyebrow">Local inference &nbsp; / &nbsp; Word + character only</div><h2 style="margin:8px 0">Which tool would it pick?</h2>
-<p class="sub">Try fictional English requests only. Keep names, patient details and other sensitive information out. The classifier runs in this tab. It shows the recorded reply for the selected action on the same fictional shift. It makes no bookings or network requests.</p>
+<div class="panel"><div class="eyebrow">Local inference &nbsp; / &nbsp; Word + character with guard</div><h2 style="margin:8px 0">Which tool would it pick?</h2>
+<p class="sub">Try fictional English requests only. This live version adds the later guard and assumes 15 minutes. Keep names, patient details and other sensitive information out. The classifier runs in this tab. It shows the recorded reply for the selected action on the same fictional shift. It makes no bookings or network requests.</p>
 <label for="question"><b>Ask about the same shift</b></label>
 <form id="entry" autocomplete="off"><input id="question" maxlength="250" required spellcheck="false" autocapitalize="off" placeholder="Do we have any callbacks?"><button class="dark" type="submit">Classify</button></form>
 <div id="samples" class="row"></div><div id="answer" aria-live="polite"></div>
@@ -93,7 +93,7 @@ summary{color:var(--sea);padding-top:9px;font-size:14px;font-weight:650}
 <footer>QueueRescue &nbsp;·&nbsp; <a href="./#traces">Original Sentry traces</a> &nbsp;·&nbsp; <a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab">Code and data ↗</a></footer>
 </main>
 <script src="bench.js"></script>
-<script src="queue-router.js"></script>
+<script src="queue-router.js"></script><script src="guard.js"></script>
 <script>
 'use strict';
 (() => {
@@ -214,12 +214,12 @@ const input=$('question'),answer=$('answer');
 function classify(){
   const text=input.value.trim();answer.replaceChildren();
   if(!text){input.focus();return}
-  const {label,reason,scores}=QueueRouter.explain(text);
+  const {label,reason,scores}=safeChoice(text,15);
   add(answer,'div','Predicted action','eyebrow');
   add(answer,'strong',names[label]+' · '+label);
   const example=cases.find(c=>(c.runs.ridge.tool||'clarify')===label);
   add(answer,'p','Recorded reply for this action on the fixed shift · '+example.direct);
-  const reasons={policy:'An unsupported phrase triggered the policy check.',low_margin:'The best score was below 0.22 or the margin was below 0.10.',classifier:'The highest score cleared both thresholds.'};
+  const reasons={read_only:'The desk cannot edit records.',unclear_intent:'Please specify the action.',policy:'An unsupported phrase triggered the policy check.',low_margin:'The best score was below 0.22 or the margin was below 0.10.',classifier:'The highest score cleared both thresholds.'};
   add(answer,'p',reasons[reason],'sub');
   const scale=Math.max(.001,...Object.values(scores).map(Math.abs));
   for(const [key,score] of Object.entries(scores)){

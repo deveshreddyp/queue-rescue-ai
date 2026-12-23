@@ -1,5 +1,28 @@
 # QueueRescue · Who asked for a later slot?
 
+[Watch the updated walkthrough](https://queue-rescue-ai.vercel.app/sentry/watch.html) · [Explore NHS durations](https://queue-rescue-ai.vercel.app/sentry/limits.html) · [Replay all five mistakes](https://queue-rescue-ai.vercel.app/sentry/limits.html#audit)
+
+## What happens at minute 16?
+
+The demo proposes one 15-minute block. In [NHS England’s March 2026 general practice release](https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/march-2026), 7,253,552 of 20,719,661 attended appointments with known durations exceeded 15 minutes (35.01%). The source also lists 9,659,112 unknown or data-quality records. Actual durations reflect recording practices. They cannot tell us the required time for an individual. See the [methodology](https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/appointments-in-general-practice-supporting-information).
+
+[The aggregate](results/duration.json) sums appointment counts in seven bands by day across sub-ICB locations for March 2026 only. Thresholds coincide with band edges. No interpolation or patient records. Contains NHS England data licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). All QueueRescue visits and test prompts remain fictional.
+
+The [new rule](guard.py) checks the supplied duration separately. If it is unknown or longer than the available block, a cover request goes to review. Queue counts remain available. The live browser tests one fixed scenario. This is a simulation, with no scheduling write access.
+
+The policy also requires action-specific wording and rejects record changes. On the same 80 prompts used to identify the failures, the [local SDK replay](results/guard.json.gz) went from 69 to 73 matches and five to zero wrong calls. Requests unnecessarily deferred went from six to seven. Q56 lost an automatic response. The original blind result remains 68/80. These 80 extra local traces are excluded from the 337 Sentry Cloud runs.
+
+With the original requirements installed, run the following in this folder. The second command downloads the official archive and verifies its digest before recomputing the totals. Omit that command to work offline.
+
+```sh
+python bounds.py
+python bounds.py --fetch
+python guard.py local-guard.json.gz
+python export_guard.py
+```
+
+The [new video](../public/sentry/demo.mp4) includes AI narration and captions. The earlier walkthrough below covers the original case only.
+
 [Compare four routing policies](https://queue-rescue-ai.vercel.app/sentry/bench.html#Q16) · [Try your own wording](https://queue-rescue-ai.vercel.app/sentry/bench.html#try) · [Replay the HTTP pairs](https://queue-rescue-ai.vercel.app/sentry/#host) · [DEV post](https://dev.to/pusalapati_devesh_reddy/my-agent-found-a-1230-slot-sentry-showed-why-it-asked-for-a-later-one-n80)
 
 **Start with Q16.** The receptionist asks if anyone is still waiting for a slot. Two agents return 1:00 PM. Two report that one visit still needs a callback. The same planner produced every answer. In [Q09](https://queue-rescue-ai.vercel.app/sentry/bench.html#Q09), three agents call the right tool but still fail the final response check.
@@ -46,7 +69,7 @@ python compare_repeats.py ../qr-models repeats-local.json
 python positions.py ../qr-models order-local.json
 ```
 
-[Model revisions, checksums and prompts](networks.py) are pinned. To regenerate the client classifier run `python export_browser.py` here and compare its output with [queue-router.js](../public/sentry/queue-router.js). The browser uses JavaScript lowercasing for English. The benchmark uses Python case folding. They agreed on all 80 test questions.
+[Model revisions, checksums and prompts](networks.py) are pinned. To regenerate the client classifier run `python export_browser.py` here and compare its output with [queue-router.js](../public/sentry/queue-router.js). The browser uses JavaScript lowercasing for English. The benchmark uses Python case folding. The original classifiers agreed on all 80 test questions. The updated live view now also uses guard.js, checked against the follow-up Python policy on all 80.
 
 The optional network test `python hosted.py live-local.json.gz` calls the deployed public simulator 12 times. Both hosted.py and compare.py send spans to Sentry only with `--send` and a public project DSN set privately in `SENTRY_DSN`. The custom ingestion check is pinned to sentry-sdk 3.1.0. Use only the fixed fictional inputs when sending. Do not add real patient data or credentials.
 
