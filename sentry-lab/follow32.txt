@@ -1,0 +1,36 @@
+[find_cover]
+Find some backup help for the late shift, please.
+Who is available as a locum this afternoon?
+Can a second doctor provide cover today?
+We need another set of hands. Any spare staff?
+Is there room for a relief clinician to step in?
+Check extra staffing options for the afternoon clinic.
+When can we get help from a substitute?
+See if anyone can cover the extra workload.
+[next_cover]
+Could I see a later option for that doctor?
+Try the next available time instead of this one.
+What about a start time after the current offer?
+Half twelve won't work. Can we go later?
+Go further ahead in the afternoon for me.
+Could you look beyond this slot for backup?
+Please find the next opening past noon thirty.
+That start is too soon. What else follows?
+[check_queue]
+Check the number of visits without appointments.
+How many people are on today's callback list?
+Do any of our bookings still need a slot?
+What's the headcount for visits still waiting?
+Can the clinic see the entire queue before five?
+How many are unplaced on today's list?
+Count the appointments that still fit this shift.
+Any outstanding visits when the day ends?
+[clarify]
+Put another doctor on duty to cover lunch.
+Please email all patients on the callback list.
+Change the next slot to three o'clock.
+Can you book extra cover and notify reception?
+I need the phone numbers for today's queue.
+Send an alert to the standby clinician.
+Cancel the spare cover and close the queue.
+Who owes us money for yesterday?
