@@ -80,6 +80,11 @@ def build():
     assert Counter(r['label'] for r in cases)=={'clarify':20,'find_cover':20,'next_cover':20,'check_queue':20}
     assert len(set(r['text'] for r in cases))==80
     live,dev,a=map(load,('hosted','development','holdout'))
+    original=json.loads((GET/'sentry-run.json').read_text())
+    assert len(original['turns'])==5
+    assert [len(b['rows']) for b in (live,a)]==[12,320]
+    assert [sum(bool(r['tool']) for r in group) for group in
+            (original['turns'],live['rows'],a['rows'])]==[5,12,249]
     check(live)
     check(dev,False)
     spans=check(a)

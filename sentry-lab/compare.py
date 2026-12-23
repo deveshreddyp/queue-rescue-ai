@@ -134,7 +134,7 @@ def run(models,path,dev,send):
     for k in KEYS:
         r=[x for x in rows if x['key']==k]
         print(k,Counter('match' if x['prediction']==x['expected'] else
-            ('abstention' if x['prediction']=='clarify' else 'wrong_tool') for x in r))
+            ('abstention' if not x['tool'] else 'wrong_tool' if x['tool']!=x['expected'] else 'blocked_correct_tool') for x in r))
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
