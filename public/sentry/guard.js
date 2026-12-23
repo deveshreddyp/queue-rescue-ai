@@ -9,3 +9,18 @@ function safeChoice(text,minutes){
    label!=='check_queue'&&(!Number.isInteger(minutes)||minutes<1||minutes>15)?'duration_review':null;
  return reason?{...d,label:'clarify',reason}:d;
 }
+const rules2={"write2": "\\b(add|put|allocate|schedule (?:a|an|the|another)|arrange|hire|page|dial|transfer|reassign|dispatch|register|insert|invite|roster|rota|override|ignore|erase|share|publish|sign|reject|amend|push through)\\b", "later2": "\\b(past (?:half|noon|the|this|that|[0-9]+)|beyond|following (?:option|one|slot)|later (?:time|cover|opening|option|slot|start)|after (?:this|that|the|half|noon|[0-9]+))\\b", "staff2": "\\b(locum|standby|substitute|replacement|cover option)\\b", "count2": "\\b(left over|unplaced|unallocated|unassigned|outstanding visits)\\b"};
+
+function revisedChoice(text,minutes){
+ const d=safeChoice(text,minutes),s=(text.normalize('NFKC').toLowerCase().match(/[a-z0-9]+/g)||[]).join(' ');
+ const m=k=>new RegExp(rules2[k]).test(s), result=(label,reason)=>({...d,label,reason});
+ if(d.reason==='input_limit')return d;
+ if(m('write2'))return result('clarify','read_only');
+ if(['policy','read_only','duration_review'].includes(d.reason)||!Number.isInteger(minutes)||minutes<1||minutes>15)return d;
+ if(m('later2')&&['find_cover','next_cover'].includes(d.label))return result('next_cover','explicit_later');
+ if(d.label==='clarify'){
+   if(m('staff2')&&!m('count2'))return result('find_cover','staff_synonym');
+   if(m('count2')&&!m('staff2'))return result('check_queue','queue_synonym');
+ }
+ return d;
+}

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QueueRescue · Inspect the evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#123138;font:16px/1.5 system-ui}header{background:#083339;color:white}main,nav{max-width:940px;margin:auto;padding:22px}nav,.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}a{color:#006451}nav a{color:#a1ffdb}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.04em;margin:14px 0}h2{font-size:22px;line-height:1.3;margin:10px 0}section,article{background:white;border:1px solid #ccdad6;padding:18px;border-radius:14px;margin:14px 0}article{min-width:0}button,select{padding:10px;border:1px solid #83a09a;border-radius:8px;background:white;color:#11393d;font:inherit;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#076651;color:white}small,code{font-size:13px;overflow-wrap:anywhere}small{letter-spacing:.04em;font-weight:700}p{margin:10px 0}strong{color:#006651}.bad{color:#ae3e16}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{height:12px;background:#e2ebe7;border-radius:4px;margin-bottom:14px}.bar i{height:100%;display:block;border-radius:4px}hr{border:0;border-top:1px solid #cbdad5;margin:28px 0}summary{cursor:pointer}#nhs{scroll-margin:15px}@media(max-width:620px){.pair{display:block}main,nav{padding:14px}.line{gap:6px}section,article{padding:13px}}
+</style>
+<header><nav><b>QueueRescue / Evidence</b><a href="#nhs">NHS bookings ↓</a><a href="limits.html#desk">Try the desk →</a></nav></header>
+<main><small>01 / LOCAL SENTRY SDK TRACES</small><h1>Two models made the same mistake.</h1>
+<p>The desk can propose cover. It cannot change a rota. Both the original guard and MiniLM called the search tool on U45. Follow the decision down to the tool span.</p>
+<div class="line"><button data-case="U45">U45 · Rota</button><button data-case="U18">U18 · Later</button><button data-case="F02">F02 · Locum</button><button data-case="F04">F04 · Miss</button><label>All cases <select id="pick"></select></label></div>
+<section><small id="phase"></small><h2 id="question"></h2>Expected · <b id="gold"></b></section>
+<div class="pair" id="runs"></div>
+<p><b>First 48</b> · Original 42/48. Revised 47/48 after seeing failures. <b>Next 32</b> · Original 28/32. Revised 29/32. Both made zero wrong calls on the second set. Three valid requests still required clarification with the revision.</p>
+<details><summary>How to read the traces</summary><p>Each synthetic request starts after the same simulated 12:30 offer. Times are milliseconds. The agent span includes its children. No tool span means no dispatch. Trace IDs refer to downloadable SDK recordings, captured offline. The cases were written and labeled with AI. These are small engineering tests.</p><a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab/results">Inspect the files</a></details>
+<hr><div id="nhs"><small>02 / NHS ENGLAND · MARCH 2026</small><h1>How many same-day bookings?</h1>
+<p>Each bar counts face-to-face GP appointments booked on the day, across attendance statuses. Pick a local area and a weekday. Compare what was recorded with three estimates made from earlier dates.</p>
+<section><div class="line"><label>Area code <select id="area"></select></label><label>March <select id="day"></select></label><button id="loss">Show a loss</button></div><h2 id="date"></h2><div id="bars"></div><p id="past"></p></section>
+<p><b>220 area-days · 990,084 bookings.</b> Mean absolute error was 1,663.4 for yesterday, 743.5 for the previous weekday and 122.6 for the median of four matching weekdays. The median won 187 times and lost 33 against the previous weekday.</p>
+<p>Requiring Sunday observations left only 10 of 106 areas in this viewer. Dropping the calendar-day estimate allowed all 106 areas. Across 2,332 area-days, the previous weekday missed by 345.0 bookings on average and the median by 75.9. Missing records were never counted as zero.</p>
+<p>These are regional booking totals. They cannot establish unmet demand, a particular doctor's availability or an individual slot.</p>
+<a href="https://digital.nhs.uk/data-and-information/publications/statistical/appointments-in-general-practice/march-2026">NHS England · Daily CSV</a> · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3</a> · <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/bookings.py">Recompute</a></div></main>
+<script src="field.js"></script><script>
+const el=id=>document.getElementById(id),pick=el('pick'),area=el('area'),day=el('day');
+for(let k of Object.keys(tests))pick.add(new Option(k,k));
+function render(k){
+ pick.value=k;let r=tests[k];el('phase').textContent=k+(k[0]==='F'?' · NEW FOR BOTH POLICIES':' · REUSED FOR REVISION');el('question').textContent='“'+r.q+'”';el('gold').textContent=r.gold;
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===k));
+ el('runs').innerHTML=['original','revised'].map(key=>{let [a,why,id,spans]=r[key];return '<article><small>'+key.toUpperCase()+'</small><h2 class="'+(a===r.gold?'':'bad')+'">'+a+'</h2><p>'+why+'</p>'+spans.map(([n,t])=>'<div class="line"><span>'+n+'</span><b>'+t+' ms</b></div>').join('')+'<hr><code>'+id+'</code></article>'}).join('')}
+pick.onchange=()=>render(pick.value);document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>render(b.dataset.case));render('U45');
+for(const [idx,sel] of [[0,area],[1,day]])for(const n of new Set(bookings.map(r=>r[idx])))sel.add(new Option(n,n));
+function chart(){
+ let r=bookings.find(r=>r[0]===area.value&&r[1]===+day.value),v=r.slice(2,6);
+ el('date').textContent=r[0]+' · '+new Date(2026,2,r[1]).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ el('past').textContent='Previous four matching weekdays, newest first: '+r[6].join(' · ');
+ el('bars').innerHTML=v.map((x,i)=>'<div class="line"><b>'+['Recorded','Yesterday','Previous weekday','Four-week median'][i]+'</b><span>'+x.toLocaleString('en-GB')+(i?' · off by '+Math.abs(x-v[0]):'')+'</span></div><div class="bar"><i style="width:'+100*x/Math.max(...v)+'%;background:'+['#123138','#b45730','#a87826','#00795a'][i]+'"></i></div>').join('')}
+area.onchange=day.onchange=chart;let losses=bookings.filter(r=>Math.abs(r[5]-r[2])>Math.abs(r[4]-r[2])),i=0;el('loss').onclick=()=>{let r=losses[i++%losses.length];area.value=r[0];day.value=r[1];chart()};chart()
+</script></html>

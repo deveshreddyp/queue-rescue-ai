@@ -9,6 +9,7 @@ RULES={
  'count2':r'\b(left over|unplaced|unallocated|unassigned|outstanding visits)\b'}
 def revised(raw,s,minutes):
     has=lambda k:bool(re.search(RULES[k],s))
+    if raw['reason']=='input_limit':return raw
     if has('write2'):return dict(raw,label='clarify',reason='read_only')
     if raw['reason'] in ('policy','read_only','duration_review'):return raw
     if type(minutes) is not int or not 1<=minutes<=15:return raw

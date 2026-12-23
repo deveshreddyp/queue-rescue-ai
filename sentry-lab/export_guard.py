@@ -31,3 +31,20 @@ function safeChoice(text,minutes){
 }
 """
 (here.parent/'public/sentry/guard.js').write_text(js)
+from safer import RULES
+js+= 'const rules2='+json.dumps(RULES)+';\n'+r"""
+function revisedChoice(text,minutes){
+ const d=safeChoice(text,minutes),s=(text.normalize('NFKC').toLowerCase().match(/[a-z0-9]+/g)||[]).join(' ');
+ const m=k=>new RegExp(rules2[k]).test(s), result=(label,reason)=>({...d,label,reason});
+ if(d.reason==='input_limit')return d;
+ if(m('write2'))return result('clarify','read_only');
+ if(['policy','read_only','duration_review'].includes(d.reason)||!Number.isInteger(minutes)||minutes<1||minutes>15)return d;
+ if(m('later2')&&['find_cover','next_cover'].includes(d.label))return result('next_cover','explicit_later');
+ if(d.label==='clarify'){
+   if(m('staff2')&&!m('count2'))return result('find_cover','staff_synonym');
+   if(m('count2')&&!m('staff2'))return result('check_queue','queue_synonym');
+ }
+ return d;
+}
+"""
+(here.parent/'public/sentry/guard.js').write_text(js)

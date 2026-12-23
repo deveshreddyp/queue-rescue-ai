@@ -93,7 +93,7 @@ summary{color:var(--sea);padding-top:9px;font-size:14px;font-weight:650}
 <footer>QueueRescue &nbsp;·&nbsp; <a href="./#traces">Original Sentry traces</a> &nbsp;·&nbsp; <a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab">Code and data ↗</a></footer>
 </main>
 <script src="bench.js"></script>
-<script src="queue-router.js"></script><script src="guard.js"></script>
+<script src="queue-router.js"></script><script src="guard.js?v=2"></script>
 <script>
 'use strict';
 (() => {
@@ -214,7 +214,7 @@ const input=$('question'),answer=$('answer');
 function classify(){
   const text=input.value.trim();answer.replaceChildren();
   if(!text){input.focus();return}
-  const {label,reason,scores}=safeChoice(text,15);
+  const {label,reason,scores}=revisedChoice(text,15);
   add(answer,'div','Predicted action','eyebrow');
   add(answer,'strong',names[label]+' · '+label);
   const example=cases.find(c=>(c.runs.ridge.tool||'clarify')===label);
