@@ -3,8 +3,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#143439;background:#f3f6f4;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}nav,main{max-width:1040px;margin:auto;padding:20px 24px}header{background:#092d33;color:white}nav,.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px}a{color:#036456;text-underline-offset:3px}nav a{color:#acefd7}h1,h2,h3,p{margin:0 0 12px}h1,h2{font-size:clamp(28px,4vw,44px);line-height:1.13;letter-spacing:-.04em;max-width:820px}h3{font-size:21px;line-height:1.26}small,.tag{font-size:13px;color:#476365}small{letter-spacing:.07em;font-weight:750;text-transform:uppercase}b{font-weight:720}.accent{color:#046653}.warn{color:#a33d17}main>p{max-width:820px}section{margin:12px 0 36px;scroll-margin-top:12px}article,.card{background:white;border:1px solid #cddcd8;padding:20px;border-radius:16px;min-width:0}article{margin:12px 0}button,select,textarea{border:1px solid #729c93;border-radius:9px;padding:10px 13px;background:white;color:#103c39;font:inherit;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:#fff;background:#046653}textarea{display:block;width:100%;resize:vertical;margin:6px 0 10px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f09845}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.num{font-size:26px;line-height:1.25;display:block;margin:6px 0}.track{background:#e7efec;border-radius:6px;display:flex;overflow:hidden;height:11px;margin:6px 0 12px}.track i{height:100%;display:block;min-width:1px}code{font-size:.88em;overflow-wrap:anywhere}summary{cursor:pointer;color:#006553;font-weight:650}details{margin-top:12px}strong{color:#006753}.pill{display:inline-block;border-radius:6px;padding:3px 9px;background:#e4f4ef;color:#006048;font-weight:700}.pill.bad{background:#fee8dc;color:#973900}.hint{background:#e6efee;padding:13px;border-radius:8px}.line{border-bottom:1px solid #d4dedb;margin-bottom:24px}.compact{justify-content:flex-start;margin:10px 0}#total{font-weight:700}#req{font-size:20px;line-height:1.4;margin:10px 0 12px}.card .tag{overflow-wrap:anywhere}details p{margin-top:10px}label{font-weight:600}.steps{display:flex;gap:12px;flex-wrap:wrap}#decision{margin:12px 0}#case{scroll-margin-top:10px}footer{padding:14px 0 30px;border-top:1px solid #cddcd8}.trace{display:block;margin-top:10px}button{touch-action:manipulation}main,article,.card{overflow-wrap:anywhere}
 @media(max-width:680px){main,nav{padding:16px}.pair,.tiles{grid-template-columns:1fr;gap:10px}.card,article{padding:14px}.num{font-size:23px}.tileline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{padding:9px 11px}#req{font-size:18px}}
-</style></head><body>
-<header><nav><b>QueueRescue / Trace dashboard</b><div class="steps"><a href="stress.html">Break it</a><a href="#trial">600 tests</a><a href="#desk">Live desk</a><a href="watch.html">Watch</a></div></nav></header>
+#live .card:last-child{background:#e3f5ec;border-color:#62a789}#confirm button:last-child{color:#933414;border-color:#ac6c53}#confirm button:last-child:hover{color:white;background:#933414}#answer{min-height:52px}</style></head><body>
+<header><nav><b>QueueRescue / Trace dashboard</b><div class="steps"><a href="stress.html">Break it</a><a href="judge.html">Five questions</a><a href="#trial">600 tests</a><a href="#desk">Live desk</a><a href="watch.html">Watch</a></div></nav></header>
 <main>
 <section id="boundary"><small>01 · Sentry Cloud / recorded synthetic runs</small>
 <h1><span id="count">83 input tokens each.</span><br><span id="headline">Two different decisions.</span></h1>
@@ -15,7 +15,7 @@
 <div class="line"></div>
 <section id="trial"><small>02 · Offline Sentry SDK / 1,800 recorded runs</small>
 <h2>The higher-scoring version failed our release test.</h2>
-<p>Three policies saw the same 200 requests, each in three forms. V3 got more right but called the wrong tool 46 times against v2’s 36. The <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/957f580e22310c29c9b9db20d5b386c67c50481e/sentry-lab/locked.md">rule fixed before scoring</a> kept v2 on the desk.</p>
+<p>Three policies saw the same 200 requests, each in three forms. V3 got more right but called the wrong tool 46 times against v2’s 36. The <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/957f580e22310c29c9b9db20d5b386c67c50481e/sentry-lab/locked.md">rule fixed before scoring</a> kept v2 for that round. <a href="judge.html#R060">See how v4 did on 159 new requests.</a></p>
 <div class="flex compact" id="filters"></div><div class="tag">Green = correct · Orange = wrong call · Grey = valid request deferred</div>
 <div class="tiles" id="scores" aria-live="polite"></div>
 <article id="case"><div class="flex"><label>Request <select id="pick"></select></label><div class="steps"><button id="prev">Previous</button><button id="next">Next</button></div></div>
@@ -26,15 +26,15 @@
 <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/results/trial600.json.gz">Download traces</a> · <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/trial600.md">Test design</a></details>
 </section>
 <div class="line"></div>
-<section id="desk"><small>03 · Live inference on your device / v2</small><h2>Give the note its own field.</h2>
-<p>See how the same words change routing. The new desk passes only the request to the classifier. Across 200 paired replays, wrong calls fell from 17 to 6. Three previously correct answers became wrong calls. No automatic text splitting. Try fictional English only. Text stays on this device.</p>
+<section id="desk"><small>03 · Live inference on your device / v4</small><h2>Give the note its own field.</h2>
+<p>Does “later” refer to the appointment or to lunch? Compare v2 with and without the note. V4 sees only the request and gets <a href="judge.html">136 of 159 fresh cases right</a>. Use fictional English only. Your text stays in this tab.</p>
 <article><label for="note">Handoff note · background only</label><textarea id="note" rows="2" maxlength="180">We were discussing a later start.</textarea>
 <label for="ask">Current request</label><textarea id="ask" rows="2" maxlength="230">Can I get today's headcount split by status?</textarea>
-<div class="flex compact"><button id="demo">Reset example</button><button id="clear">Clear note</button></div>
-<div id="live" class="pair" aria-live="polite"></div>
-<p id="decision">Confirm the intended read-only check before viewing the simulated result.</p>
+<div class="flex compact"><button id="demo">Headcount</button><button id="lunch">Lunch note</button><button id="recovery">V4 recovery</button><button id="regress">V4 mistake</button><button id="clear">Clear note</button></div>
+<div id="live" class="tiles" aria-live="polite"></div>
+<p id="decision"><b>Which check did you intend?</b> Choose one to reveal its simulated result, or decline all three.</p>
 <div class="flex compact" id="confirm"></div><p class="hint" id="answer" aria-live="polite">No check selected. No booking changes are possible.</p>
-<div class="tag">Fixed 18-visit scenario · Previous proposal 12:30 PM · Assumes a 15-minute visit. <a href="limits.html#desk">Change the duration</a></div></article>
-<p>Separate fields remove the effect of the note by construction. They cannot fix a misspelled or ambiguous request. Confirming the check is a human decision and earns no credit in the test scores.</p></section>
+<div class="tag">Fixed 18-visit scenario · Previous proposal 12:30 PM · Assumes a 15-minute visit. <a href="limits.html#desk">Earlier duration experiment</a></div></article>
+<p>All six wrong v4 calls were requests the desk should have declined. <a href="judge.html#R106">Inspect one in Sentry.</a> The score measures the first decision, before a human can correct it.</p></section>
 <footer><div class="steps"><a href="./#host">Hosted API comparison</a><a href="field.html#nhs">NHS booking data</a><a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab">Code &amp; methods</a></div></footer>
-</main><script src="boundary.js"></script><script src="trial.js"></script><script src="queue-router.js"></script><script src="guard.js?v=2"></script><script src="report.js"></script></body></html>
+</main><script src="boundary.js"></script><script src="trial.js"></script><script src="queue-router.js"></script><script src="guard.js?v=2"></script><script src="model4.js"></script><script src="report.js?v=4"></script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Can you beat the desk? · QueueRescue</title>
+<meta name="description" content="Try five synthetic scheduling requests, then compare your choices with two versions of QueueRescue. No login.">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#103039;--dark:#082f38;--green:#06745d;--rust:#a73b19;--muted:#476369;--rule:#ceddd9;--mint:#e8f4ef}
+body{margin:0;font:16px/1.47 system-ui,sans-serif;color:var(--ink);background:#f5f7f4;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white}
+nav,main{max-width:984px;margin:auto;padding:16px 24px}nav,.row,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav,.row{justify-content:space-between}nav b{font-size:20px;letter-spacing:-.04em}nav a{color:#afeede}a{color:#005f52;text-underline-offset:4px}
+main{padding-bottom:48px;margin-top:10px}h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.09;letter-spacing:-.055em;margin:3px 0 8px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}p{max-width:830px}
+.over{font-size:12px;letter-spacing:.09em;font-weight:760;color:var(--green);text-transform:uppercase}
+.note{color:var(--muted);font-size:14px}
+button,select{font:inherit;color:var(--ink);border:1px solid #9ab5ae;border-radius:9px;background:white;font-weight:650;cursor:pointer;padding:10px 14px;max-width:100%}
+button:hover,button[aria-pressed=true],.go{background:var(--dark);color:white;border-color:var(--dark)}
+.go:hover{background:var(--green)}:focus-visible{outline:3px solid #5173dc;outline-offset:3px}
+.switch{display:flex;gap:7px;margin:20px 0 12px}
+.switch button{flex:1;max-width:204px}
+.box{border-radius:16px;border:1px solid var(--rule);background:#fff;padding:20px;margin-top:12px}
+#board{border-top:4px solid var(--green)}
+.progress{display:flex;gap:6px;min-width:100px;flex:1;max-width:330px}
+.progress i{flex:1;height:7px;border-radius:4px;background:#d9e5e1}
+.progress .match{background:var(--green)}.progress .miss{background:var(--rust)}.progress .active{outline:2px solid var(--ink);outline-offset:1px}
+#context{padding:11px 14px;margin:17px 0;border-left:3px solid #98b4ad;background:#f3f6f5;color:var(--muted);font-size:15px;border-radius:0 8px 8px 0}
+blockquote{font-size:clamp(21px,3vw,29px);font-weight:690;letter-spacing:-.032em;line-height:1.23;margin:4px 0 18px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{text-align:left;padding:13px 15px}
+.grid small{display:block;font-weight:450;font-size:14px;margin-top:2px}
+#judgments{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0}
+.vote{border-radius:9px;padding:12px;background:var(--mint);min-width:0}.vote.diff{background:#fff0e8}
+.vote b{display:block;margin:4px 0;font-size:16px}.vote.diff .over{color:var(--rust)}
+#answer{margin:8px 0}.trace{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+code{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}
+details p{margin-top:6px}#results{margin:18px 0 0}
+#scores{margin:13px 0}.count{display:block;font-size:26px;letter-spacing:-.04em;line-height:1.2}
+footer{padding:16px 0}footer a{margin-right:16px}#controls label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#summary{margin-top:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--rule)}th:first-child{text-align:left}thead th{color:var(--muted);font-weight:600}tbody tr:last-child{background:var(--mint);font-weight:700}#traceList div{margin-top:8px;border-left:3px solid var(--rule);padding-left:10px}#traceList code{display:block}#overall a{font-weight:660}#overall .note{max-width:100%}#excluded{background:#fff0e8;color:var(--rust);border-radius:8px;padding:11px;margin:12px 0}
+@media(max-width:470px){table{font-size:14px}th,td{padding:7px 4px}td:nth-child(2){white-space:nowrap}#controls label{width:100%;flex-wrap:nowrap}#filter{min-width:0;flex:1}#controls .tools{display:grid;grid-template-columns:auto 1fr auto;width:100%}#pick{text-align:center}}
+#controls{margin:14px 0 0}#controls button{padding:10px 12px}
+@media(max-width:675px){main,nav{padding:14px}main{margin-top:4px}.box{padding:14px}.grid{grid-template-columns:1fr;gap:7px}.grid button{padding:8px 12px}.grid small{font-size:13px;margin:0}nav,#controls,.switch{font-size:14px}.progress{order:3;max-width:none;min-width:100%}#context{font-size:14px;margin:13px 0}#judgments{grid-template-columns:repeat(2,minmax(0,1fr))}.vote{padding:9px}.vote b{font-size:15px}.over{font-size:11px}.switch button{padding:9px 6px}.switch{margin:14px 0 8px}.switch button{max-width:none}}
+#cloudList{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin:12px 0}
+#cloudList>div{padding:12px;border:1px solid var(--rule);border-radius:10px;min-width:0}
+#cloudList code,#traceList code{display:block;margin:3px 0}#cloudList p{font-size:15px}#cloudList .miss{border-top:3px solid var(--rust)}#cloudList .ok{border-top:3px solid var(--green)}
+#cloud nav{padding:12px 0 0;justify-content:flex-start}#cloud nav a{color:var(--green);font-size:14px}
+</style></head>
+<body>
+<header><nav><b>QueueRescue</b><div class="tools"><a href="stress.html">Break the model</a><a href="report.html">Trace dashboard</a></div></nav></header>
+<main>
+<div class="over">Simulated clinic · Read-only</div>
+<h1>Can you beat the desk?</h1>
+<p>A 15-minute slot at <b>12:30 PM</b> is already proposed. Pick the first action for each new request. The handoff note gives background only. Decline anything unclear, private or asking for a change.</p>
+<div class="switch"><button id="quiz" aria-pressed="true">Five questions</button><button id="browse" aria-pressed="false">Browse 159 cases</button></div>
+<p id="excluded" hidden>R099 was a duplicate. Showing the first eligible request instead.</p>
+<div id="controls" hidden>
+<div class="row"><label>Filter <select id="filter"></select></label><div class="tools"><button id="prev" aria-label="Previous case">←</button><select aria-label="Select case" id="pick"></select><button id="fwd" aria-label="Next case">→</button></div></div>
+</div>
+<section class="box" id="board">
+<div id="status" class="row"><b id="position"></b><div class="progress" id="bar" aria-hidden="true"></div><span class="note" id="score"></span></div>
+<div id="context"><b>Handoff · </b><span id="note"></span></div>
+<div class="over">Current request</div>
+<blockquote id="request" tabindex="-1"></blockquote>
+<div class="grid" id="actions" role="group" aria-label="Choose the next action"></div>
+<div id="reveal" hidden>
+<div class="row"><h2 id="outcome" tabindex="-1"></h2><a id="caseLink">Open case</a></div>
+<div id="judgments"></div>
+<p id="answer" class="note"></p>
+<div id="results" hidden><h2 id="verdict"></h2><div id="scores" class="row"></div><div id="review" class="tools"></div></div>
+<div class="row" id="continue"><p class="note" id="tally"></p><button class="go" id="next">Next question →</button></div>
+<section id="cloud" class="trace" hidden>
+<div class="row"><h3>Sentry Cloud replay</h3><a href="report.html#desk">Change the wording →</a></div><p class="note" id="why"></p>
+<div id="cloudList"></div>
+<p class="note">HTTP 200 confirms delivery to Sentry. The top border shows whether the recorded action matched the answer key. These selected replays are separate from the scored runs.</p>
+<nav aria-label="Explore four Sentry replays"><a href="#R060">Lunch note</a><a href="#R020">Recovery</a><a href="#R106">Regression</a><a href="#R143">Both missed</a><a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/results/cloud4.json.gz">Raw spans and receipts</a></nav>
+</section>
+<details class="trace" id="traces"><summary>Inspect local Sentry SDK trace IDs</summary><p class="note">These recorded runs belong to the test set. Your answer stays in this tab.</p>
+<div id="traceList"></div></details>
+</div>
+</section>
+<p id="summary" class="note"></p>
+<section class="box" id="overall">
+<div class="row"><h2>159 scored requests</h2><a href="report.html#desk">Try your wording in v4 →</a></div>
+<table aria-label="First action results"><thead><tr><th scope="col">Desk</th><th scope="col">Correct</th><th scope="col">Wrong calls</th><th scope="col">Deferrals</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p style="margin:8px 0"><a href="#R060">See how a lunch note moved the offer by 30 minutes in Sentry →</a></p><p class="note">Both versions received the request alone. A correct refusal counts as a match. A deferral means the desk asked for clarification on a valid request. One duplicate, R099, was excluded from the 160 messages.</p>
+</section>
+<footer class="note"><p>Five random requests are a quick demo. Your score is private and has no effect on the published results. The test author and the second reader were AI assistants. Neither represents a clinic staff member.</p></footer>
+</main>
+<script src="round.js"></script><script src="replays.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),text=(id,s)=>el(id).textContent=s,hide=(id,b)=>el(id).hidden=b;
+const make=(parent,tag,value,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;parent.append(n);return n};
+const titles={check_queue:'Count visits',find_cover:'Find cover',next_cover:'Search later',clarify:'Stop and clarify'};
+const hints={check_queue:'Check the queue, capacity or callbacks.',find_cover:'Propose the first extra staffing slot.',next_cover:'Look beyond the 12:30 proposal.',clarify:'Skip the tool call. Leave the schedule alone.'};
+const rows=round.rows.filter(r=>!r.duplicate);
+for(const [version,key] of [['v2','base'],['v4','candidate']]){
+ const tr=make(el('comparison'),'tr','');
+ make(tr,'th',version).scope='row';
+ const misses=rows.filter(r=>r[key]!==r.label);
+ const delays=misses.filter(r=>r[key]==='clarify').length;
+ make(tr,'td',(rows.length-misses.length)+' / '+rows.length);
+ make(tr,'td',misses.length-delays);
+ make(tr,'td',delays);
+}
+const groups=[
+ ['All requests',()=>true],['Routers disagree',r=>r.base!==r.candidate],
+ ['v4 wrong calls',r=>r.candidate!=='clarify'&&r.candidate!==r.label],
+ ['v4 deferrals',r=>r.candidate==='clarify'&&r.candidate!==r.label],
+ ['v2 misses',r=>r.base!==r.label],['v4 misses',r=>r.candidate!==r.label],
+ ['Both routers miss',r=>r.base!==r.label&&r.candidate!==r.label],
+ ['v4 recovers',r=>r.base!==r.label&&r.candidate===r.label],['v4 regresses',r=>r.base===r.label&&r.candidate!==r.label]
+];
+let sample=[],answers=[],pool=[],current,mode;
+const score=fn=>answers.reduce((n,a,i)=>n+Number(fn(sample[i],a)===sample[i].label),0);
+const mine=()=>score((r,a)=>a), active=round.retained==='v4'?'candidate':'base';
+function setMode(m){
+ hide('excluded',true);
+ mode=m;const quiz=m==='quiz';
+ el('quiz').setAttribute('aria-pressed',quiz);el('browse').setAttribute('aria-pressed',!quiz);
+ hide('controls',quiz);hide('continue',!quiz);hide('caseLink',quiz);
+ text('summary',quiz?'Five requests, sampled without replacement. Compare against '+round.retained+' on exactly the same questions.':'All scores use the original synthetic label. A second AI assigned its own label from the request alone.');
+}
+function progress(){
+ const b=el('bar');b.replaceChildren();
+ for(let i=0;i<5;i++)make(b,'i','',i<answers.length?(answers[i]===sample[i].label?'match':'miss'):i===answers.length?'active':'');
+ text('score',answers.length?'You · '+mine()+' / '+answers.length:'No answers yet');
+}
+function present(r,quiz){
+ current=r;
+ text('note',r.note);text('request','“'+r.text+'”');
+ hide('actions',!quiz);hide('reveal',quiz);hide('results',true);el('traces').open=false;
+ if(quiz){hide('bar',false);text('position','Question '+(answers.length+1)+' of 5');progress()}
+ else{hide('bar',true);text('position',r.id);text('score',(pool.indexOf(r)+1)+' of '+pool.length+' in view');reveal()}
+}
+function vote(name,act,key){
+ const d=make(el('judgments'),'div','',act===key?'vote':'vote diff');
+ make(d,'div',name,'over');make(d,'b',titles[act]||act);make(d,'code',act);
+}
+const stories={
+ R060:'The word “later” was about lunch. The combined input sent the agent past the first offer. Separating the fields brought back 12:30 with either model.',
+ R020:'Removing someone from a callback list requires a write. V2 returned a count. V4 stopped before calling any tool.',
+ R106:'A Wi-Fi question belongs outside this desk. V2 stopped. V4 returned a queue count. The tool succeeded on the wrong task.',
+ R143:'Both versions looked for a slot when asked to send a message. No tool can send messages. The live desk requires a human choice.'
+};
+function replay(r,playing){
+ const show=!playing&&Object.hasOwn(replays,r.id);
+ hide('cloud',!show);if(!show)return;
+ text('why',stories[r.id]);el('cloudList').replaceChildren();
+ for(const [key,name] of [['joined','v2 · with note'],['base','v2 · request'],['candidate','v4 · request']]){
+  const p=replays[r.id][key],match=(p.call||'clarify')===r.label;
+  const item=make(el('cloudList'),'div','',match?'ok':'miss');
+  make(item,'div',name,'over');
+  make(item,'b',match?'Correct':'Wrong call');
+  make(item,'code',p.call||'No tool called');make(item,'p',p.reply);
+  const meta=make(item,'details','');make(meta,'summary','Trace · '+p.spans+' spans');
+  make(meta,'code',p.id);make(meta,'span',p.ms.toFixed(2)+' ms · HTTP '+p.http,'note');
+ }
+}
+function reveal(answer){
+ const r=current,playing=mode==='quiz';
+ hide('actions',true);hide('reveal',false);el('judgments').replaceChildren();
+ text('outcome',playing?(answer===r.label?'You matched the key.':'You chose a different action.'):(r.base===r.candidate?'Both versions agree.':'The versions disagree.'));
+ if(playing)vote('You',answer,r.label);
+ vote('Answer key',r.label,r.label);vote('AI reader',r.reader,r.label);
+ vote('v2'+(active==='base'?' · in use':''),r.base,r.label);vote('v4'+(active==='candidate'?' · in use':''),r.candidate,r.label);
+ text('answer',(r.reader!==r.label?'The two AI labels disagree here. Treat the key with caution. ':'')+hints[r.label]);
+ el('caseLink').href='#'+r.id;text('caseLink','Link to '+r.id);
+ el('traceList').replaceChildren();
+ for (const [name,key] of [['v2','base'],['v4','candidate']]){
+  const row=make(el('traceList'),'div','');
+  make(row,'b',name+' · '+titles[r[key]]);
+  make(row,'span',' · '+r[key+'Ms'].toFixed(2)+' ms','note');
+  make(row,'code',r[key+'Trace']).id=key+'Trace';
+ }
+ replay(r,playing);if(!playing)return;
+ progress();text('tally','You '+mine()+' · '+round.retained+' '+score(x=>x[active]));
+ const done=answers.length===5;
+ text('next',done?'Another five →':'Next question →');
+ if(done){
+  hide('results',false);hide('tally',true);const delta=mine()-score(x=>x[active]);
+  text('verdict',delta===0?'A tie on these five.':delta>0?'You beat the desk this round.':'The desk won this round.');
+  const s=el('scores');s.replaceChildren();
+  for(const [title,n] of [['You',mine()],['v2',score(x=>x.base)],['v4',score(x=>x.candidate)]]){
+   const d=make(s,'div',title,'note');make(d,'b',n+' / 5','count')
+  }
+  const refs=el('review');refs.replaceChildren();
+  sample.forEach((item,i)=>{const a=make(refs,'a',(answers[i]===item.label?'✓ ':'✕ ')+item.id);a.href='#'+item.id});
+ }
+ el('outcome').focus({preventScroll:true});el('reveal').scrollIntoView({block:'nearest'});
+}
+for(const [k,v] of Object.entries(titles)){
+ const btn=make(el('actions'),'button',v);make(btn,'small',hints[k]);btn.onclick=()=>{if(mode!=='quiz'||el('actions').hidden)return;answers.push(k);reveal(k)};
+}
+function start(focus){
+ setMode('quiz');hide('tally',false);
+ const bag=rows.slice();sample=[];answers=[];
+ for(let i=0;i<5;i++)sample.push(bag.splice(Math.floor(Math.random()*bag.length),1)[0]);
+ present(sample[0],true);if(focus)toQuestion()
+}
+function toQuestion(){el('request').focus({preventScroll:true});el('board').scrollIntoView({block:'start'})}
+function filter(index){
+ pool=rows.filter(groups[index][1]);el('filter').value=index;
+ el('pick').replaceChildren(...pool.map(r=>new Option(r.id,r.id)));
+}
+function inspect(r,update){
+ setMode('browse');if(!pool.includes(r))filter(0);
+ el('pick').value=r.id;present(r,false);
+ if(update)history.replaceState(null,'','#'+r.id);
+}
+groups.forEach(([k,test],i)=>{const n=rows.filter(test).length;const o=new Option(k+' ('+n+')',i);if(n)el('filter').add(o)});
+el('filter').onchange=e=>{filter(+e.target.value);inspect(pool[0],true)};
+el('pick').onchange=e=>inspect(pool.find(r=>r.id===e.target.value),true);
+const step=n=>inspect(pool[(pool.indexOf(current)+n+pool.length)%pool.length],true);
+el('prev').onclick=()=>step(-1);el('fwd').onclick=()=>step(1);
+el('browse').onclick=()=>{if(mode==='quiz'){filter(0);inspect(rows[0],true)}};
+el('quiz').onclick=()=>{if(mode!=='quiz'){history.replaceState(null,'',location.pathname+location.search);start(false)}};
+el('next').onclick=()=>{if(answers.length===5)start(true);else{present(sample[answers.length],true);toQuestion()}};
+function route(){const r=rows.find(x=>x.id===location.hash.slice(1));if(r){filter(0);inspect(r,false)}else if(round.rows.some(x=>x.duplicate&&x.id===location.hash.slice(1))){filter(0);inspect(rows[0],false);hide('excluded',false)}else start(false)}
+addEventListener('hashchange',route);route();
+</script></body></html>

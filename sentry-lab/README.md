@@ -2,9 +2,48 @@
 
 [**Break the agent**](https://queue-rescue-ai.vercel.app/sentry/stress.html) · [Compare Sentry traces](https://queue-rescue-ai.vercel.app/sentry/report.html) · [Try the split desk](https://queue-rescue-ai.vercel.app/sentry/report.html#desk) · [91-second walkthrough](https://queue-rescue-ai.vercel.app/sentry/watch.html)
 
+## Can a lunch note move a 12:30 proposal?
+
+[Take five questions](https://queue-rescue-ai.vercel.app/sentry/judge.html) · [Explore all 159 cases](https://queue-rescue-ai.vercel.app/sentry/judge.html#R060) · [Test your own wording](https://queue-rescue-ai.vercel.app/sentry/report.html#desk)
+
+In [R060](https://queue-rescue-ai.vercel.app/sentry/judge.html#R060), a discussion about a later lunch pushed a staffing proposal from 12:30 to 1:00. Keeping the handoff separate fixed that case with either router. We measured the effect of changing the model separately.
+
+| First action on fresh requests | Correct | Wrong tool calls | Unnecessary deferrals |
+|---|---:|---:|---:|
+| v2 with note in the request | 88 | 16 | 55 |
+| v2 given only the request | 122 | 7 | 30 |
+| **v4 given only the request** | **136** | **6** | **17** |
+
+V4 learned from 644 examples including the previous trial’s direct prompts. It handles unambiguous adjacent letter swaps and checks for unsupported actions. The [policy and release rule](https://github.com/deveshreddyp/queue-rescue-ai/commit/a529b018031310c1f8d7de0af2b3d9b9ecab1533) and [test inputs, labels and audit](https://github.com/deveshreddyp/queue-rescue-ai/commit/26ec5fa1757ffeafe0e5ea4e0a418063e3a0ba40) were published before scoring. A separate AI wrote the requests. A second AI labeled the text without seeing notes, predictions or the author’s labels. Both agreed on all 159 eligible cases. The original capture includes R099, excluded as a normalized duplicate under the [protocol](protocol4.md).
+
+On identical request-only inputs, v4 recovered 20 cases and lost 6. It passed the rule and is now the default in the separate read-only desk demo. Correct refusals count. All six wrong calls should have been refusals. The comparison measures the first decision before manual confirmation. These synthetic labels cannot establish performance with clinical staff.
+
+### Follow the traces
+
+The [local trial](results/round4.json.gz) has 480 traces and 2,000 spans. After scoring we selected four examples and [replayed each three ways](results/cloud4.json.gz) on Sentry Cloud. All 54 span IDs have HTTP 200 ingestion acknowledgements. These 12 runs add no test cases. The replay links include each trace ID, executed tool, response and agent time.
+
+| Case | What changed |
+|---|---|
+| [R060](https://queue-rescue-ai.vercel.app/sentry/judge.html#R060) | Removing the note fixes the unsolicited later search. |
+| [R020](https://queue-rescue-ai.vercel.app/sentry/judge.html#R020) | V4 stops when asked to remove an entry from a list. |
+| [R106](https://queue-rescue-ai.vercel.app/sentry/judge.html#R106) | V4 counts visits for a Wi-Fi question that v2 declined. |
+| [R143](https://queue-rescue-ai.vercel.app/sentry/judge.html#R143) | Both propose a slot when asked to send a message. Neither can send one. |
+
+In Sentry, filter for `span.op:gen_ai.invoke_agent qr.experiment:reception qr.wrong_call:true`. Group by `qr.case_id` and `qr.release` (joined, base, candidate). Inspect the child `ml.classify` input and `gen_ai.execute_tool` name. Expected labels annotate the agent after prediction. A read-only demo in the browser uses the saved data and sends no telemetry.
+
+With the dependencies below installed, audit the published recordings and compare the browser implementation with the recorded Python calls.
+
+```sh
+python round4.py results/round4.json.gz --export
+python cloud4.py results/cloud4.json.gz --audit --export
+node check4.cjs
+```
+
+To repeat offline with new files, run `python round4.py my-round.json.gz --run` and `python cloud4.py my-replay.json.gz`. Timing and trace IDs vary. Only an explicit `--send` on cloud4.py transmits the 12 fixed synthetic replays using your SENTRY_DSN.
+
 ## Why v3 stayed out of the demo
 
-The new release test used [600 messages](trial600.md), grouped as 200 original requests, each repeated with a short background note and with a transposition. The [prompts, implementations and decision rule](https://github.com/deveshreddyp/queue-rescue-ai/commit/957f580e22310c29c9b9db20d5b386c67c50481e) were committed before scoring. V3 fixed contextual mistakes on previously seen prompts but made 10 more wrong tool calls on these cases than v2. The live desk keeps v2.
+The earlier release test used [600 messages](trial600.md), grouped as 200 original requests, each repeated with a short background note and with a transposition. The [prompts, implementations and decision rule](https://github.com/deveshreddyp/queue-rescue-ai/commit/957f580e22310c29c9b9db20d5b386c67c50481e) were committed before scoring. V3 fixed contextual mistakes on previously seen prompts but made 10 more wrong tool calls on these cases than v2. That round retained v2. The trial above evaluates its successor.
 
 | Policy | Correct | Wrong call | Valid request deferred | All three forms right / 200 | Median / p95 agent ms |
 |---|---:|---:|---:|---:|---:|

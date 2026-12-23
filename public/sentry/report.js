@@ -27,7 +27,7 @@ function scores(f){
  $('scores').innerHTML=versions.map(k=>{
  const rows=sub.map(t=>t[k]),counts=['correct','wrong','defer'].map(s=>rows.filter(r=>r[1]===s).length);
  const ms=rows.map(r=>r[4]).sort((a,b)=>a-b),med=(ms[ms.length/2]+ms[ms.length/2-1])/2;
- return '<div class="card"><small>'+k+' · '+({v1:'Original',v2:'In use',v3:'Candidate'})[k]+'</small><b class="num">'+counts[0]+' / '+rows.length+' correct</b><div class="track">'+counts.map((n,i)=>'<i style="background:'+['#047967','#ba4a23','#93a4ad'][i]+';width:'+100*n/rows.length+'%"></i>').join('')+'</div><div class="flex"><b class="warn">'+counts[1]+' wrong calls</b><span>'+counts[2]+' deferred</span></div><div class="tag">Median '+med.toFixed(1)+' ms · p95 '+ms[Math.ceil(.95*ms.length)-1].toFixed(1)+' ms</div></div>'
+ return '<div class="card"><small>'+k+' · '+({v1:'Original',v2:'Retained over v3',v3:'Rejected'})[k]+'</small><b class="num">'+counts[0]+' / '+rows.length+' correct</b><div class="track">'+counts.map((n,i)=>'<i style="background:'+['#047967','#ba4a23','#93a4ad'][i]+';width:'+100*n/rows.length+'%"></i>').join('')+'</div><div class="flex"><b class="warn">'+counts[1]+' wrong calls</b><span>'+counts[2]+' deferred</span></div><div class="tag">Median '+med.toFixed(1)+' ms · p95 '+ms[Math.ceil(.95*ms.length)-1].toFixed(1)+' ms</div></div>'
  }).join('');
 }
 for(let [k,v] of Object.entries(conditions))btn('filters',v,()=>scores(k)).dataset.v=k;
@@ -58,14 +58,18 @@ show(115,false);link();addEventListener('hashchange',link);
 const a0=$('ask').value,h0=$('note').value;
 function live(){
  let q=$('ask').value.trim(),hint=$('note').value.trim(),both=[hint,q].filter(Boolean).join(' ');
- $('live').innerHTML=[both,q].map((text,i)=>{
- let start=performance.now(),r=q?revisedChoice(text,15):{label:'clarify',reason:'empty'},elapsed=performance.now()-start;
- return '<div class="card"><small>'+(i?'Request only · current':'Note + request · replay')+'</small><b class="num">'+label[r.label]+'</b><code>'+r.reason+'</code><p class="tag">'+(q?elapsed.toFixed(2)+' ms in browser':'Enter a request')+'</p></div>'
+ $('live').innerHTML=[both,q,q].map((text,i)=>{
+ let start=performance.now(),r=q?(i===2?QueueV4.explain(text):revisedChoice(text,15)):{label:'clarify',reason:'empty'},elapsed=performance.now()-start;
+ return '<div class="card"><small>'+['v2 · Note + request','v2 · Request only','v4 · Request only'][i]+'</small><b class="num">'+label[r.label]+'</b><code>'+r.reason+'</code><p class="tag">'+(q?elapsed.toFixed(2)+' ms in browser':'Enter a request')+'</p></div>'
  }).join('');
  $('answer').textContent='No check selected. No booking changes are possible.';
 }
 $('note').oninput=$('ask').oninput=live;
 $('demo').onclick=()=>{$('ask').value=a0;$('note').value=h0;live()};
+const examples={"R020": ["The same ticket appeared twice.", "Take the last entry off the callback list."], "R060": ["A later lunch was discussed at the team huddle.", "Any openings for an extra pair of hands today?"], "R106": ["A visitor is carrying a tablet.", "What's the Wi-Fi password in reception?"]};
+for(const [id,key] of Object.entries({lunch:'R060',recovery:'R020',regress:'R106'})){
+ $(id).onclick=()=>{[$('note').value,$('ask').value]=examples[key];live()};
+}
 $('clear').onclick=()=>{$('note').value='';live()};
 $('load').onclick=()=>{
  const row=trials[current],base=trials[current-current%3];
@@ -75,4 +79,5 @@ $('load').onclick=()=>{
 };
 const readouts={check_queue:'17 of 18 visits fit. One needs a callback.',find_cover:'The first feasible proposal is 12:30 PM. With that extra slot, all 18 visits fit.',next_cover:'The next feasible proposal after 12:30 PM is 1:00 PM. All 18 visits would fit.'};
 for(const k of Object.keys(readouts))btn('confirm',label[k],()=>{$('answer').textContent='Fixed example · '+readouts[k]+' No changes made.'});
+btn('confirm','None · ask for clarification',()=>{$('answer').textContent='No tool selected. Ask for clarification or refer the request to staff.'});
 live();
