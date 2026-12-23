@@ -8,6 +8,22 @@ permissions:
   contents: read
 concurrency: queuerescue-voice
 jobs:
+  planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check planner, SDK turns and reproduce synthetic results
+        run: |
+          pip install -r requirements.txt pytest httpx
+          python -m pytest -q
+          PYTHONPATH=. python tests/evidence.py
+          git diff --exit-code -- src/evidence.json
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -27,11 +43,15 @@ jobs:
           DEMO: "yes"
           CHROMIUM: /usr/bin/google-chrome
         run: |
-          for i in {1..15}; do
-            if curl -fsS https://queue-rescue-ai.vercel.app/ | grep -q capacity; then break; fi
+          for i in {1..25}; do
+            if curl -fsS https://queue-rescue-ai.vercel.app/ | grep -q 'id="coverpath"'; then
+              node tests/hosted.cjs
+              exit 0
+            fi
             sleep 6
           done
-          node tests/hosted.cjs
+          echo 'Updated production desk did not become available in time.'
+          exit 1
       - name: Save demo screens and synthetic audio only
         if: always()
         uses: actions/upload-artifact@v4

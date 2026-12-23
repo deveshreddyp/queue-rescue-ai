@@ -3,27 +3,33 @@ import '@fontsource-variable/noto-sans-telugu'
 import '@fontsource-variable/noto-sans-kannada'
 import '@fontsource-variable/noto-sans-devanagari'
 import './style.css'
+import {clock,proposal,evidencePanel,calendar} from './recovery.js'
 import {createIcons,PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert} from 'lucide'
 const icons=()=>createIcons({icons:{PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert}})
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
 const icon=name=>'<i data-lucide="'+name+'"></i>'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const clock=t=>t==null?'Call back':(Math.floor(t/60)||12)+':'+String(t%60).padStart(2,'0')+' PM'
 const baseline={delay:90,cover:true,protect:false,plan:'balanced',deadlines:{14:210},locked:[]}
 const names={balanced:'Balanced',continuity:'Same doctor',stable:'Fewest changes',fifo:'Original queue',greedy:'First available'}
 const descriptions={balanced:'Limit long delays and favour arrivals',continuity:'Keep every visit with Dr Pradeep',stable:'Preserve original bookings where possible'}
 const langs={en:'English',kn:'Kannada',te:'Telugu',hi:'Hindi'}
-const tips={en:['Compare plans','120 min delay','Fit everyone'],hi:['तुलना करें','120 मिनट देरी','मरीज 14 क्यों'],te:['పోల్చండి','120 నిమిషాలు ఆలస్యం','రోగి 14 ఎందుకు'],kn:['ಹೋಲಿಸಿ','120 ನಿಮಿಷ ತಡ','ರೋಗಿ 14 ಏಕೆ']}
+const tips={en:['Compare plans','120 min delay','Fit everyone','Find extra cover'],hi:['तुलना करें','120 मिनट देरी','मरीज 14 क्यों','अतिरिक्त समय'],te:['పోల్చండి','120 నిమిషాలు ఆలస్యం','రోగి 14 ఎందుకు','అదనపు సమయం'],kn:['ಹೋಲಿಸಿ','120 ನಿಮಿಷ ತಡ','ರೋಗಿ 14 ಏಕೆ','ಹೆಚ್ಚುವರಿ ಸಮಯ']}
 const store='qr-desk-v1'
+let focus=null,offer,alternate,sessionTimer
+let trial=null,trialResult=null
 let journal=[]
-try{journal=JSON.parse(localStorage.getItem(store)||'[]')}catch{}
+try{
+ const savedList=JSON.parse(localStorage.getItem(store)||'[]')
+ if(Array.isArray(savedList))journal=savedList.filter(e=>e?.scenario&&typeof e.title==='string').slice(0,20)
+}catch{}
 let s=journal[0]?.scenario||baseline,capacity,plans,cur,filter='All',pending=false,config,voice,revision=0,timer,active=false
-const saved=()=>JSON.stringify(journal[0]?.scenario)===JSON.stringify(s)
+const normalized=state=>state&&JSON.stringify({delay:90,plan:'balanced',deadlines:{},locked:[],cover:true,protect:false,request_from:0,declined:[],extra:[],...state})
+const saved=()=>normalized(journal[0]?.scenario)===normalized(s)
 const lang=()=>$('language').value
 function notify(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4400)}
 function close(){dialog.close()}
 function modal(title,body,foot=''){
-  $('modal').innerHTML='<div class="line"><h2>'+esc(title)+'</h2><button data-do="close" aria-label="Close">'+icon('x')+'</button></div>'+body+(foot?'<div class="foot">'+foot+'</div>':'')
+  $('modal').innerHTML='<div class="line"><h2 id="modalTitle">'+esc(title)+'</h2><button data-do="close" aria-label="Close">'+icon('x')+'</button></div>'+body+(foot?'<div class="foot">'+foot+'</div>':'')
   if(!dialog.open)dialog.showModal()
   dialog.scrollTop=0;icons()
 }
@@ -36,18 +42,26 @@ const stateText=()=>s.delay+' min delay · '+names[s.plan]+' · '+cur.scheduled+
 const mins=n=>n==null?'—':n+' min'
 const stat=(ic,color,name,value,detail)=>'<div class="stat"><span class="badge '+color+'">'+icon(ic)+'</span><div><label>'+name+'</label><b>'+value+'</b><small>'+detail+'</small></div></div>'
 function render(){
-  const a=plans.fifo
-  $('incident').innerHTML='<div class="notice">'+icon('clock-alert')+'<strong>Dr Pradeep '+(s.delay?'delayed by '+s.delay+' min':'on time')+'</strong><span> · &nbsp; '+(s.cover?'5 cover slots with Dr Meera':'No cover slots')+'</span></div>'+btn('settings','Adjust '+icon('chevron-right'),'link')
-  $('stats').innerHTML=stat('users-round','purple','Visits scheduled',cur.scheduled+'<em> / 18</em>',a.scheduled+' in original queue')+
-    stat('timer','green','Average delay',cur.average==null?'—':cur.average+'<em> min</em>','Originally '+mins(a.average))+
+  $('incident').innerHTML='<div class="notice">'+icon('clock-alert')+'<strong>Dr Pradeep '+(s.delay?'delayed by '+s.delay+' min':'on time')+'</strong><span> · &nbsp; '+(s.cover&&s.plan!=='continuity'?(5+s.extra.length)+' cover slots with Dr Meera':'No cover in use')+'</span></div>'+btn('settings','Adjust '+icon('chevron-right'),'link')
+  $('stats').innerHTML=stat('users-round','purple','Visits scheduled',cur.scheduled+'<em> / 18</em>',plans.greedy.scheduled+' with first available')+
+    stat('timer','green','Average delay',cur.average==null?'—':cur.average+'<em> min</em>','Max '+mins(cur.maximum))+
     stat('arrow-left-right','blue','Cover visits',cur.transfers,'With Dr Meera')+
     stat('phone-call','amber','Callbacks',cur.callbacks,cur.callbacks?'Staff review needed':'No unresolved visits')
   $('planList').innerHTML='<div class="line"><h2>Recovery plan</h2><span class="flag '+(saved()?'ok':'')+'">'+(saved()?'Applied':'Preview')+'</span></div>'+Object.keys(descriptions).map(k=>btn('choose','<span class="radio"></span><div><b>'+names[k]+'</b><small>'+descriptions[k]+'</small></div><strong>'+plans[k].scheduled+'/18</strong>','plan '+(s.plan===k?'chosen':''),k)).join('')
-  $('review').innerHTML=saved()?'View applied plan':('Review changes '+icon('arrow-right'))
+  $('review').innerHTML=trial?'Check result':saved()?'View applied plan':('Review changes '+icon('arrow-right'))
   $('saved').innerHTML=journal.length?btn('undo',icon('rotate-ccw')+' Undo last plan','link'):'Changes require your approval'
   const gap=capacity.latest===null?null:s.delay-capacity.latest
   const summary=gap===null?'Some limits prevent a full recovery':gap>0?'Can we avoid a callback?':gap===0?'No spare time left':(-gap)+' min to spare'
   $('capacity').innerHTML=icon('clock')+'<strong>'+summary+'</strong><span>'+(gap===null?'Review constraints':'Latest return for all 18 visits · '+clock(capacity.latest))+'</span><b>Check timing '+icon('chevron-right')+'</b>'
+  const opportunity=offer.slots.length
+  const offerChallenge=!cur.callbacks&&!s.extra.length
+  $('coverpath').dataset.do=offerChallenge?'challenge':s.extra.length&&!cur.callbacks?'remove-extra':'offer'
+  const route=offerChallenge?['Try the two-hour delay','Can you save the last visit?','Start case']:
+    opportunity?['Keep the '+clock(s.delay)+' return',offer.scheduled+'/18 with '+opportunity*15+' extra min','Find cover']:
+    s.extra.length&&!cur.callbacks?['Extra cover preview',s.extra.map(clock).join(' · '),'Remove extra']:
+    ['Check spare capacity','Explore staffing limits','See constraints']
+  $('coverpath').innerHTML=icon('user-round-check')+'<strong>'+route[0]+'</strong><span>'+route[1]+'</span><b>'+route[2]+' '+icon('chevron-right')+'</b>'
+  showContext()
   renderRows();icons()
 }
 function renderRows(){
@@ -56,23 +70,25 @@ function renderRows(){
   const rows=cur.rows.filter(r=>({All:true,Arrived:r.arrived,Callbacks:r.start==null,Changed:changed(r)})[filter]&&
     (!q||r.name.toLowerCase().includes(q)||Number(q.replace(/^#|^p/,''))===r.id))
   $('rows').innerHTML=rows.map(r=>btn('detail',
-    '<span class="person"><span class="initial tone'+r.id%5+'">'+r.name.split(' ').map(x=>x[0]).join('')+'</span><span><b>'+r.name+'</b><small>#'+String(r.id).padStart(2,'0')+' · '+(r.arrived?'Arrived':'Booked')+(r.fixed?' · Locked':'')+(r.deadline<300?' · Leave by '+clock(r.deadline):'')+'</small></span></span>'+
+    '<span class="person"><span class="initial tone'+r.id%5+'">'+r.name.split(' ').map(x=>x[0]).join('')+'</span><span><b>'+r.name+'</b><small>#'+String(r.id).padStart(2,'0')+' · '+(r.arrived?'Arrived':'Booked')+(r.declined?' · Transfer declined':'')+(r.fixed?' · Locked':'')+(r.deadline<300?' · Leave by '+clock(r.deadline):'')+'</small></span></span>'+
     '<span class="old">'+clock(r.booked)+'</span><b class="new">'+(r.start==null?'—':clock(r.start))+'</b><span class="doc">'+dr(r)+'</span><span class="pill '+(r.start==null?'red':r.start===r.booked?'ok':'')+'">'+delta(r)+'</span>'+icon('chevron-right'),'row',r.id)).join('')||'<p class="empty">No visits match this filter.</p>'
   icons()
 }
 
 function detail(id){
+  if(focus!==id){focus=id;revision++;sync();showContext()}
   const r=patient(id)
   modal('#'+id+' · '+r.name,
     '<p>'+clock(r.booked)+' → <b>'+clock(r.start)+'</b> · '+dr(r)+'</p><div class="explain">'+r.reason+' '+(r.transfer?'Cover eligible.':'Original doctor only.')+'</div>'+
     '<p>First available with the same staff would give this patient <b>'+(plans.greedy.rows[id-1].start==null?'a callback':clock(plans.greedy.rows[id-1].start))+'</b>.</p>'+
     '<label class="field">Must finish by <select id="limit">'+Array.from({length:21},(_,i)=>i*15).concat(r.deadline%15?[r.deadline]:[]).sort((a,b)=>a-b).map(t=>'<option value="'+t+'" '+(t===r.deadline?'selected':'')+'>'+clock(t)+'</option>').join('')+'</select></label>'+
     '<label class="check"><input type="checkbox" id="fixed" '+(s.locked.includes(id)?'checked':'')+'> Keep booked time or flag a callback</label>'+
+    '<label class="check"><input type="checkbox" id="declined" '+(r.declined?'checked':'')+'> Patient declined a transfer to Dr Meera</label>'+
     (s.protect&&r.arrived?'<p>Arrived patients are already locked in scenario settings.</p>':''),
     btn('draft','View draft','secondary',id)+btn('update','Recalculate','primary',id))
 }
 function settings(){
-  modal('Edit scenario','<p>18 fictional visits, four checked in, one delayed doctor. Starts round up to 15-minute slots. Nobody moves earlier.</p><label class="field">Dr Pradeep’s delay in minutes<input type="number" id="delay" min="0" max="300" step="1" required value="'+s.delay+'"></label><label class="check"><input type="checkbox" id="cover" '+(s.cover?'checked':'')+'> Use Dr Meera’s five spare slots</label><label class="check"><input type="checkbox" id="protect" '+(s.protect?'checked':'')+'> Lock the four arrivals to their booked times</label><p>A locked patient who cannot be accommodated needs a callback. Locking keeps the time, but allows eligible transfers.</p>',btn('close','Cancel')+btn('scenario','Recalculate','primary'))
+  modal('Edit scenario','<p>18 fictional visits, four checked in, one delayed doctor. Starts round up to 15-minute slots. Nobody moves earlier.</p><label class="field">Dr Pradeep’s delay in minutes<input type="number" id="delay" min="0" max="300" step="1" required value="'+s.delay+'"></label><label class="check"><input type="checkbox" id="cover" '+(s.cover?'checked':'')+'> Use Dr Meera’s five spare slots'+(s.extra.length?' plus '+s.extra.length+' proposed':'')+'</label><label class="check"><input type="checkbox" id="protect" '+(s.protect?'checked':'')+'> Lock the four arrivals to their booked times</label><p>A locked patient who cannot be accommodated needs a callback. Locking keeps the time, but allows eligible transfers.</p>',btn('close','Cancel')+btn('scenario','Recalculate','primary'))
 }
 function showWindow(){
  const limit=capacity.latest
@@ -104,17 +120,20 @@ function drafts(id){
   modal('Message drafts','<p>Fictional contacts only. Nothing is sent. Review translations before use.</p>'+(list.map(r=>'<div class="case"><div class="line"><b>#'+r.id+' · '+r.name+'</b><select aria-label="Message language for '+r.name+'" data-lang="'+r.id+'">'+Object.keys(langs).map(k=>'<option value="'+k+'" '+(k===r.lang?'selected':'')+'>'+langs[k]+'</option>').join('')+'</select></div><p id="msg'+r.id+'">'+draft(r)+'</p>'+btn('copy',icon('copy')+' Copy','link',r.id)+'</div>').join('')||'<p>No changes to announce.</p>'))
 }
 function review(){
+  if(trial)return endTrial()
   modal(saved()?'Applied plan':'Review changes','<p>'+stateText()+'</p><div class="explain">'+cur.transfers+' transfers need agreement. '+cur.callbacks+' callbacks need staff follow-up. Applying saves this simulation in this browser only. No messages will be sent.</div>'+
+   (s.extra.length&&s.cover&&s.plan!=='continuity'&&!saved()?'<label class="check confirm"><input type="checkbox" id="extraCheck" required> Confirm Dr Meera’s simulated availability at '+s.extra.map(clock).join(', ')+'</label>':'')+
    cur.rows.filter(changed).sort((a,b)=>(b.start==null)-(a.start==null)).map(r=>'<div class="line change"><b>#'+r.id+' '+r.name+'</b><span>'+clock(r.booked)+' → '+clock(r.start)+'<small>'+dr(r)+'</small></span></div>').join(''),
-   btn('export',icon('download')+' CSV')+(saved()?btn('messages','View drafts','primary'):btn('apply','Apply simulation','primary')))
+   btn('export',icon('download')+' CSV')+(saved()&&cur.scheduled?btn('calendar','Calendar'):'')+(saved()?btn('messages','View drafts','primary'):btn('apply','Apply simulation','primary')))
 }
 function history(){
   modal('Activity','<p>Last 20 applied simulations on this device. Restore any as a preview.</p>'+journal.map((e,i)=>'<div class="case"><div class="line"><b>'+esc(e.title)+'</b>'+btn('restore','Preview','link',i)+'</div><small>'+esc(new Date(e.date).toLocaleString())+'</small></div>').join('')+(journal.length?'':'<p>No plans applied yet.</p>'))
 }
 function help(){
-  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by 120 minutes','Patient 14 must leave by 4 PM','When can we fit everyone?','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config?'Voqalize with recording disabled':'browser speech recognition when available. Voqalize commissioning is pending')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
+  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by two hours, find extra cover','Who needs a callback?','Find extra cover from 1 PM','What if there is no cover?','Patient 5 declined cover','Patient 14 must leave by 4 PM','When can we fit everyone?','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config?'Voqalize with recording disabled':'browser speech recognition when available. Voqalize commissioning is pending')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
 }
 function undo(){
+  if(trial)return notify('Exit the timed task before undoing a saved plan.')
   if(!journal.length)return notify('There is no applied plan to undo.')
   modal('Undo last plan?','<p>Remove the most recent local simulation and return to '+(journal.length>1?'the previous applied plan.':'the initial example.')+'</p>',btn('close','Cancel')+btn('rollback','Undo plan','primary'))
 }
@@ -126,26 +145,30 @@ function exportCSV(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='queue-rescue-simulation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function sync(){
-  if(voice?.sendUIEvent){try{voice.sendUIEvent('desk_changed',{scenario:s,revision})}catch{notify('Voice sync interrupted. Restart voice.')}}
+  if(voice?.sendUIEvent){try{voice.sendUIEvent('desk_changed',{scenario:s,revision,focus})}catch{notify('Voice sync interrupted. Restart voice.')}}
 }
 async function run(scenario,command='',spoken=null,after=null,readBack=false){
   if(pending)return notify('Calculation in progress. Try again in a moment.')
   pending=true
   try{
-    const res=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario,command,lang:lang()}),signal:AbortSignal.timeout(20000)})
+    const res=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario,command,focus,lang:lang()}),signal:AbortSignal.timeout(20000)})
     if(!res.ok)throw Error()
     const data=await res.json()
     const {action,text,patient:id}=spoken||data
     if(after&&!after())return
-    close();capacity=data.window;plans=data.plans;s=data.scenario;cur=plans[s.plan]
+    close();offer=data.offer;alternate=data.alternate;focus=id||null;capacity=data.window;plans=data.plans;s=data.scenario;cur=plans[s.plan]
     if(!spoken){revision++;sync()}
     $('load').hidden=true;$('workspace').hidden=false
     if(text)$('speech').textContent=text
     else $('speech').textContent=''
     if(command)$('command').value=''
+    if(filter==='Callbacks'&&!cur.callbacks)filter='All'
     render()
     if(action==='detail'||(action==='preview'&&id))detail(id)
     else if(action==='window')showWindow()
+    else if(action==='cover')showOffer()
+    else if(action==='callbacks'){filter=cur.callbacks?'Callbacks':'All';$('search').value='';renderRows()}
+    else if(action==='whatif')whatIf()
     else if(action==='compare')compare()
     else if(action==='review')review()
     else if(action==='messages')drafts()
@@ -160,8 +183,25 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-do]');if(!b)return
  const {do:op,id}=b.dataset,i=Number(id)
  if(pending&&op!=='close')return
+ if(trial&&['apply','rollback','restore'].includes(op))return notify('Exit the timed task first.')
  switch(op){
  case 'close':return close()
+ case 'offer':return showOffer()
+ case 'later':return run(s,'Try later')
+ case 'all-times':return run(s,'Reset cover search')
+ case 'whatif':return whatIf()
+ case 'evidence':return modal('Scheduling evidence',evidencePanel(),btn('trial','Test a shift','primary'))
+ case 'challenge':return challenge()
+ case 'accept-cover':return run({...s,extra:[...s.extra,...offer.slots]})
+ case 'remove-extra':return run({...s,extra:[]})
+ case 'flip-cover':return run({...s,cover:!s.cover})
+ case 'calendar':return calendarDialog()
+ case 'download-calendar':return exportCalendar()
+ case 'trial':return trialIntro()
+ case 'start-trial':return startTrial()
+ case 'end-trial':return endTrial()
+ case 'exit-trial':return exitTrial()
+ case 'log-trial':return download('queue-rescue-trial.json','application/json',JSON.stringify(trialResult,null,2))
  case 'help':return help()
  case 'settings':return settings()
  case 'scenario':if(!$('delay').reportValidity())return;return run({...s,delay:Number($('delay').value),cover:$('cover').checked,protect:$('protect').checked})
@@ -172,7 +212,9 @@ document.addEventListener('click',e=>{
   const deadlines={...s.deadlines},locked=s.locked.filter(v=>v!==i)
   if($('fixed').checked)locked.push(i)
   if(+$('limit').value===300)delete deadlines[id];else deadlines[id]=+$('limit').value
-  return run({...s,deadlines,locked})
+  const declined=s.declined.filter(v=>v!==i)
+  if($('declined').checked)declined.push(i)
+  return run({...s,deadlines,locked,declined})
  }
  case 'window':return showWindow()
  case 'try-window':if(capacity.latest!==null)return run({...s,delay:capacity.latest});return
@@ -181,7 +223,7 @@ document.addEventListener('click',e=>{
  case 'messages':return drafts()
  case 'copy':return navigator.clipboard.writeText($('msg'+id).textContent).then(()=>b.textContent='Copied').catch(()=>b.textContent='Select text to copy')
  case 'review':return review()
- case 'apply':if(save([{date:Date.now(),scenario:s,title:stateText()},...journal].slice(0,20))){close();render();notify('Plan applied locally. No messages sent.')}return
+ case 'apply':if($('extraCheck')&&!$('extraCheck').checked){$('extraCheck').focus();$('extraCheck').reportValidity();return}if(save([{date:Date.now(),scenario:s,title:stateText()},...journal].slice(0,20))){close();render();notify('Plan applied locally. No messages sent.')}return
  case 'export':return exportCSV()
  case 'undo':return undo()
  case 'rollback':return run(journal[1]?.scenario||baseline,'',null,()=>save(journal.slice(1)))
@@ -197,6 +239,7 @@ dialog.onchange=e=>{const id=e.target.dataset.lang;if(id)$('msg'+id).textContent
 async function sendCommand(text){
   if(!text)return
   if(!voice?.sendText)return run(s,text)
+ if(dialog.open)close()
   if(pending)return notify('Please wait for the current plan.')
   const field=$('command')
   try{
@@ -206,7 +249,7 @@ async function sendCommand(text){
   }catch{$('speech').textContent='Could not send. Stop voice and retry by typing.'}
 }
 $('ask').onsubmit=e=>{e.preventDefault();sendCommand($('command').value.trim())}
-$('language').onchange=()=>{$('prompts').innerHTML=tips[lang()].map(t=>btn('example',t,'prompt',t)).join('');$('speech').textContent=''}
+$('language').onchange=()=>{if(cur)showContext();$('prompts').innerHTML=tips[lang()].map(t=>btn('example',t,'prompt',t)).join('');$('speech').textContent=''}
 $('language').onchange()
 
 $('waves').innerHTML=Array.from({length:110},(_,i)=>{
@@ -215,6 +258,7 @@ $('waves').innerHTML=Array.from({length:110},(_,i)=>{
 }).join('')
 function showVoice(mode=''){
   active=!!mode
+  if(!active)clearTimeout(sessionTimer)
   $('mic').innerHTML=icon(active?'square':'mic')
   $('mic').setAttribute('aria-label',active?'End voice command':'Start voice command')
   $('language').disabled=active
@@ -252,12 +296,15 @@ async function talk(enableMic=true,browserOnly=false){
    const {startVoice}=await import('./voice.js')
    if(token!==callNumber)return
    revision=0
-   const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,onPlan:p=>{
+   const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,focus,onPlan:p=>{
     if(token!==callNumber)return
     if(p.revision!==revision||pending){sync();notify('The plan changed. Repeat that command.');return}
     run(p.scenario,'',p)
    },onEnd:end,onReady:()=>{if(token===callNumber)showVoice(enableMic?'Listening · Voqalize':'Type to talk · Voqalize')}})
    if(token!==callNumber||!active){await client.disconnect();return}
+   sessionTimer=setTimeout(async()=>{if(token===callNumber&&active){
+    await talk();$('speech').textContent='Voice stopped after two minutes to conserve credits. Tap to reconnect.'
+   }},120000)
    failed=false;voice=client;sync();$('speech').textContent=enableMic?'Speak or type a command.':'Mic off. Type a command or choose an example.'
  }else{
    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
@@ -281,3 +328,71 @@ $('handsfree').onclick=()=>talk(false)
 showVoice()
 const checkProvider=fetch('/api/health',{signal:AbortSignal.timeout(12000)}).then(r=>r.json()).then(d=>{config=d.voice;if(!active)showVoice()}).catch(()=>{})
 run(s)
+
+function showContext(){
+  const prompts=focus?['Why?', 'They declined cover', 'They can stay until 4 PM']:
+    cur.callbacks?['Who needs a callback?', 'What if no cover?']:['What if no cover?']
+  $('context').innerHTML=lang()==='en'?'<div class="contextLabel">'+(focus?'Follow up on #'+focus:'Explore this plan')+'</div>'+
+    prompts.map(t=>btn('example',t,'prompt',t)).join(''):''
+}
+function showOffer(){
+  const range=s.request_from?'<div class="line"><small>New slots from '+clock(Math.min(300,15*Math.ceil(s.request_from/15)))+'</small>'+btn('all-times','Clear time limit','link')+'</div>':''
+  modal('Keep the return time',range+proposal(s,cur,offer),
+    btn('close','Keep plan')+(offer.slots.length?btn('later','Try later')+btn('accept-cover','Preview '+offer.scheduled+' visits','primary'):
+      btn('settings','Edit scenario','primary')))
+}
+function whatIf(){
+  const summary=(title,n,c)=>'<div class="line case"><b>'+title+'</b><strong>'+n+'/18</strong><span>'+c+' callbacks</span></div>'
+  modal('Compare staffing','<p>Same patient constraints, '+clock(s.delay)+' return, '+names[s.plan]+' plan. Your preview is unchanged.</p>'+
+    summary('Current',cur.scheduled,cur.callbacks)+summary(alternate.cover?'With cover':'No cover',alternate.scheduled,alternate.callbacks)+
+    '<div class="explain">'+(s.plan==='continuity'?'The Same doctor plan never transfers visits.':
+    'The alternative needs '+alternate.transfers+' transfers. Longest wait among scheduled visits is '+mins(alternate.maximum)+'.')+'</div>',
+    btn('close','Keep current plan')+(s.plan!=='continuity'?btn('flip-cover','Preview alternative','primary'):''))
+}
+async function challenge(){
+  filter='All';$('search').value=''
+  await run({...baseline,delay:120})
+  if(s.delay!==120)return
+  $('speech').textContent='One callback remains. Ask “Who needs a callback?” then “Find extra cover”.'
+  if(innerWidth<761)$('routes').scrollIntoView({block:'start'})
+}
+function download(name,type,content){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([content],{type}))
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function calendarDialog(){
+  if(!saved()||!cur.scheduled)return
+  modal('Export a training calendar','<p>Download '+cur.scheduled+' tentative appointments with fictional IDs in an .ics file. Callbacks, names and contacts are excluded. No invitations are sent.</p><label class="field">Training date · India time<input type="date" min="2000-01-01" max="2099-12-31" id="trainingDay" required></label><p>Import only into a test calendar. Times display in the calendar’s local timezone.</p>',btn('review','Back')+btn('download-calendar','Download .ics','primary'))
+}
+function exportCalendar(){
+  if(!saved()||!$('trainingDay').reportValidity())return
+  download('queue-rescue-training.ics','text/calendar',calendar(cur.rows,$('trainingDay').value))
+}
+function trialIntro(){
+  if(trial)return endTrial()
+  modal('Test a shift','<p>Try a timed, synthetic task. The doctor is two hours late. Keep that return time and fit all 18 visits with as little additional cover as possible.</p><div class="explain">Start with a fresh example. Use the mic, type or click. Stop at a preview, then press Check result.</div><p>Only time, task completion and counts go into the optional local report. No audio, typed text or personal details are included. Voice uses the selected speech service.</p>',btn('close','Cancel')+btn('start-trial','Start timer','primary'))
+}
+async function startTrial(){
+  if(trial)return
+  const previous=s
+  filter='All';$('search').value=''
+  await run({...baseline,delay:120})
+  if(s===previous)return
+  trial={previous,start:performance.now()}
+  $('trial').hidden=false
+  $('review').textContent='Check result'
+  $('trial').scrollIntoView({block:'nearest'})
+}
+function endTrial(){
+  if(!trial)return
+  const done=s.delay===120&&s.plan==='balanced'&&s.extra.length===1&&cur.scheduled===18&&s.cover&&!s.protect&&
+    s.deadlines['14']===210&&Object.keys(s.deadlines).length===1&&!s.locked.length&&!s.declined.length
+  if(!done)return modal('Keep working?','<p>Keep the original patient limits, Balanced plan and 2 PM return. The goal is 18 visits with just one more 15-minute slot. The timer is still running.</p>',btn('exit-trial','End without saving')+btn('close','Continue','primary'))
+  if(!trialResult)trialResult={case:'fixed-return-120',synthetic:true,elapsedSeconds:Math.round((performance.now()-trial.start)/100)/10,visits:18,extraCoverMinutes:15,completed:true}
+  modal('All 18 visits fit','<div class="impact"><strong>'+trialResult.elapsedSeconds+'s</strong><div>Time to preview<small>One extra slot · 2 PM return</small></div></div><p>This is a single practice run. It cannot establish how much time a clinic saves.</p>',btn('log-trial','Download result')+btn('exit-trial','Restore desk','primary'))
+}
+async function exitTrial(){
+  const previous=trial.previous
+  await run(previous,'',null,()=>{trial=null;trialResult=null;$('trial').hidden=true;return true})
+}

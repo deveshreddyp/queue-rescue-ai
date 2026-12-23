@@ -1,0 +1,13 @@
+{
+  "seed": 23877,
+  "shifts": 1000,
+  "requests": 18000,
+  "firstAvailable": 11851,
+  "balanced": 12246,
+  "more": 292,
+  "ties": 708,
+  "fewer": 0,
+  "withExtraCover": 15286,
+  "improvedWithCover": 634,
+  "fullRescues": 126
+}

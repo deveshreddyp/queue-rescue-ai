@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from voqalize.sdk import (Brain, Action, AppEvent, AppEvents, SpeechChunk, SpeechEnd,
                            SpeechStart, SessionRejected, run_session)
 from rescue.commands import Request, Language, GREET, interpret
-from rescue.planner import Scenario, LANGS, report, return_window
+from rescue.planner import Scenario, LANGS, report, return_window, cover_offer, alternatives
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -20,6 +20,7 @@ class ShowPlan(Action):
 
 
 class DeskChanged(AppEvent):
+    focus: int | None = None
     scenario: Scenario
     revision: int
 
@@ -30,7 +31,7 @@ events = AppEvents(DeskChanged)
 class RescueBrain(Brain):
     async def on_session_start(self, session):
         try:
-            self.req=Request(scenario=session.init.get("scenario",{}),lang=session.init.get('lang','en'))
+            self.req=Request(scenario=session.init.get("scenario",{}),lang=session.init.get('lang','en'),focus=session.init.get('focus'))
         except ValidationError:
             self.req=Request()
         self.revision=0
@@ -42,12 +43,14 @@ class RescueBrain(Brain):
         event=events.parse(msg)
         if isinstance(event,DeskChanged) and event.revision>=self.revision:
             self.req.scenario=event.scenario
+            self.req.focus=event.focus if event.focus and 1<=event.focus<=18 else None
             self.revision=event.revision
 
     async def on_user_message(self,session,msg):
         self.req.command=msg.text if len(msg.text)<=280 else "help"
         result=interpret(self.req)
         self.req.scenario=Scenario(**result['scenario'])
+        self.req.focus=result["patient"]
         session.dispatch(ShowPlan(**result,revision=self.revision))
         yield SpeechStart()
         yield SpeechChunk(result["text"])
@@ -96,5 +99,7 @@ def health():
 def plan(req:Request):
     result=interpret(req)
     state=Scenario(**result['scenario'])
-    return dict(**result,plans=report(state),window=return_window(state))
+    plans=report(state)
+    return dict(**result,plans=plans,window=return_window(state),
+                offer=cover_offer(state,plans[state.plan]),alternate=alternatives(state))
 

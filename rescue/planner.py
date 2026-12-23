@@ -18,6 +18,17 @@ class Scenario(BaseModel):
     locked: list[int] = Field(default_factory=list)
     cover: bool = True
     protect: bool = False
+    # Earliest time to request new capacity. Confirmed slots are unaffected.
+    request_from: int = Field(default=0, ge=0, le=300)
+    declined: list[int] = Field(default_factory=list, max_length=18)
+    extra: list[int] = Field(default_factory=list, max_length=15)
+
+    @field_validator("extra")
+    @classmethod
+    def valid_extra(cls, value):
+        if len(set(value)) != len(value) or any(t not in range(0,CLOSE,DURATION) or t in COVER for t in value):
+            raise ValueError("Only unused quarter-hour cover slots are available")
+        return sorted(value)
 
     @field_validator("deadlines")
     @classmethod
@@ -26,7 +37,7 @@ class Scenario(BaseModel):
             raise ValueError("Use patients 1–18 and departure times from noon to 5 PM")
         return value
 
-    @field_validator("locked")
+    @field_validator("locked","declined")
     @classmethod
     def valid_ids(cls, value):
         if len(set(value)) != len(value) or any(i not in range(1,19) for i in value):
@@ -44,7 +55,7 @@ def patients(s):
     return [dict(id=i, name=name, booked=(i-1)*15, arrived=i<=4,
                  lang=LANGS[(i-1)%4], deadline=s.deadlines.get(str(i), CLOSE),
                  fixed=i in s.locked or (i<=4 and s.protect),
-                 transfer=i not in (2,7,12,16))
+                 declined=i in s.declined, transfer=i not in (2,7,12,16) and i not in s.declined)
             for i,name in enumerate(NAMES,1)]
 
 
@@ -107,12 +118,13 @@ def summarize(rows):
                 changes=sum(r['start']!=r['booked'] or bool(r['doctor']) for r in rows))
 
 
-def schedule(s,plan):
+def schedule(s,plan,*,offer_cover=False):
     people = patients(s)
     slots = [(t,0) for t in range(((s.delay+14)//15)*15,CLOSE,15)]
+    available=sorted((*COVER,*s.extra))
     if plan in ('fifo','greedy'):
         if plan=='greedy' and s.cover:
-            slots=sorted(slots+[(t,1) for t in COVER])
+            slots=sorted(slots+[(t,1) for t in available])
         chosen = []
         for r in people:
             # Same hard constraints, first-come order, optional cover.
@@ -122,14 +134,37 @@ def schedule(s,plan):
             chosen.append(slot or (None,None))
     else:
         if s.cover:
-            slots += [(t,1) for t in COVER]
+            slots += [(t,1) for t in available]
+        optional = set()
+        if offer_cover and s.cover and plan != 'continuity':
+            optional = {t for t in range(0,CLOSE,DURATION) if t >= s.request_from and t not in available}
+            slots += [(t,1) for t in sorted(optional)]
         slots += [(None,None)]*len(people)
-        idx = assign([[cost(r,x,plan) for x in slots] for r in people])
+        def priority(r,x):
+            base=cost(r,x,plan)
+            if not optional or base>=10**10:
+                return base
+            # All secondary costs over 18 visits together are below 20M.
+            # Buy a slot only if it saves a visit. One more callback costs
+            # more than all 15 possible new slots and all secondary costs.
+            if x[0] is None:
+                return 500_000_000+base
+            return base+(20_000_000 if x[1]==1 and x[0] in optional else 0)
+        idx = assign([[priority(r,x) for x in slots] for r in people])
         chosen = [slots[j] for j in idx]
     for r,(t,d) in zip(people,chosen):
         r.update(start=t,doctor=d)
         if t is None:
-            why = "Staff review required. No slot assigned within the available hours and constraints."
+            valid=[x for x in [(a,0) for a in range(((s.delay+14)//15)*15,CLOSE,15)]+
+                   ([(a,1) for a in available] if s.cover and plan!='fifo' else []) if cost(r,x,plan)<10**10]
+            if r['deadline'] < r['booked']+DURATION:
+                why="The departure limit is earlier than the end of the booked visit."
+            elif r['fixed'] and not valid:
+                why="The booked time is locked and no eligible doctor is free at that time."
+            elif not valid:
+                why="No eligible slot fits between the booking and departure limit."
+            else:
+                why=f"All {len(valid)} eligible slots are allocated. The plan favours keeping visits and limiting delays."
         elif d:
             why = "Eligible for cover. This slot uses Dr Meera’s spare capacity."
         elif t == r['booked']:
@@ -169,3 +204,42 @@ def return_window(s):
     return dict(latest=t,missed=0,next_fit=check(t+DURATION)['scheduled'] if t<CLOSE else None,
                 recovered=[dict(id=r['id'],start=solution['rows'][r['id']-1]['start'])
                            for r in current['rows'] if r['start'] is None])
+
+def cover_offer(s, current=None):
+    """Find the fewest additional quarter hours attaining the best possible count.
+
+    Existing cover slots stay available. Never change the delayed doctor's
+    start, any patient constraint, or the selected plan. All new supply is
+    hypothetical until staff confirm. Return the same schedule the UI previews.
+    """
+    current=current or schedule(s,s.plan)
+    def unchanged(reason):
+        return dict(reason=reason, slots=[], recovered=[], displaced=[], changes=[],
+                    scheduled=current['scheduled'], callbacks=current['callbacks'])
+    if not current['callbacks']:
+        return unchanged("Everyone already fits. No extra cover is needed.")
+    if not s.cover or s.plan=='continuity':
+        return unchanged("Cover is off for this plan. Choose a plan with cover to explore extra slots.")
+    optimum=schedule(s,s.plan,offer_cover=True)
+    added=sorted(r['start'] for r in optimum['rows'] if r['doctor']==1
+                 and r['start'] not in COVER and r['start'] not in s.extra)
+    if not added:
+        return unchanged("No remaining slot with Dr Meera can save another visit under these constraints.")
+    candidate=s.model_copy(update={'extra':sorted(s.extra+added)})
+    result=schedule(candidate,s.plan)
+    changes=[dict(id=a['id'],before=a['start'],after=b['start'],was=a['doctor'],doctor=b['doctor'])
+             for a,b in zip(current['rows'],result['rows'])
+             if (a['start'],a['doctor'])!=(b['start'],b['doctor'])]
+    gain=result['scheduled']-current['scheduled']
+    return dict(reason=f"{gain} additional {'visit fits' if gain==1 else 'visits fit'} with {len(added)*15} extra minutes of cover.",
+                slots=added, recovered=[c['id'] for c in changes if c['before'] is None],
+                displaced=[c['id'] for c in changes if c['after'] is None],
+                changes=changes,scheduled=result['scheduled'],callbacks=result['callbacks'])
+
+
+def alternatives(s):
+    """Compare the same plan with and without the cover clinician."""
+    other=s.model_copy(update={'cover':not s.cover})
+    compared=schedule(other,s.plan)
+    return dict(cover=other.cover,scheduled=compared['scheduled'],callbacks=compared['callbacks'],
+                maximum=compared['maximum'],transfers=compared['transfers'])

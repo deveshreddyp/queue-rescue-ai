@@ -3,7 +3,7 @@ import re
 import unicodedata
 from typing import Literal
 from pydantic import BaseModel, Field
-from .planner import Scenario, schedule, clock, LANGS, return_window
+from .planner import Scenario, schedule, clock, LANGS, return_window, cover_offer, alternatives
 
 Language = Literal["en","kn","te","hi"]
 GREET = ["Tell me the delay or ask me to compare plans.", "ತಡ ಎಷ್ಟು ಎಂದು ಹೇಳಿ ಅಥವಾ ಯೋಜನೆಗಳನ್ನು ಹೋಲಿಸಿ.", "ఆలస్యం ఎంత చెప్పండి లేదా ప్రణాళికలను పోల్చండి.", "देरी बताइए या योजनाओं की तुलना कीजिए।"]
@@ -18,6 +18,7 @@ class Request(BaseModel):
     scenario: Scenario = Field(default_factory=Scenario)
     command: str = Field(default="", max_length=280)
     lang: Language = "en"
+    focus: int | None = Field(default=None, ge=1, le=18, strict=True)
 
 
 def interpret(req):
@@ -37,7 +38,81 @@ def interpret(req):
         return reply("view","")
     action = "preview"
     patient = None
-    m = re.search(r'(?:patient|token|रोगी|मरीज|ಪೇಷಂಟ್|ರೋಗಿ|రోగి|పేషెంట్|#|^p)\s*(?:number|no\.?|#)?\s*(\d+)',t)
+    t=t.replace("’","'").replace("can not","cannot")
+    t=re.sub(r"\b(an?|1) (?:and a half hours?|hour and a half)\b","90 minutes",t)
+    t=re.sub(r"\bhalf (?:an? )?hour\b","30 minutes",t)
+    person=r'(?:patient|token|रोगी|मरीज|ಪೇಷಂಟ್|ರೋಗಿ|రోగి|పేషెంట్|#|^p)\s*(?:number|no\.?|#)?\s*(\d+)'
+    matches=list(re.finditer(person,t))
+    if len(matches)>1 or re.search(r"\b(?:don't|do not|never|not yet|ignore|cancel|except|instead of)\b",t):
+        return reply("help","Nothing changed. Give one positive instruction at a time.")
+    follow=re.search(r"^(?:they|he|she|their|that patient|this patient|them|why|what about them)\b", t)
+    if not matches and follow and re.search(r"leave|stay|finish|deadline|declin|refus|transfer|cover|switch|why|their|them",t):
+        if not req.focus:
+            return reply("help","Which patient? Say a number, for example, explain patient 5.")
+        t=f"patient {req.focus} "+t
+    m=re.search(person,t)
+    if not m and re.search(r"who (?:still )?(?:needs|requires|is|was)|who.*(?:call ?back|left out|unassigned)|which (?:patients?|visits?).*(?:call ?back|unassigned)|show (?:the )?call ?backs?",t):
+        if not re.search(r"call[ -]?back|left out|unassigned|missed|call back",t):
+            return reply('help',HELP[l])
+        missing=[row for row in schedule(s,s.plan)['rows'] if row['start'] is None]
+        if not missing:
+            return reply('callbacks','All 18 visits fit. No callbacks remain.')
+        row=missing[0]
+        if len(missing)>1:
+            return reply('callbacks',f"{len(missing)} patients need callbacks. Choose a patient number for details.")
+        return reply('callbacks',f"Patient {row['id']} needs a callback. "+row['reason'],row['id'])
+    # What-if questions never alter the preview. Offer a distinct click to adopt.
+    if not m and re.search(r"without (?:any )?cover|no cover|cover (?:is )?(?:gone|unavailable)|with cover",t) and re.search(r"what if|how many|could|would|what happens|suppose|what about",t):
+        want=bool(re.search(r"\bwith cover",t))
+        if want==s.cover:
+            return reply("info","This is already the current cover setting. "+str(schedule(s,s.plan)['scheduled'])+" visits fit.")
+        alt=alternatives(s)
+        return reply('whatif',("With" if want else "Without")+f" cover, {alt['scheduled']} visits fit and {alt['callbacks']} need callbacks. Your preview has not changed.")
+    later=re.search(r"\b(?:later (?:time|cover|slot)|try later|later please|that(?:'s| is) too early|next (?:option|time|slot))\b",t)
+    cutoff=re.search(r"\b(?:extra|additional|more|spare) (?:cover|slots?|time).*?\b(after|from|before|starting at) (.+)$",t)
+    from_start=re.fullmatch(r"(?:reset|clear) (?:the )?(?:cover search|cover limit)[.!? ]*",t)
+    if not m and (later or cutoff or from_start or re.search(r"(?:find|extra|more|minimum|another|request|add|offer|preview|need|spare|borrow).*\b(?:cover|slots?|capacity|help|minutes of cover)\b|cover options|can(?:not|'t) (?:come|return|get) (?:back )?(?:any )?earl|अतिरिक्त समय|ಹೆಚ್ಚುವರಿ ಸಮಯ|అదనపు సమయం",t)):
+        if from_start:
+            s.request_from=0
+        elif cutoff:
+            time=re.fullmatch(r"(\d{1,2})(?:[:. ](\d{2}))?\s*(pm)?[.!? ]*",cutoff[2])
+            if (not time or int(time[2] or 0)>59 or not 1<=int(time[1])<=17 or
+                    (cutoff[1]=='before' and not re.search(r'\bno (?:extra|additional|more|spare)',t))):
+                return reply('help',"Try find extra cover from 1 PM.")
+            boundary=int(time[1])%12*60+int(time[2] or 0)+(cutoff[1]=='after')
+            if boundary>300:
+                return reply('help',"The clinic closes at 5 PM.")
+            s.request_from=boundary
+        elif later and not re.search(r"\d",t):
+            previous=cover_offer(s)
+            if not previous['slots']:
+                return reply('cover',previous['reason'])
+            s.request_from=previous['slots'][0]+15
+        elif re.search(r"\b(?:without|no|remove|disable|less)\b",t):
+            return reply('help',"Nothing changed. Ask for extra cover or say turn off cover.")
+        # One bounded compound instruction, e.g. "two hours late, find extra cover".
+        elif re.search(r"\d",t):
+            split=re.split(r"\s*(?:,| and | then |[.?!] )\s*",t,maxsplit=1)
+            if len(split)!=2 or not re.search(r"late|delay|behind",split[0]) or re.search(r"\d",split[1]):
+                return reply("help","Set the delay first, then ask for extra cover.")
+            first=interpret(Request(scenario=s,command=split[0],lang=req.lang))
+            if first["action"]!="preview":
+                return reply('help',HELP[l])
+            s=Scenario(**first['scenario'])
+        offer=cover_offer(s)
+        if not offer['slots']:
+            return reply("cover",offer['reason'])
+        count=len(offer['slots'])
+        slot=clock(offer['slots'][0])
+        n=offer['scheduled']
+        request=("a 15-minute slot at "+slot if count==1 else f"{count} extra slots, the first at {slot}")
+        words=[f"Ask Dr Meera for {request}. {n} visits would fit. Say try later for another option.",
+            f"ಮೊದಲ ಹೆಚ್ಚುವರಿ ಸಮಯ {slot}. {n} ಭೇಟಿಗಳು ಸಾಧ್ಯ. ಪರದೆಯ ಮೇಲೆ ಪರಿಶೀಲಿಸಿ.",
+            f"మొదటి అదనపు సమయం {slot}. {n} మందికి సమయం ఉంది. తెరపై సమీక్షించండి.",
+            f"पहला अतिरिक्त समय {slot} है। {n} मुलाकातें संभव हैं। स्क्रीन पर जाँच करें।"]
+        return reply("cover",words[l])
+    if re.search(r"^(?:what if|suppose|would |should |could |can (?:we|i) )",t) and not re.search(r"fit (?:all|everyone)|compare|explain|show|when",t):
+        return reply("help","Try what if there is no cover. Other changes need an explicit instruction.")
     if re.search(r'latest return|return window|when (?:must|should|does|can).*doctor.*(?:back|return)|how (?:early|soon|late).*doctor|(?:fit|save|see) (?:everyone|all)|avoid (?:the |a |all )?call[ -]?backs?|rescue (?:the )?queue',t):
         window=return_window(s)
         limit=window['latest']
@@ -52,22 +127,29 @@ def interpret(req):
         if not 1<=patient<=18:
             return reply("help","Choose a patient number from 1 to 18.")
         key=str(patient)
-        if re.search('unlock|unpin',t):
+        if re.search(r'\b(?:and|or|also)\b.*(?:\d|lock|transfer|cover|limit|deadline)|\b(?:not|neither|do so)\b',t):
+            return reply('help',"Nothing changed. Give one clear patient instruction.")
+        if re.search(r"declin|refus|cannot (?:switch|transfer|see)|can't (?:switch|transfer|see)|no transfer|original doctor only|won't transfer|doesn't want",t) and re.search(r"transfer|cover|switch|meera|original doctor",t):
+            if patient not in s.declined:
+                s.declined.append(patient)
+        elif re.search(r"(?:accepts?|allows?|open to|can) (?:a |the )?(?:cover|transfer|switch)",t):
+            s.declined=[i for i in s.declined if i!=patient]
+        elif re.search('unlock|unpin',t):
             s.locked=[i for i in s.locked if i!=patient]
-        elif re.search('lock|pin|keep the time',t):
+        elif re.search(r'\b(?:lock|pin)\b|keep the time',t):
             if patient not in s.locked:
                 s.locked.append(patient)
-        elif re.search("remove|clear",t):
+        elif re.search(r"(?:remove|clear).*?(?:deadline|limit)",t):
             s.deadlines.pop(key,None)
-        elif re.search(r'leave|before|finish|by |पहले|बजे|ಒಳಗೆ|ಗಂಟೆ|లోపు|గంట|deadline',t):
-            time=re.search(r'(\d{1,2})(?:[:. ](\d{2}))?\s*(am|pm)?',t[m.end():])
+        elif re.search(r'leave|before|finish|by |stay until|पहले|बजे|ಒಳಗೆ|ಗಂಟೆ|లోపు|గంట|deadline',t):
+            time=re.search(r'(?<![\d:-])(\d{1,2})(?:[:. ](\d{2}))?\s*(am|pm)?[.!? ]*$',t[m.end():])
             if not time or time[3]=='am' or int(time[2] or 0)>59 or not 1<=int(time[1])<=17:
                 return reply("help","Give a departure time between noon and 5 PM.")
             end=int(time[1])%12*60+int(time[2] or 0)
             if end>300:
                 return reply("help","The clinic closes at 5 PM.")
             s.deadlines[key]=end
-        elif re.search("why|explain|show|when|details|क्यों|ಏಕೆ|ఎందుకు",t):
+        elif re.search("why|explain|show|when|details|what about them|क्यों|ಏಕೆ|ఎందుకు",t):
             action="detail"
         else:
             return reply("help","Try ‘Explain patient 14’ or ‘Patient 14 must leave by 4 PM’.")
@@ -116,7 +198,9 @@ def interpret(req):
     msg=[f"{n} {'visit fits' if n==1 else 'visits fit'}. {c} {'needs' if c==1 else 'need'} a callback.",f"{n} ಭೇಟಿಗಳು ಸಾಧ್ಯ. {c} ಜನರಿಗೆ ಕರೆ ಮಾಡಬೇಕು.",f"{n} మందికి సమయం ఉంది. {c} మందికి ఫోన్ చేయాలి.",f"{n} मुलाकातें संभव हैं। {c} लोगों को फोन करना होगा।"][l]
     if patient:
         r=result['rows'][patient-1]
-        slot=clock(r['start']) if r['start'] is not None else '—'
+        slot=clock(r['start']) if r['start'] is not None else 'callback'
+        if r['declined']:
+            slot+=". Transfer declined"
         msg=[f"Patient {patient}, {slot}. {r['reason']}",f"ರೋಗಿ {patient}, {slot}. "+msg,f"రోగి {patient}, {slot}. "+msg,f"मरीज {patient}, {slot}. "+msg][l]
     elif l==0:
         if action=="compare":
