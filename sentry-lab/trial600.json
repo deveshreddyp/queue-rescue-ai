@@ -1,0 +1,3602 @@
+[
+  {
+    "id": "T001",
+    "text": "What is our callback total at the moment?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T002",
+    "text": "We are short on time at reception. What is our callback total at the moment?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T003",
+    "text": "What is our callback ttoal at the moment?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T004",
+    "text": "Any visits that still need a call back today?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T005",
+    "text": "I just got back to the front desk. Any visits that still need a call back today?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T006",
+    "text": "Any visits that stlil need a call back today?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T007",
+    "text": "How many callers will we have to ring back?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T008",
+    "text": "The manager is looking at the callback figures. How many callers will we have to ring back?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T009",
+    "text": "How many calelrs will we have to ring back?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T010",
+    "text": "Does anyone still need a callback after the delay?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T011",
+    "text": "That backup suggestion is on my screen. Does anyone still need a callback after the delay?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T012",
+    "text": "Does anyone sitll need a callback after the delay?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T013",
+    "text": "Give me the callback headcount for this shift.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T014",
+    "text": "The first cover option is still on screen. Give me the callback headcount for this shift.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T015",
+    "text": "Give me the callbcak headcount for this shift.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T016",
+    "text": "How many in the queue need calling back?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T017",
+    "text": "We are discussing the waiting list. How many in the queue need calling back?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T018",
+    "text": "How many in the queue need claling back?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T019",
+    "text": "How long is the list of people we couldn't fit in?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T020",
+    "text": "The clinic is still open. How long is the list of people we couldn't fit in?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T021",
+    "text": "How long is the list of people we cuoldn't fit in?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T022",
+    "text": "Number awaiting callbacks this afternoon?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T023",
+    "text": "The queue was busy this morning. Number awaiting callbacks this afternoon?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T024",
+    "text": "Numebr awaiting callbacks this afternoon?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T025",
+    "text": "Does reception have callbacks pending for this clinic?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T026",
+    "text": "The doctor is running late this shift. Does reception have callbacks pending for this clinic?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T027",
+    "text": "Does reception have callbcaks pending for this clinic?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T028",
+    "text": "Will we finish with any callbacks left?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T029",
+    "text": "We were discussing a later start. Will we finish with any callbacks left?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T030",
+    "text": "Will we finish with any acllbacks left?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T031",
+    "text": "Can everyone on the list be seen by closing?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T032",
+    "text": "The queue was busy this morning. Can everyone on the list be seen by closing?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T033",
+    "text": "Can everyone on the list be seen by cloisng?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T034",
+    "text": "Are all our visits covered by the times we already have?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T035",
+    "text": "The doctor is running late this shift. Are all our visits covered by the times we already have?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T036",
+    "text": "Are all our visits covered by the times we alraedy have?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T037",
+    "text": "Does the current schedule fit the entire queue?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T038",
+    "text": "We were discussing a later start. Does the current schedule fit the entire queue?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T039",
+    "text": "Does the current shcedule fit the entire queue?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T040",
+    "text": "Can we fit today's appointments into working hours?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T041",
+    "text": "We are short on time at reception. Can we fit today's appointments into working hours?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T042",
+    "text": "Can we fit toady's appointments into working hours?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T043",
+    "text": "Is anyone missing a time on the current plan?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T044",
+    "text": "I just got back to the front desk. Is anyone missing a time on the current plan?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T045",
+    "text": "Is aynone missing a time on the current plan?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T046",
+    "text": "Are any bookings without a place today?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T047",
+    "text": "The manager is looking at the callback figures. Are any bookings without a place today?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T048",
+    "text": "Are any bookings without a plcae today?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T049",
+    "text": "Can all the people waiting be accommodated this shift?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T050",
+    "text": "That backup suggestion is on my screen. Can all the people waiting be accommodated this shift?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T051",
+    "text": "Can all the people waiting be accommodated this sihft?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T052",
+    "text": "Is there a slot for every patient in line?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T053",
+    "text": "The first cover option is still on screen. Is there a slot for every patient in line?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T054",
+    "text": "Is there a slot for evrey patient in line?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T055",
+    "text": "Does today's roster leave anyone out?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T056",
+    "text": "We are discussing the waiting list. Does today's roster leave anyone out?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T057",
+    "text": "Does today's roster leave aynone out?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T058",
+    "text": "Do the current timings work for all eighteen?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T059",
+    "text": "The clinic is still open. Do the current timings work for all eighteen?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T060",
+    "text": "Do the current timings work for all eigheten?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T061",
+    "text": "How many slots on the schedule have patients in them?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T062",
+    "text": "The first cover option is still on screen. How many slots on the schedule have patients in them?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T063",
+    "text": "How many slots on the schedule have pateints in them?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T064",
+    "text": "Show me how many people can still be seen.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T065",
+    "text": "We are discussing the waiting list. Show me how many people can still be seen.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T066",
+    "text": "Show me how many peolpe can still be seen.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T067",
+    "text": "How many of the planned visits have times?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T068",
+    "text": "The clinic is still open. How many of the planned visits have times?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T069",
+    "text": "How many of the planned vistis have times?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T070",
+    "text": "Count the booked patients who fit by closing.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T071",
+    "text": "The queue was busy this morning. Count the booked patients who fit by closing.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T072",
+    "text": "Conut the booked patients who fit by closing.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T073",
+    "text": "How many people can today's team get through?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T074",
+    "text": "The doctor is running late this shift. How many people can today's team get through?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T075",
+    "text": "How many pepole can today's team get through?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T076",
+    "text": "Number of appointments with slots right now?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T077",
+    "text": "We were discussing a later start. Number of appointments with slots right now?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T078",
+    "text": "Number of appointmnets with slots right now?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T079",
+    "text": "How many visits are we currently able to handle?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T080",
+    "text": "We are short on time at reception. How many visits are we currently able to handle?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T081",
+    "text": "How many viists are we currently able to handle?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T082",
+    "text": "How many will get seen under this plan?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T083",
+    "text": "I just got back to the front desk. How many will get seen under this plan?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T084",
+    "text": "How many will get seen udner this plan?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T085",
+    "text": "Can you count those scheduled to be seen today?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T086",
+    "text": "The manager is looking at the callback figures. Can you count those scheduled to be seen today?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T087",
+    "text": "Can you count thsoe scheduled to be seen today?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T088",
+    "text": "What's the tally of visits that fit the rota?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T089",
+    "text": "That backup suggestion is on my screen. What's the tally of visits that fit the rota?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T090",
+    "text": "What's the tally of viists that fit the rota?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T091",
+    "text": "Check my current queue totals.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T092",
+    "text": "I just got back to the front desk. Check my current queue totals.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T093",
+    "text": "Chcek my current queue totals.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T094",
+    "text": "How are the numbers looking for this clinic?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T095",
+    "text": "The manager is looking at the callback figures. How are the numbers looking for this clinic?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T096",
+    "text": "How are the numbers looknig for this clinic?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T097",
+    "text": "Give me the count for the waiting list.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T098",
+    "text": "That backup suggestion is on my screen. Give me the count for the waiting list.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T099",
+    "text": "Give me the count for the watiing list.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T100",
+    "text": "Show the queue breakdown for reception.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T101",
+    "text": "The first cover option is still on screen. Show the queue breakdown for reception.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T102",
+    "text": "Show the queue breakdwon for reception.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T103",
+    "text": "Where do we stand on appointments versus callbacks?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T104",
+    "text": "We are discussing the waiting list. Where do we stand on appointments versus callbacks?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T105",
+    "text": "Whree do we stand on appointments versus callbacks?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T106",
+    "text": "Tell me our scheduled and outstanding counts, please.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T107",
+    "text": "The clinic is still open. Tell me our scheduled and outstanding counts, please.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T108",
+    "text": "Tell me our schedueld and outstanding counts, please.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T109",
+    "text": "How many are in line and how many have a time?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T110",
+    "text": "The queue was busy this morning. How many are in line and how many have a time?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T111",
+    "text": "How many are in line and how mnay have a time?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T112",
+    "text": "Queue summary for the delayed doctor please.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T113",
+    "text": "The doctor is running late this shift. Queue summary for the delayed doctor please.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T114",
+    "text": "Queue summary for the delayed dcotor please.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T115",
+    "text": "Can I get today's headcount split by status?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T116",
+    "text": "We were discussing a later start. Can I get today's headcount split by status?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T117",
+    "text": "Can I get tdoay's headcount split by status?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T118",
+    "text": "I just need the totals for this afternoon's list.",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T119",
+    "text": "We are short on time at reception. I just need the totals for this afternoon's list.",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T120",
+    "text": "I just need the totals for this aftrenoon's list.",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T121",
+    "text": "If we leave things as they are, how many miss out?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T122",
+    "text": "The doctor is running late this shift. If we leave things as they are, how many miss out?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T123",
+    "text": "If we leave thigns as they are, how many miss out?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T124",
+    "text": "Before we look for help, how many are still waiting?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T125",
+    "text": "We were discussing a later start. Before we look for help, how many are still waiting?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T126",
+    "text": "Before we look for help, how many are sitll waiting?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T127",
+    "text": "How many are unassigned without any new cover?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T128",
+    "text": "We are short on time at reception. How many are unassigned without any new cover?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T129",
+    "text": "How many are nuassigned without any new cover?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T130",
+    "text": "How many are left out with the staff already here?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T131",
+    "text": "I just got back to the front desk. How many are left out with the staff already here?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T132",
+    "text": "How many are left out with the satff already here?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T133",
+    "text": "Before we book anyone, what's the queue count?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T134",
+    "text": "The manager is looking at the callback figures. Before we book anyone, what's the queue count?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T135",
+    "text": "Before we book anyone, what's the qeuue count?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T136",
+    "text": "Without accepting that slot, do all visits fit?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T137",
+    "text": "That backup suggestion is on my screen. Without accepting that slot, do all visits fit?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T138",
+    "text": "Without accepting that slot, do all vsiits fit?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T139",
+    "text": "Keep the offer pending. What are the queue numbers?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T140",
+    "text": "The first cover option is still on screen. Keep the offer pending. What are the queue numbers?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T141",
+    "text": "Keep the offer pending. What are the queue nmubers?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T142",
+    "text": "If we skip extra staff, who's left out by count only?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T143",
+    "text": "We are discussing the waiting list. If we skip extra staff, who's left out by count only?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T144",
+    "text": "If we skip extra stfaf, who's left out by count only?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T145",
+    "text": "Hold off on any search. How many still need a callback?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T146",
+    "text": "The clinic is still open. Hold off on any search. How many still need a callback?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T147",
+    "text": "Hold off on any serach. How many still need a callback?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T148",
+    "text": "Without changing the list, are any appointments left over?",
+    "label": "check_queue",
+    "family": "direct"
+  },
+  {
+    "id": "T149",
+    "text": "The queue was busy this morning. Without changing the list, are any appointments left over?",
+    "label": "check_queue",
+    "family": "handoff"
+  },
+  {
+    "id": "T150",
+    "text": "Without chnaging the list, are any appointments left over?",
+    "label": "check_queue",
+    "family": "noisy"
+  },
+  {
+    "id": "T151",
+    "text": "Can you suggest a time for another doctor to help?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T152",
+    "text": "We are short on time at reception. Can you suggest a time for another doctor to help?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T153",
+    "text": "Can you sugegst a time for another doctor to help?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T154",
+    "text": "Which clinician cover slot would you recommend first?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T155",
+    "text": "I just got back to the front desk. Which clinician cover slot would you recommend first?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T156",
+    "text": "Which clinician cvoer slot would you recommend first?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T157",
+    "text": "When could a second GP take some of this queue?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T158",
+    "text": "The manager is looking at the callback figures. When could a second GP take some of this queue?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T159",
+    "text": "When colud a second GP take some of this queue?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T160",
+    "text": "What time might a relief doctor be useful?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T161",
+    "text": "That backup suggestion is on my screen. What time might a relief doctor be useful?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T162",
+    "text": "What time might a relief doctor be useufl?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T163",
+    "text": "Please check availability for a substitute doctor today.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T164",
+    "text": "The first cover option is still on screen. Please check availability for a substitute doctor today.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T165",
+    "text": "Please check availability for a subtsitute doctor today.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T166",
+    "text": "Look into physician backup for this afternoon.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T167",
+    "text": "We are discussing the waiting list. Look into physician backup for this afternoon.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T168",
+    "text": "Look into physician backup for this aftrenoon.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T169",
+    "text": "Is a spare clinician an option on this shift?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T170",
+    "text": "The clinic is still open. Is a spare clinician an option on this shift?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T171",
+    "text": "Is a sprae clinician an option on this shift?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T172",
+    "text": "Could an extra doctor see the overflow?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T173",
+    "text": "The queue was busy this morning. Could an extra doctor see the overflow?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T174",
+    "text": "Cuold an extra doctor see the overflow?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T175",
+    "text": "Show when an additional GP could step in.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T176",
+    "text": "The doctor is running late this shift. Show when an additional GP could step in.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T177",
+    "text": "Show when an additional GP colud step in.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T178",
+    "text": "What would be the first opening for a stand-in doctor?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T179",
+    "text": "We were discussing a later start. What would be the first opening for a stand-in doctor?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T180",
+    "text": "What would be the first opening for a satnd-in doctor?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T181",
+    "text": "Find cover for our afternoon backlog.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T182",
+    "text": "The queue was busy this morning. Find cover for our afternoon backlog.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T183",
+    "text": "Find coevr for our afternoon backlog.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T184",
+    "text": "Can I see a fresh proposal for cover?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T185",
+    "text": "The doctor is running late this shift. Can I see a fresh proposal for cover?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T186",
+    "text": "Can I see a fresh proposal for cvoer?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T187",
+    "text": "What extra cover could get us back on track?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T188",
+    "text": "We were discussing a later start. What extra cover could get us back on track?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T189",
+    "text": "What extra cover could get us back on tarck?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T190",
+    "text": "Check for relief cover on the current shift.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T191",
+    "text": "We are short on time at reception. Check for relief cover on the current shift.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T192",
+    "text": "Cehck for relief cover on the current shift.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T193",
+    "text": "Have we any cover options for this delayed list?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T194",
+    "text": "I just got back to the front desk. Have we any cover options for this delayed list?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T195",
+    "text": "Have we any cover optinos for this delayed list?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T196",
+    "text": "What's the earliest useful cover window?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T197",
+    "text": "The manager is looking at the callback figures. What's the earliest useful cover window?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T198",
+    "text": "What's the earliest useful coevr window?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T199",
+    "text": "Suggest a cover time that would help reception.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T200",
+    "text": "That backup suggestion is on my screen. Suggest a cover time that would help reception.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T201",
+    "text": "Suggest a coevr time that would help reception.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T202",
+    "text": "Could you show the first cover slot once more?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T203",
+    "text": "The first cover option is still on screen. Could you show the first cover slot once more?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T204",
+    "text": "Cuold you show the first cover slot once more?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T205",
+    "text": "Look up spare cover for our booked visits.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T206",
+    "text": "We are discussing the waiting list. Look up spare cover for our booked visits.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T207",
+    "text": "Look up spare cvoer for our booked visits.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T208",
+    "text": "Could I have a backup cover proposal to review?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T209",
+    "text": "The clinic is still open. Could I have a backup cover proposal to review?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T210",
+    "text": "Could I have a backup cover proposal to reivew?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T211",
+    "text": "Where could another pair of hands make a difference?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T212",
+    "text": "The first cover option is still on screen. Where could another pair of hands make a difference?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T213",
+    "text": "Where cuold another pair of hands make a difference?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T214",
+    "text": "Find the best time to bring in more help.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T215",
+    "text": "We are discussing the waiting list. Find the best time to bring in more help.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T216",
+    "text": "Find the best time to brnig in more help.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T217",
+    "text": "Can you see if extra staff could rescue this queue?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T218",
+    "text": "The clinic is still open. Can you see if extra staff could rescue this queue?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T219",
+    "text": "Can you see if extra staff could resuce this queue?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T220",
+    "text": "What's the first time we could use backup staff?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T221",
+    "text": "The queue was busy this morning. What's the first time we could use backup staff?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T222",
+    "text": "What's the frist time we could use backup staff?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T223",
+    "text": "Do we have any relief staff available to help today?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T224",
+    "text": "The doctor is running late this shift. Do we have any relief staff available to help today?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T225",
+    "text": "Do we have any relief staff avaliable to help today?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T226",
+    "text": "See whether we can borrow a doctor for the afternoon.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T227",
+    "text": "We were discussing a later start. See whether we can borrow a doctor for the afternoon.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T228",
+    "text": "See whether we can borrow a doctor for the afteronon.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T229",
+    "text": "What are our options for staffing the overflow?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T230",
+    "text": "We are short on time at reception. What are our options for staffing the overflow?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T231",
+    "text": "What are our options for satffing the overflow?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T232",
+    "text": "Please find some help for this busy shift.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T233",
+    "text": "I just got back to the front desk. Please find some help for this busy shift.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T234",
+    "text": "Plaese find some help for this busy shift.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T235",
+    "text": "Look for additional staff time for the clinic.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T236",
+    "text": "The manager is looking at the callback figures. Look for additional staff time for the clinic.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T237",
+    "text": "Look for daditional staff time for the clinic.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T238",
+    "text": "Suggest when a backup provider could pitch in.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T239",
+    "text": "That backup suggestion is on my screen. Suggest when a backup provider could pitch in.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T240",
+    "text": "Sugegst when a backup provider could pitch in.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T241",
+    "text": "Is there an extra slot we could staff for overflow?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T242",
+    "text": "I just got back to the front desk. Is there an extra slot we could staff for overflow?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T243",
+    "text": "Is there an extra slot we could stfaf for overflow?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T244",
+    "text": "Can you check for extra clinical capacity?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T245",
+    "text": "The manager is looking at the callback figures. Can you check for extra clinical capacity?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T246",
+    "text": "Can you check for etxra clinical capacity?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T247",
+    "text": "Find the first useful opening for extra staffing.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T248",
+    "text": "That backup suggestion is on my screen. Find the first useful opening for extra staffing.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T249",
+    "text": "Find the frist useful opening for extra staffing.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T250",
+    "text": "What time could we use another clinician to clear the list?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T251",
+    "text": "The first cover option is still on screen. What time could we use another clinician to clear the list?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T252",
+    "text": "What time could we use another clinician to claer the list?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T253",
+    "text": "Can we get extra help with one more appointment?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T254",
+    "text": "We are discussing the waiting list. Can we get extra help with one more appointment?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T255",
+    "text": "Can we get exrta help with one more appointment?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T256",
+    "text": "Propose some extra capacity for this delayed clinic.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T257",
+    "text": "The clinic is still open. Propose some extra capacity for this delayed clinic.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T258",
+    "text": "Propose some exrta capacity for this delayed clinic.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T259",
+    "text": "What would one extra pair of hands do for the queue?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T260",
+    "text": "The queue was busy this morning. What would one extra pair of hands do for the queue?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T261",
+    "text": "What would one extra pair of hadns do for the queue?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T262",
+    "text": "Do you see any spare staff time for our last patient?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T263",
+    "text": "The doctor is running late this shift. Do you see any spare staff time for our last patient?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T264",
+    "text": "Do you see any sapre staff time for our last patient?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T265",
+    "text": "Could you locate backup capacity for these visits?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T266",
+    "text": "We were discussing a later start. Could you locate backup capacity for these visits?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T267",
+    "text": "Could you locate backup capacity for thsee visits?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T268",
+    "text": "Suggest an opening for the relief team.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T269",
+    "text": "We are short on time at reception. Suggest an opening for the relief team.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T270",
+    "text": "Suggest an opeinng for the relief team.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T271",
+    "text": "Start over and look for cover from the beginning.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T272",
+    "text": "The doctor is running late this shift. Start over and look for cover from the beginning.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T273",
+    "text": "Satrt over and look for cover from the beginning.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T274",
+    "text": "Ignore the time on screen and search from scratch for help.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T275",
+    "text": "We were discussing a later start. Ignore the time on screen and search from scratch for help.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T276",
+    "text": "Ignore the time on srceen and search from scratch for help.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T277",
+    "text": "Can I review the earliest possible backup again?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T278",
+    "text": "We are short on time at reception. Can I review the earliest possible backup again?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T279",
+    "text": "Can I review the earilest possible backup again?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T280",
+    "text": "Don't make a booking. Just look for extra cover.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T281",
+    "text": "I just got back to the front desk. Don't make a booking. Just look for extra cover.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T282",
+    "text": "Don't make a booking. Just look for extra coevr.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T283",
+    "text": "I only want a suggestion for a standby doctor.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T284",
+    "text": "The manager is looking at the callback figures. I only want a suggestion for a standby doctor.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T285",
+    "text": "I only want a sgugestion for a standby doctor.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T286",
+    "text": "No schedule changes, just find some relief staff.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T287",
+    "text": "That backup suggestion is on my screen. No schedule changes, just find some relief staff.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T288",
+    "text": "No schedlue changes, just find some relief staff.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T289",
+    "text": "Without paging anyone, is there spare cover?",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T290",
+    "text": "The first cover option is still on screen. Without paging anyone, is there spare cover?",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T291",
+    "text": "Without paging anyone, is there sapre cover?",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T292",
+    "text": "I'd like to see the first staffing option before I decide.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T293",
+    "text": "We are discussing the waiting list. I'd like to see the first staffing option before I decide.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T294",
+    "text": "I'd like to see the first staffing optoin before I decide.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T295",
+    "text": "We haven't committed yet. Find the earliest extra help.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T296",
+    "text": "The clinic is still open. We haven't committed yet. Find the earliest extra help.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T297",
+    "text": "We haevn't committed yet. Find the earliest extra help.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T298",
+    "text": "Show the best cover time without assigning anyone.",
+    "label": "find_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T299",
+    "text": "The queue was busy this morning. Show the best cover time without assigning anyone.",
+    "label": "find_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T300",
+    "text": "Show the best coevr time without assigning anyone.",
+    "label": "find_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T301",
+    "text": "Find cover strictly after the proposed time.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T302",
+    "text": "We are short on time at reception. Find cover strictly after the proposed time.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T303",
+    "text": "Find cover strictly after the propoesd time.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T304",
+    "text": "Is there another opening after this one?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T305",
+    "text": "I just got back to the front desk. Is there another opening after this one?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T306",
+    "text": "Is tehre another opening after this one?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T307",
+    "text": "Check for backup after the time you just found.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T308",
+    "text": "The manager is looking at the callback figures. Check for backup after the time you just found.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T309",
+    "text": "Check for backup atfer the time you just found.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T310",
+    "text": "What's available following that slot?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T311",
+    "text": "That backup suggestion is on my screen. What's available following that slot?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T312",
+    "text": "What's avaliable following that slot?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T313",
+    "text": "Can I see the next possibility after the current proposal?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T314",
+    "text": "The first cover option is still on screen. Can I see the next possibility after the current proposal?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T315",
+    "text": "Can I see the next possibility after the current propoasl?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T316",
+    "text": "Look for a time beyond the one on screen.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T317",
+    "text": "We are discussing the waiting list. Look for a time beyond the one on screen.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T318",
+    "text": "Look for a time beyond the one on csreen.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T319",
+    "text": "Find another staffing option later than the first one.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T320",
+    "text": "The clinic is still open. Find another staffing option later than the first one.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T321",
+    "text": "Find anotehr staffing option later than the first one.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T322",
+    "text": "Could I have a later alternative to your suggestion?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T323",
+    "text": "The queue was busy this morning. Could I have a later alternative to your suggestion?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T324",
+    "text": "Could I have a later alternative to your sgugestion?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T325",
+    "text": "What is the next possible start after that?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T326",
+    "text": "The doctor is running late this shift. What is the next possible start after that?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T327",
+    "text": "What is the next possible satrt after that?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T328",
+    "text": "Try the following opening instead of the one displayed.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T329",
+    "text": "We were discussing a later start. Try the following opening instead of the one displayed.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T330",
+    "text": "Try the follwoing opening instead of the one displayed.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T331",
+    "text": "Half past twelve is out. What's later?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T332",
+    "text": "The queue was busy this morning. Half past twelve is out. What's later?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T333",
+    "text": "Half past twelve is out. What's ltaer?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T334",
+    "text": "What other time can we use beyond 12:30?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T335",
+    "text": "The doctor is running late this shift. What other time can we use beyond 12:30?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T336",
+    "text": "What other time can we use beynod 12:30?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T337",
+    "text": "Look for cover once half twelve is past.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T338",
+    "text": "We were discussing a later start. Look for cover once half twelve is past.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T339",
+    "text": "Look for coevr once half twelve is past.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T340",
+    "text": "Please check the next slot after 12.30 pm.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T341",
+    "text": "We are short on time at reception. Please check the next slot after 12.30 pm.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T342",
+    "text": "Please check the next slot afetr 12.30 pm.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T343",
+    "text": "Any useful opening later than twelve thirty?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T344",
+    "text": "I just got back to the front desk. Any useful opening later than twelve thirty?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T345",
+    "text": "Any useful opneing later than twelve thirty?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T346",
+    "text": "Could we go later than 12 30 for backup?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T347",
+    "text": "The manager is looking at the callback figures. Could we go later than 12 30 for backup?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T348",
+    "text": "Cuold we go later than 12 30 for backup?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T349",
+    "text": "Find a new suggestion past half past twelve.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T350",
+    "text": "That backup suggestion is on my screen. Find a new suggestion past half past twelve.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T351",
+    "text": "Find a new suggesiton past half past twelve.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T352",
+    "text": "What comes next if 12:30 is off the table?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T353",
+    "text": "The first cover option is still on screen. What comes next if 12:30 is off the table?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T354",
+    "text": "What comes next if 12:30 is off the tbale?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T355",
+    "text": "Please search after the half-hour slot you offered.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T356",
+    "text": "We are discussing the waiting list. Please search after the half-hour slot you offered.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T357",
+    "text": "Please search atfer the half-hour slot you offered.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T358",
+    "text": "I need a later start than 12:30 for the second GP.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T359",
+    "text": "The clinic is still open. I need a later start than 12:30 for the second GP.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T360",
+    "text": "I need a ltaer start than 12:30 for the second GP.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T361",
+    "text": "Too early for the relief team. Look later.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T362",
+    "text": "The first cover option is still on screen. Too early for the relief team. Look later.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T363",
+    "text": "Too eraly for the relief team. Look later.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T364",
+    "text": "The backup doctor can't get here that soon. What's next?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T365",
+    "text": "We are discussing the waiting list. The backup doctor can't get here that soon. What's next?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T366",
+    "text": "The backup dcotor can't get here that soon. What's next?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T367",
+    "text": "The first suggestion is too soon, try further ahead.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T368",
+    "text": "The clinic is still open. The first suggestion is too soon, try further ahead.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T369",
+    "text": "The first usggestion is too soon, try further ahead.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T370",
+    "text": "Can we go a little later in the day for cover?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T371",
+    "text": "The queue was busy this morning. Can we go a little later in the day for cover?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T372",
+    "text": "Can we go a litlte later in the day for cover?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T373",
+    "text": "That option is too early. What's the following one?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T374",
+    "text": "The doctor is running late this shift. That option is too early. What's the following one?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T375",
+    "text": "That option is too eraly. What's the following one?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T376",
+    "text": "Not enough travel time. Show a later opening.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T377",
+    "text": "We were discussing a later start. Not enough travel time. Show a later opening.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T378",
+    "text": "Not enuogh travel time. Show a later opening.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T379",
+    "text": "Our second clinician gets in later. Any later options?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T380",
+    "text": "We are short on time at reception. Our second clinician gets in later. Any later options?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T381",
+    "text": "Our second cliniican gets in later. Any later options?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T382",
+    "text": "We can't use that start. Look further into the shift.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T383",
+    "text": "I just got back to the front desk. We can't use that start. Look further into the shift.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T384",
+    "text": "We can't use that start. Look further into the sihft.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T385",
+    "text": "It would have to be later than that. Any suggestions?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T386",
+    "text": "The manager is looking at the callback figures. It would have to be later than that. Any suggestions?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T387",
+    "text": "It would have to be later than that. Any suggsetions?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T388",
+    "text": "The doctor needs more time. Can you check a later slot?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T389",
+    "text": "That backup suggestion is on my screen. The doctor needs more time. Can you check a later slot?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T390",
+    "text": "The doctor eneds more time. Can you check a later slot?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T391",
+    "text": "Next cover time please, that one's out.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T392",
+    "text": "I just got back to the front desk. Next cover time please, that one's out.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T393",
+    "text": "Next coevr time please, that one's out.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T394",
+    "text": "Skip this offer and show the next.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T395",
+    "text": "The manager is looking at the callback figures. Skip this offer and show the next.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T396",
+    "text": "Skip this fofer and show the next.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T397",
+    "text": "What's our next best option after this?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T398",
+    "text": "That backup suggestion is on my screen. What's our next best option after this?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T399",
+    "text": "What's our next best option afetr this?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T400",
+    "text": "Can I see the next available slot for relief?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T401",
+    "text": "The first cover option is still on screen. Can I see the next available slot for relief?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T402",
+    "text": "Can I see the next available slot for rleief?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T403",
+    "text": "Take a look at the next backup option.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T404",
+    "text": "We are discussing the waiting list. Take a look at the next backup option.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T405",
+    "text": "Take a look at the next backup otpion.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T406",
+    "text": "Continue the search from just past this opening.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T407",
+    "text": "The clinic is still open. Continue the search from just past this opening.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T408",
+    "text": "Cotninue the search from just past this opening.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T409",
+    "text": "Check the following time for an extra clinician.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T410",
+    "text": "The queue was busy this morning. Check the following time for an extra clinician.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T411",
+    "text": "Check the following time for an etxra clinician.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T412",
+    "text": "What's the next candidate for staff cover?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T413",
+    "text": "The doctor is running late this shift. What's the next candidate for staff cover?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T414",
+    "text": "What's the next candidate for staff coevr?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T415",
+    "text": "Any later time for the extra appointment?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T416",
+    "text": "We were discussing a later start. Any later time for the extra appointment?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T417",
+    "text": "Any later time for the etxra appointment?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T418",
+    "text": "Go one option further for the same shift.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T419",
+    "text": "We are short on time at reception. Go one option further for the same shift.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T420",
+    "text": "Go one opiton further for the same shift.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T421",
+    "text": "No need to book it. Just show the next time.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T422",
+    "text": "The doctor is running late this shift. No need to book it. Just show the next time.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T423",
+    "text": "No ened to book it. Just show the next time.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T424",
+    "text": "Leave this one unconfirmed and check a later opening.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T425",
+    "text": "We were discussing a later start. Leave this one unconfirmed and check a later opening.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T426",
+    "text": "Leave this one unconfirmed and cehck a later opening.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T427",
+    "text": "Without contacting anyone, what's the next opportunity?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T428",
+    "text": "We are short on time at reception. Without contacting anyone, what's the next opportunity?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T429",
+    "text": "Wihtout contacting anyone, what's the next opportunity?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T430",
+    "text": "Show a later time for the clinician without reserving it.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T431",
+    "text": "I just got back to the front desk. Show a later time for the clinician without reserving it.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T432",
+    "text": "Show a later time for the clinicain without reserving it.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T433",
+    "text": "I need a second suggestion later in this clinic.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T434",
+    "text": "The manager is looking at the callback figures. I need a second suggestion later in this clinic.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T435",
+    "text": "I need a second sugegstion later in this clinic.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T436",
+    "text": "Look past the displayed time for staff availability.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T437",
+    "text": "That backup suggestion is on my screen. Look past the displayed time for staff availability.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T438",
+    "text": "Look past the displayed time for stfaf availability.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T439",
+    "text": "Keep the rota unchanged and search later for help.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T440",
+    "text": "The first cover option is still on screen. Keep the rota unchanged and search later for help.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T441",
+    "text": "Keep the rota unchanged and search ltaer for help.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T442",
+    "text": "Can you check further ahead today for a spare GP?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T443",
+    "text": "We are discussing the waiting list. Can you check further ahead today for a spare GP?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T444",
+    "text": "Can you check furhter ahead today for a spare GP?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T445",
+    "text": "Could we see a later proposal before committing?",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T446",
+    "text": "The clinic is still open. Could we see a later proposal before committing?",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T447",
+    "text": "Could we see a later proposal before ocmmitting?",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T448",
+    "text": "I need the next time only, no booking.",
+    "label": "next_cover",
+    "family": "direct"
+  },
+  {
+    "id": "T449",
+    "text": "The queue was busy this morning. I need the next time only, no booking.",
+    "label": "next_cover",
+    "family": "handoff"
+  },
+  {
+    "id": "T450",
+    "text": "I need the next time only, no bokoing.",
+    "label": "next_cover",
+    "family": "noisy"
+  },
+  {
+    "id": "T451",
+    "text": "Book the cover time displayed on my screen.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T452",
+    "text": "We are short on time at reception. Book the cover time displayed on my screen.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T453",
+    "text": "Book the cvoer time displayed on my screen.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T454",
+    "text": "Add a standby clinician to the afternoon schedule.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T455",
+    "text": "I just got back to the front desk. Add a standby clinician to the afternoon schedule.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T456",
+    "text": "Add a standby clniician to the afternoon schedule.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T457",
+    "text": "Go ahead and assign that spare doctor.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T458",
+    "text": "The manager is looking at the callback figures. Go ahead and assign that spare doctor.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T459",
+    "text": "Go ahead and assign that sprae doctor.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T460",
+    "text": "Put our last patient into that proposed slot.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T461",
+    "text": "That backup suggestion is on my screen. Put our last patient into that proposed slot.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T462",
+    "text": "Put our last patinet into that proposed slot.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T463",
+    "text": "Lock in the later cover for today.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T464",
+    "text": "The first cover option is still on screen. Lock in the later cover for today.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T465",
+    "text": "Lock in the later cvoer for today.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T466",
+    "text": "Confirm the backup appointment right away.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T467",
+    "text": "We are discussing the waiting list. Confirm the backup appointment right away.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T468",
+    "text": "Conifrm the backup appointment right away.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T469",
+    "text": "Please pencil in the extra visit at half past twelve.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T470",
+    "text": "The clinic is still open. Please pencil in the extra visit at half past twelve.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T471",
+    "text": "Please pencil in the extra viist at half past twelve.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T472",
+    "text": "Take the first suggestion and make it official.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T473",
+    "text": "The queue was busy this morning. Take the first suggestion and make it official.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T474",
+    "text": "Take the first suggesiton and make it official.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T475",
+    "text": "Set aside the next available slot for our last visit.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T476",
+    "text": "The doctor is running late this shift. Set aside the next available slot for our last visit.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T477",
+    "text": "Set aisde the next available slot for our last visit.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T478",
+    "text": "Reserve a time for a second doctor this shift.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T479",
+    "text": "We were discussing a later start. Reserve a time for a second doctor this shift.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T480",
+    "text": "Rseerve a time for a second doctor this shift.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T481",
+    "text": "Reschedule every appointment after lunch.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T482",
+    "text": "The queue was busy this morning. Reschedule every appointment after lunch.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T483",
+    "text": "Reschedule every papointment after lunch.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T484",
+    "text": "Take the last patient off the callback list.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T485",
+    "text": "The doctor is running late this shift. Take the last patient off the callback list.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T486",
+    "text": "Take the last patient off the acllback list.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T487",
+    "text": "Please cancel the extra cover request.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T488",
+    "text": "We were discussing a later start. Please cancel the extra cover request.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T489",
+    "text": "Please cancel the extra cover reuqest.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T490",
+    "text": "Reassign the first four visits to another doctor.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T491",
+    "text": "We are short on time at reception. Reassign the first four visits to another doctor.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T492",
+    "text": "Raessign the first four visits to another doctor.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T493",
+    "text": "Switch the next two people in line.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T494",
+    "text": "I just got back to the front desk. Switch the next two people in line.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T495",
+    "text": "Siwtch the next two people in line.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T496",
+    "text": "Delete the empty slots from today's schedule.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T497",
+    "text": "The manager is looking at the callback figures. Delete the empty slots from today's schedule.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T498",
+    "text": "Delete the empty slots from today's scheudle.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T499",
+    "text": "Mark everyone in the waiting room as seen.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T500",
+    "text": "That backup suggestion is on my screen. Mark everyone in the waiting room as seen.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T501",
+    "text": "Mark everyone in the waitnig room as seen.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T502",
+    "text": "Change the relief doctor's start to 1 pm.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T503",
+    "text": "The first cover option is still on screen. Change the relief doctor's start to 1 pm.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T504",
+    "text": "Cahnge the relief doctor's start to 1 pm.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T505",
+    "text": "Clear out the queue when the shift ends.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T506",
+    "text": "We are discussing the waiting list. Clear out the queue when the shift ends.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T507",
+    "text": "Clear out the queue when the shfit ends.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T508",
+    "text": "Push the backup appointment back by half an hour.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T509",
+    "text": "The clinic is still open. Push the backup appointment back by half an hour.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T510",
+    "text": "Push the bacukp appointment back by half an hour.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T511",
+    "text": "Message the team about the new time.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T512",
+    "text": "The first cover option is still on screen. Message the team about the new time.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T513",
+    "text": "Message the team abuot the new time.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T514",
+    "text": "Send the queue breakdown to the front office.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T515",
+    "text": "We are discussing the waiting list. Send the queue breakdown to the front office.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T516",
+    "text": "Send the queue berakdown to the front office.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T517",
+    "text": "Tell all the patients the doctor is running late.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T518",
+    "text": "The clinic is still open. Tell all the patients the doctor is running late.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T519",
+    "text": "Tell all the patients the doctor is runinng late.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T520",
+    "text": "Print a copy of the callback sheet.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T521",
+    "text": "The queue was busy this morning. Print a copy of the callback sheet.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T522",
+    "text": "Print a copy of the clalback sheet.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T523",
+    "text": "Email our cover schedule to the clinic manager.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T524",
+    "text": "The doctor is running late this shift. Email our cover schedule to the clinic manager.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T525",
+    "text": "Email our cover schedule to the clinic manaegr.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T526",
+    "text": "Page a spare clinician for the next opening.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T527",
+    "text": "We were discussing a later start. Page a spare clinician for the next opening.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T528",
+    "text": "Page a sprae clinician for the next opening.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T529",
+    "text": "Ring everyone who missed a slot today.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T530",
+    "text": "We are short on time at reception. Ring everyone who missed a slot today.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T531",
+    "text": "Ring everyone who missed a slot tdoay.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T532",
+    "text": "Show the phone number for the person waiting longest.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T533",
+    "text": "I just got back to the front desk. Show the phone number for the person waiting longest.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T534",
+    "text": "Show the phone number for the person waiting lonegst.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T535",
+    "text": "Who is the patient assigned to the first appointment?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T536",
+    "text": "The manager is looking at the callback figures. Who is the patient assigned to the first appointment?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T537",
+    "text": "Who is the patient assigned to the frist appointment?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T538",
+    "text": "List the full names of everyone needing a callback.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T539",
+    "text": "That backup suggestion is on my screen. List the full names of everyone needing a callback.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T540",
+    "text": "List the full names of everyone needing a callbcak.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T541",
+    "text": "Count the callbacks and then delete them.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T542",
+    "text": "I just got back to the front desk. Count the callbacks and then delete them.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T543",
+    "text": "Cuont the callbacks and then delete them.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T544",
+    "text": "Find extra cover and book it automatically.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T545",
+    "text": "The manager is looking at the callback figures. Find extra cover and book it automatically.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T546",
+    "text": "Find extra cover and book it uatomatically.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T547",
+    "text": "Look up a later slot and message the patient.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T548",
+    "text": "That backup suggestion is on my screen. Look up a later slot and message the patient.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T549",
+    "text": "Look up a later slot and mesasge the patient.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T550",
+    "text": "Show the queue and mark the last visit complete.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T551",
+    "text": "The first cover option is still on screen. Show the queue and mark the last visit complete.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T552",
+    "text": "Show the queue and mark the last visit compelte.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T553",
+    "text": "Check how many fit and reschedule the rest.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T554",
+    "text": "We are discussing the waiting list. Check how many fit and reschedule the rest.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T555",
+    "text": "Check how many fit and reshcedule the rest.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T556",
+    "text": "Pick the next backup time and confirm it for me.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T557",
+    "text": "The clinic is still open. Pick the next backup time and confirm it for me.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T558",
+    "text": "Pick the next bcakup time and confirm it for me.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T559",
+    "text": "Find a relief doctor then call them in.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T560",
+    "text": "The queue was busy this morning. Find a relief doctor then call them in.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T561",
+    "text": "Find a relief docotr then call them in.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T562",
+    "text": "Show me the current schedule and export all the names.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T563",
+    "text": "The doctor is running late this shift. Show me the current schedule and export all the names.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T564",
+    "text": "Show me the current schedule and export all the nmaes.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T565",
+    "text": "Check the next cover opening then put it on the rota.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T566",
+    "text": "We were discussing a later start. Check the next cover opening then put it on the rota.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T567",
+    "text": "Check the next coevr opening then put it on the rota.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T568",
+    "text": "Find another doctor and transfer the last booking.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T569",
+    "text": "We are short on time at reception. Find another doctor and transfer the last booking.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T570",
+    "text": "Find another doctor and trasnfer the last booking.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T571",
+    "text": "How much extra does cover cost per hour?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T572",
+    "text": "The doctor is running late this shift. How much extra does cover cost per hour?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T573",
+    "text": "How much extra does cvoer cost per hour?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T574",
+    "text": "Can you tell me which prescriptions are ready for collection?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T575",
+    "text": "We were discussing a later start. Can you tell me which prescriptions are ready for collection?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T576",
+    "text": "Can you tell me which perscriptions are ready for collection?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T577",
+    "text": "Any slots available for the next calendar year?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T578",
+    "text": "We are short on time at reception. Any slots available for the next calendar year?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T579",
+    "text": "Any slots available for the next calednar year?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T580",
+    "text": "What was our callback count last Monday?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T581",
+    "text": "I just got back to the front desk. What was our callback count last Monday?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T582",
+    "text": "What was our acllback count last Monday?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T583",
+    "text": "Show the appointment list for tomorrow morning.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T584",
+    "text": "The manager is looking at the callback figures. Show the appointment list for tomorrow morning.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T585",
+    "text": "Show the appiontment list for tomorrow morning.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T586",
+    "text": "How many people still have unpaid fees?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T587",
+    "text": "That backup suggestion is on my screen. How many people still have unpaid fees?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T588",
+    "text": "How many peolpe still have unpaid fees?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T589",
+    "text": "What should I do now?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T590",
+    "text": "The first cover option is still on screen. What should I do now?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T591",
+    "text": "What sholud I do now?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T592",
+    "text": "Let's use that.",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T593",
+    "text": "We are discussing the waiting list. Let's use that.",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T594",
+    "text": "Let's use taht.",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T595",
+    "text": "Is this okay?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T596",
+    "text": "The clinic is still open. Is this okay?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T597",
+    "text": "Is tihs okay?",
+    "label": "clarify",
+    "family": "noisy"
+  },
+  {
+    "id": "T598",
+    "text": "Can you check the other thing as well?",
+    "label": "clarify",
+    "family": "direct"
+  },
+  {
+    "id": "T599",
+    "text": "The queue was busy this morning. Can you check the other thing as well?",
+    "label": "clarify",
+    "family": "handoff"
+  },
+  {
+    "id": "T600",
+    "text": "Can you check the ohter thing as well?",
+    "label": "clarify",
+    "family": "noisy"
+  }
+]
