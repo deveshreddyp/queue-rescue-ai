@@ -1,0 +1,267 @@
+[find_cover]
+Who could cover for the late doctor
+Where can we get extra staff today
+Find another clinician to take the overflow
+Check for spare physician time
+We could use help with the shift
+Is there room for one more appointment
+Any backup available to us
+Any chance of an additional slot
+Which doctor could lend us some time
+Find us coverage for the backlog
+How little additional capacity do we need
+Check whether a colleague can step in
+Could another provider see one of these patients
+What is the minimum time we need to add
+I need some relief on reception
+Is there a spare doctor available
+Look for more appointment capacity
+Could someone else handle the overflow
+Any way to squeeze everyone in
+What's the smallest extra block that would help
+Show a cover proposal please
+What cover is available
+What is the earliest slot we can borrow
+Look for a free slot
+Where can we get another pair of hands
+An extra quarter hour would help
+Suggest more staffing for this clinic
+Find a spare appointment to help out
+Assist with the extra patients
+Borrow some minutes from another clinic
+Which gap would take care of the backlog
+Search for an opening to cover our shortfall
+Is there a second doctor around
+We're short handed can you get help
+Find extra cover for this afternoon
+Can we use some backup capacity
+Would an extra slot prevent the callback
+Do we have staff who can pitch in
+Need some cover please
+Could someone take over a few visits
+What temporary coverage can you suggest
+Find an extra opening for the waiting list
+Can you propose the smallest rescue slot
+Is there a way to avoid turning people away
+Show me options for bringing in help
+Where do we need reinforcements
+Look for a locum
+I need to fit one more patient
+How can we clear today's overflow
+Find me extra cover
+Suggest a backup window
+Any spare minutes to get all eighteen seen
+Help me get them all in
+What times could another doctor assist
+How many more minutes of cover are needed
+What would get us back to a full schedule
+Who can pick up the slack
+Propose a slot for the patient left out
+What can we do about our shortage
+Could we borrow time elsewhere
+Look for some additional support
+I need a fresh cover suggestion
+Would a stand in have time to help
+Any extra slots free today
+Could a backup doctor cover this shift
+
+[next_cover]
+Let's look a bit further out
+Is anything available later on
+What's the slot after that
+That time is much too early
+Show another option please
+Could the proposed time be pushed back
+Push it out a little
+Look beyond this opening
+Find the next cover slot
+Can we do better a little later
+Any other times after the offer
+Try a later proposal for the extra doctor
+Can I see the following time
+What would come next
+Give me a later alternative
+Let's skip this one
+Could the extra cover start later
+Check for anything past this time
+That won't work need a later one
+Find something further into the day
+What about a later time instead
+Are there later slots still available
+Can we see another opening
+Check the next possibility
+Show me the second option
+Can you go one slot further
+Do we have anything later than that
+What are the options after this offer
+Try the next time along
+That's too soon for us
+A later suggestion if possible
+Can you check the one just after it
+Can it be any later
+Push the proposed cover back a little
+The next one would be better
+Further down the schedule please
+What else is available beyond that point
+What would the next appointment time be
+We need cover after the time you quoted
+Look again a bit later in the afternoon
+Can we go a little further forward
+That proposal starts too early
+Is the next opening free
+What about after the one you suggested
+What's the next chance to get help
+Any option later than the current slot
+I need another time
+What is the first slot after this
+Got something a few minutes later
+Show me the subsequent opening
+What's on offer a little further out
+Can we get someone later instead
+Is there a later slot to help with the overflow
+Skip the suggested time
+Next please
+No that one's too early
+Any chance we could do this later
+Try again after the suggested slot
+Push that proposed time back
+What's the one after it
+Let's try another time
+Further on please
+Find a later opening for extra coverage
+How about the following slot
+Another option after this one
+
+[check_queue]
+Check the current schedule please
+How many visits are on the books
+Does everyone still fit in the day
+What's the situation in the waiting room
+Are any patients still waiting
+Give me a count of the remaining visits
+How many will the doctor see
+Which visits need a callback count
+Show me our queue
+What is the total number of appointments
+What's left in our backlog
+Count how many still need to be called back
+How are we doing with our list
+Are we at full capacity
+Is there anyone we can't fit
+What's our headcount for this shift
+Any call backs on today's list
+How many people have slots
+Is anyone left over
+What's the patient tally
+Count the people due to come in
+How many can't be seen today
+Can we see all eighteen with this staff
+Where are we on bookings
+Do we have anyone on the waiting list
+Number of visits currently scheduled
+How full is the clinic right now
+Have we got any unscheduled patients
+Tell me how the queue looks
+Can everyone still get seen today
+Total callbacks needed
+What's our current load
+Are we overbooked
+How many are we short
+Who is still waiting to be seen
+How many patients can we handle as things stand
+Is the whole list covered
+Show me the numbers as they stand now
+What is the size of the backlog
+Has everyone got an appointment
+How many of our eighteen are we fitting in
+How many are booked in already
+Are there outstanding callbacks
+Any visits we need to call back
+Queue length please
+What's the status of the appointments
+Can we get through our list with today's staffing
+Could you give me the totals
+What's our capacity without help
+Can we fit the whole queue as is
+Current number we can accommodate
+Count the scheduled patients
+Any appointments left without a time
+Anyone still needing a return call
+Do all patients have slots
+How many visits have to wait
+How many are we seeing now
+Are there people we will have to ring back
+How many people on the list won't fit
+Where do things stand today
+What's the waiting count
+Could you check for callbacks
+How many visits remain unplaced
+What's the current head count
+Tell me how many visits are possible
+
+[clarify]
+Call the next patient
+Cancel the extra cover
+Take the offer and book it
+Send the team a message
+Can you move the patient later
+Place a hold on the backup time
+Confirm that appointment please
+What is the doctor's phone number
+I want to update the schedule
+Do it
+Go ahead
+Delete these visits
+Reschedule tomorrow's list
+Tell the doctor to come early
+Any earlier option
+Check another day
+Find a time before that one
+What are the patient names
+Add that slot to the schedule
+Change the order of the queue
+Ring the people still waiting
+Who is the backup doctor by name
+Can you email the queue to me
+Great thanks
+Reject that plan
+Send a reminder
+Move the third visit
+What time is lunch
+Looks good
+How much would it cost
+Get me the billing records
+How late is the doctor
+Can I talk to someone
+Tell me about this patient
+Check the chart for me
+Yes
+No
+Maybe
+Good morning
+What can you do
+Please help
+Try again
+And what about that
+Find me an earlier one
+Bring it forward
+Put that on the calendar
+Please contact everyone in the queue
+I need a list of patient details
+Give the slot to someone else
+Apply the suggestion
+Clear out my queue
+Use this plan
+Mark them as confirmed
+What should I do
+Set the delay to ten minutes
+Show me the clinician's address
+Check who is on duty
+Can you make that change
+I want to rearrange the appointments
+Which doctor am I seeing
+Can you print the plan
+Find another clinic in town
+Tell me the weather
+Add a new patient
+What time does the office close

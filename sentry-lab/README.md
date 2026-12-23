@@ -1,5 +1,58 @@
 # QueueRescue · Who asked for a later slot?
 
+[Compare four routing policies](https://queue-rescue-ai.vercel.app/sentry/bench.html#Q16) · [Try your own wording](https://queue-rescue-ai.vercel.app/sentry/bench.html#try) · [Replay the HTTP pairs](https://queue-rescue-ai.vercel.app/sentry/#host) · [DEV post](https://dev.to/pusalapati_devesh_reddy/my-agent-found-a-1230-slot-sentry-showed-why-it-asked-for-a-later-one-n80)
+
+**Start with Q16.** The receptionist asks if anyone is still waiting for a slot. Two agents return 1:00 PM. Two report that one visit still needs a callback. The same planner produced every answer. In [Q09](https://queue-rescue-ai.vercel.app/sentry/bench.html#Q09), three agents call the right tool but still fail the final response check.
+
+## Verify the evidence
+
+Run `python verify.py` for the original work and `python audit_evidence.py` for the new experiments from this directory. Both use only the Python 3.12 standard library. The latter checks per-span HTTP acknowledgements, trace structure, selected model inputs and outputs, recorded scores, and replay data. HTTP receipts establish ingestion. They cannot certify individual indexing or retention.
+
+- [Hosted run](results/hosted.json.gz) · Six pairs of real read-only calls to the deployed simulator with fixed synthetic inputs. All twelve returned HTTP 200. Each pair had an identical body digest and matched the pinned local API response. Dropping dashboard data from the second model call restored six replies. Both versions downloaded the full response. [Sentry waterfall](../public/sentry/hosted.jpg) · [Sentry conversations](../public/sentry/pairs.jpg).
+- [Independent witness](oracle.py) · A matching and a vertex cover of equal size bound the number of possible visits. The checker tests assignments, added slots and headcounts under the returned constraints. Both schedules passed on [240 synthetic shifts](oracle.json). Twelve deliberately broken responses were caught. This does not test the planner’s secondary waiting-time objective.
+- [Four-way evaluation](results/holdout.json.gz) · 80 frozen cases × 4 policies. Each begins with the same 12:30 offer and cached plan. The preceding offer is preloaded and excluded from timing. Each case gets a fresh desk. A seeded shuffle changes policy order. All four use the same focused tool and the same small response model. All 320 runs plus the 12 hosted runs have Sentry transport receipts covering 1,530 spans. These are separate from the original five cloud examples. [Scores and timing](results/scores.json) · [Case labels](blind.json) · [Runner](compare.py).
+- [Earlier development questions](results/development.json.gz) · These 24 inputs influenced development. Separate AI-assisted passes wrote new questions and designed the classifier without seeing each other's files. The 80 labels and inputs were fixed before scoring. No exact normalized overlaps with training. Testing is synthetic and English-only. Semantic similarities and correlated phrasing remain possible.
+
+| Policy | Correct | Wrong tool | Unnecessary clarification | Correct tool, reply blocked | Correctly declined out of 20 |
+|---|---:|---:|---:|---:|---:|
+| Original Desk | 47 | 21 | 11 | 1 | 10 |
+| Word and character ridge | 68 | 5 | 6 | 1 | 16 |
+| MiniLM and ridge | 67 | 5 | 7 | 1 | 18 |
+| Qwen2.5-0.5B Instruct Q4 | 23 | 55 | 2 | 0 | 1 |
+
+Correct declines count toward the first column. Wrong calls include those caught after execution. In Q09 the Qwen policy made a wrong call that was later blocked. The other three policies chose the correct tool but fell below the response confidence threshold. After seeing that failure I [formatted verified fields directly](field_reply.py). On the [same cases](results/field.json.gz) this changed one word-and-character response, giving 69 correct and five wrong calls. This is a local regression check.
+
+## What was held constant
+
+Both ridge policies use the [same 260 labeled examples](utterances.txt), regularization, explicit unsupported-action veto and score thresholds. One uses clipped word, word-pair and character features. The other uses mean-pooled, normalized [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) vectors. [Qwen](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) picks the highest-logit token among A–D without examples. It picked B on 69 of 80 requests. This compares specific systems, with different training and prompts. Token counts use each model's own tokenizer. The linear classifier emits no language tokens. All runs use a shared CPU with variable load.
+
+In a [separate local probe](results/render.json) Qwen saw the original model's compact prompt plus instructions and four choices. It picked B even with zero repeats. [Rotating the choices](results/positions.json) at 0, 13 and 49 repeats produced B 11 times in 12 trials. The original order is included. This suggests sensitivity to position in this setup. It does not reproduce the original model's repetition threshold.
+
+## Reproduce the new runs
+
+For the comparison use Linux, Python 3.12 and libseccomp.so.2. The ONNX worker disables telemetry and denies sockets before importing the inference runtime. Downloading the pinned public artifacts requires roughly 900 MB. The model files stay outside the repository. Use fresh output paths.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-comparison.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python audit_oracle.py
+python networks.py ../qr-models
+python compare.py ../qr-models dev-local.json.gz --dev
+python compare.py ../qr-models test-local.json.gz
+python field_reply.py field-local.json.gz
+python compare_repeats.py ../qr-models repeats-local.json
+python positions.py ../qr-models order-local.json
+```
+
+[Model revisions, checksums and prompts](networks.py) are pinned. To regenerate the client classifier run `python export_browser.py` here and compare its output with [queue-router.js](../public/sentry/queue-router.js). The browser uses JavaScript lowercasing for English. The benchmark uses Python case folding. They agreed on all 80 test questions.
+
+The optional network test `python hosted.py live-local.json.gz` calls the deployed public simulator 12 times. Both hosted.py and compare.py send spans to Sentry only with `--send` and a public project DSN set privately in `SENTRY_DSN`. The custom ingestion check is pinned to sentry-sdk 3.1.0. Use only the fixed fictional inputs when sending. Do not add real patient data or credentials.
+
+## Original experiment
+
+
 [Try the model in your browser](https://queue-rescue-ai.vercel.app/sentry/) · [Watch the 68-second demo](https://youtu.be/DCl2F37PnFU) · [Inspect the five recorded traces](results/sentry-run.json)
 
 The receptionist asked for extra cover. The planner found 15 minutes at 12:30 PM. The second model call requested another search. Sentry showed one successful tool call and zero errors. The guard stopped that second request before it ran.
@@ -47,6 +100,6 @@ The last command runs 14 tests, a five-turn demonstration, the 288 benchmark tri
 
 ### Optional Sentry Cloud run
 
-Only `python study.py --send` selects the [cloud transport](telemetry.py). Set your own project’s public client DSN in `SENTRY_DSN` in your environment. Never put an auth token in the code. This sends the five fixed synthetic turns and standard SDK metadata. Compare the IDs in `remote-run/showcase.json` with your project in Sentry. A local SDK copy alone cannot confirm delivery.
+For the original study, `python study.py --send` selects the [cloud transport](telemetry.py). Set your own project’s public client DSN in `SENTRY_DSN` in your environment. Never put an auth token in the code. This sends the five fixed synthetic turns and standard SDK metadata. Compare the IDs in `remote-run/showcase.json` with your project in Sentry. A local SDK copy alone cannot confirm delivery.
 
 AI tools helped implement and test this experiment, draft the write-up and narrate the demo.

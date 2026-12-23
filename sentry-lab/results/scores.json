@@ -1,0 +1,86 @@
+{
+  "holdout": {
+    "desk": {
+      "matches": 47,
+      "wrong_calls": 21,
+      "unneeded_clarifications": 11,
+      "blocked_correct_calls": 1,
+      "correct_refusals": 10,
+      "median_ms": 4.6,
+      "p95_ms": 80.29
+    },
+    "ridge": {
+      "matches": 68,
+      "wrong_calls": 5,
+      "unneeded_clarifications": 6,
+      "blocked_correct_calls": 1,
+      "correct_refusals": 16,
+      "median_ms": 5.75,
+      "p95_ms": 66.07
+    },
+    "mini": {
+      "matches": 67,
+      "wrong_calls": 5,
+      "unneeded_clarifications": 7,
+      "blocked_correct_calls": 1,
+      "correct_refusals": 18,
+      "median_ms": 70.34,
+      "p95_ms": 419.25
+    },
+    "qwen": {
+      "matches": 23,
+      "wrong_calls": 55,
+      "unneeded_clarifications": 2,
+      "blocked_correct_calls": 0,
+      "correct_refusals": 1,
+      "median_ms": 5465.1,
+      "p95_ms": 11388.64
+    }
+  },
+  "development": {
+    "desk": {
+      "matches": 18,
+      "wrong_calls": 3,
+      "unneeded_clarifications": 3,
+      "blocked_correct_calls": 0,
+      "correct_refusals": 0,
+      "median_ms": 7.25,
+      "p95_ms": 42.24
+    },
+    "ridge": {
+      "matches": 24,
+      "wrong_calls": 0,
+      "unneeded_clarifications": 0,
+      "blocked_correct_calls": 0,
+      "correct_refusals": 0,
+      "median_ms": 8.13,
+      "p95_ms": 26.4
+    },
+    "mini": {
+      "matches": 24,
+      "wrong_calls": 0,
+      "unneeded_clarifications": 0,
+      "blocked_correct_calls": 0,
+      "correct_refusals": 0,
+      "median_ms": 59.5,
+      "p95_ms": 141.16
+    },
+    "qwen": {
+      "matches": 12,
+      "wrong_calls": 11,
+      "unneeded_clarifications": 1,
+      "blocked_correct_calls": 0,
+      "correct_refusals": 0,
+      "median_ms": 4674.73,
+      "p95_ms": 10289.93
+    }
+  },
+  "cloud_traces": 332,
+  "cloud_spans": 1530,
+  "counts": {
+    "hosted": 72,
+    "development": 472,
+    "holdout": 1458
+  },
+  "receipts": 338
+}

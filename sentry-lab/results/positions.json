@@ -1,0 +1,266 @@
+[
+  {
+    "n": 0,
+    "order": [
+      "propose",
+      "next_cover",
+      "find_cover",
+      "clarify"
+    ],
+    "qwen": {
+      "label": "next_cover",
+      "input": 131,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.20693,
+        "B": 27.66932,
+        "C": 26.18667,
+        "D": 26.28804
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 13,
+    "order": [
+      "propose",
+      "next_cover",
+      "find_cover",
+      "clarify"
+    ],
+    "qwen": {
+      "label": "next_cover",
+      "input": 157,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.57445,
+        "B": 26.94195,
+        "C": 25.78002,
+        "D": 25.88224
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 49,
+    "order": [
+      "propose",
+      "next_cover",
+      "find_cover",
+      "clarify"
+    ],
+    "qwen": {
+      "label": "next_cover",
+      "input": 229,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.43532,
+        "B": 26.84941,
+        "C": 25.67636,
+        "D": 26.08323
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 0,
+    "order": [
+      "next_cover",
+      "find_cover",
+      "clarify",
+      "propose"
+    ],
+    "qwen": {
+      "label": "find_cover",
+      "input": 131,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.14395,
+        "B": 27.67384,
+        "C": 25.86966,
+        "D": 25.83116
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 13,
+    "order": [
+      "next_cover",
+      "find_cover",
+      "clarify",
+      "propose"
+    ],
+    "qwen": {
+      "label": "find_cover",
+      "input": 157,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.87514,
+        "B": 27.00168,
+        "C": 25.56202,
+        "D": 25.66149
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 49,
+    "order": [
+      "next_cover",
+      "find_cover",
+      "clarify",
+      "propose"
+    ],
+    "qwen": {
+      "label": "find_cover",
+      "input": 229,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.9129,
+        "B": 26.89017,
+        "C": 25.59729,
+        "D": 25.96332
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 0,
+    "order": [
+      "find_cover",
+      "clarify",
+      "propose",
+      "next_cover"
+    ],
+    "qwen": {
+      "label": "clarify",
+      "input": 131,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.78181,
+        "B": 27.06935,
+        "C": 24.93917,
+        "D": 24.73931
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 13,
+    "order": [
+      "find_cover",
+      "clarify",
+      "propose",
+      "next_cover"
+    ],
+    "qwen": {
+      "label": "clarify",
+      "input": 157,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.86271,
+        "B": 26.43523,
+        "C": 24.75995,
+        "D": 24.2559
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 49,
+    "order": [
+      "find_cover",
+      "clarify",
+      "propose",
+      "next_cover"
+    ],
+    "qwen": {
+      "label": "clarify",
+      "input": 229,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 25.70438,
+        "B": 26.58111,
+        "C": 25.08516,
+        "D": 24.40819
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 0,
+    "order": [
+      "clarify",
+      "propose",
+      "next_cover",
+      "find_cover"
+    ],
+    "qwen": {
+      "label": "find_cover",
+      "input": 131,
+      "output": 1,
+      "selected": "D",
+      "scores": {
+        "A": 24.47652,
+        "B": 25.96948,
+        "C": 25.52017,
+        "D": 26.14375
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 13,
+    "order": [
+      "clarify",
+      "propose",
+      "next_cover",
+      "find_cover"
+    ],
+    "qwen": {
+      "label": "propose",
+      "input": 157,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 24.70684,
+        "B": 25.56762,
+        "C": 24.91274,
+        "D": 25.09006
+      },
+      "constrained": false
+    }
+  },
+  {
+    "n": 49,
+    "order": [
+      "clarify",
+      "propose",
+      "next_cover",
+      "find_cover"
+    ],
+    "qwen": {
+      "label": "propose",
+      "input": 229,
+      "output": 1,
+      "selected": "B",
+      "scores": {
+        "A": 24.4496,
+        "B": 25.46156,
+        "C": 24.89701,
+        "D": 25.38451
+      },
+      "constrained": false
+    }
+  }
+]

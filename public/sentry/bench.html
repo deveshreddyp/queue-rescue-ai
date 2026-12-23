@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>QueueRescue | Compare the same request across models</title>
+<meta name="description" content="Explore side-by-side scheduling traces and try the word and character classifier in your browser.">
+<style>
+:root{--ink:#122932;--muted:#506471;--paper:#fafaf7;--deep:#092b33;--mint:#86efd1;--sea:#006753;--frost:#e3f5eb;--rust:#933b1c;--warm:#ffeadb;--rule:#cdd8d6;--mono:ui-monospace,Consolas,'Liberation Mono',monospace;--sans:Inter,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;min-width:0;min-height:44px;padding:9px 13px;border:1px solid #a9bdb7;background:white;border-radius:8px}
+button,select,summary{cursor:pointer}button{font-size:15px;font-weight:650;line-height:1.3}
+button:hover,select:hover{border-color:var(--sea);background:#eef8f4}
+:focus-visible{outline:3px solid #d5773d;outline-offset:3px}button[aria-pressed=true],.dark{background:var(--deep);border-color:var(--deep);color:white}.dark:hover{background:#14434a}
+button:disabled{cursor:default;opacity:.55}a{color:var(--sea);text-underline-offset:3px}
+.wrap{max-width:1070px;margin:auto;padding:0 30px}header{background:var(--deep);color:white}
+.line,nav,.bar,.brand,.tabs,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.bar,.line{justify-content:space-between}.bar{min-height:74px;padding-block:12px}
+.brand{font-size:22px;letter-spacing:-.05em;font-weight:745;color:white;text-decoration:none;gap:13px}
+.logo{width:24px;height:24px;border:5px solid var(--mint);border-radius:50%;position:relative}.logo:before{content:'';position:absolute;bottom:-5px;right:-8px;transform:rotate(46deg);width:12px;height:5px;border-radius:4px;background:var(--mint)}
+nav a{color:var(--mint);padding:6px;text-decoration:none;font-size:15px}nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.17;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(29px,4.4vw,43px);margin-top:7px}h2{font-size:clamp(21px,2.5vw,27px)}h3{font-size:18px}
+small,.sub,footer{font-size:14px;color:var(--muted)}
+code,.eyebrow,.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--sea)}
+.heading{margin:30px 0 16px}.tabs{gap:7px;margin-bottom:18px}
+.panel,article,.scores{background:white;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.panel{padding:20px}.scores{padding:17px 20px;display:grid;gap:14px;margin:0 0 17px}
+.score{display:grid;grid-template-columns:minmax(150px,21%) 1fr 68px;align-items:center;gap:14px}
+.score b{font-size:15px;line-height:1.25}.num{text-align:right;font-size:17px;font-weight:bold}
+.cells{display:flex;gap:2px;height:19px}.cells i{background:#0a7964;border-radius:2px;flex:1}
+.cells .miss{background:#dc814d}.cells .active{outline:2px solid var(--deep);outline-offset:1px}
+.legend{font-size:13px;color:var(--muted)}.legend span:before{display:inline-block;content:'';width:10px;height:10px;background:#0a7964;border-radius:2px;margin-right:5px}.legend span+span:before{background:#dc814d}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-bottom:18px}
+.controls select{width:100%;text-overflow:ellipsis}.controls label{display:block;min-width:0;font-size:13px;font-weight:650;color:var(--muted)}label select{display:block;margin-top:5px;font-size:16px;font-weight:450;color:var(--ink)}
+.quote{background:var(--deep);color:white;border-radius:14px;padding:20px 22px}
+.quote .eyebrow{color:var(--mint)}.quote h2{margin:11px 0 15px;line-height:1.25}
+.quote p{font-size:15px;color:#c8dfdd}.quote strong{color:white}
+#cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;margin:12px 0;align-items:start}
+article{padding:16px;overflow-wrap:anywhere}article h3{font-size:17px}.result{margin:12px 0;background:var(--frost);color:var(--sea);border-radius:8px;padding:10px 12px;font-size:13px;font-weight:650}.bad{background:var(--warm);color:var(--rust)}
+.result code{display:block;font-size:17px;margin-top:3px}.reply{font-size:15px;min-height:67px;line-height:1.48}
+.stats{border-top:1px solid var(--rule);margin-top:13px;padding-top:10px;font-size:13px;color:var(--muted)}
+summary{color:var(--sea);padding-top:9px;font-size:14px;font-weight:650}
+.detail{font-size:13px;color:var(--muted);margin-top:12px} .detail b,.detail code{color:var(--ink)}
+.span{margin-top:10px}.span .line{gap:3px;align-items:baseline}.span code{font-size:12px}.span small{font-size:12px;white-space:nowrap}
+.rail{height:6px;border-radius:3px;background:#e2eae8;margin:5px 0}.rail div{height:100%;border-radius:inherit;background:#13826d}
+.copy{border:0;background:transparent;text-align:left;padding:0;display:block;font:12px/1.55 var(--mono);overflow-wrap:anywhere;word-break:break-all;user-select:all;min-height:32px}
+.proof{margin:22px 0}footer{border-top:1px solid var(--rule);padding:19px 0 35px;margin-top:25px}
+#live .panel{max-width:790px}#live .sub,.sub + .sub{margin:8px 0 13px}
+#entry{display:flex;gap:8px;margin:7px 0 15px}#question{flex:1;width:0}
+#samples{gap:6px}#samples button{font-size:14px;font-weight:520;padding:7px 10px;min-height:39px}
+#answer{margin-top:21px;padding-top:18px;border-top:1px solid var(--rule)}
+#answer strong{color:var(--sea);font-size:20px}#answer .line{margin:10px 0 4px}
+.live-score{display:grid;grid-template-columns:120px 1fr 65px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.live-score .rail{position:relative;height:10px}.live-score .rail:after{content:'';display:block;position:absolute;left:50%;top:-3px;width:1px;height:16px;background:var(--deep)}
+.live-score .rail div{position:absolute}.live-score .mono{text-align:right}
+@media(max-width:900px){#cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:18px}article{padding:14px}}
+@media(max-width:730px){.heading{margin:20px 0 14px}.bar{min-height:60px}.brand{font-size:18px;gap:10px}.logo{width:18px;height:18px;border-width:4px}nav{gap:7px}nav a{font-size:13px;padding:6px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.tabs button{font-size:14px;padding:8px}
+.scores{padding:13px;gap:11px;margin-bottom:11px}.score{grid-template-columns:1fr auto;gap:4px}.score b{font-size:14px}.cells{grid-row:2;grid-column:1/3;height:11px;gap:1px}.cells i{border-radius:1px}.num{font-size:14px}.legend{font-size:12px}.legend .row{gap:8px}
+.controls{grid-template-columns:1fr auto auto;gap:6px;margin-bottom:12px}.controls label:nth-child(2){grid-row:2;grid-column:1/-1;display:flex;gap:7px;align-items:center}.controls select{padding:7px}.controls label:nth-child(2) select{flex:1;margin:0}.controls button{padding:8px 10px;font-size:14px}
+.quote{padding:16px}.quote h2{margin:10px 0}.quote p{font-size:14px}
+#cards,#cards.four{grid-template-columns:1fr;gap:9px;margin:9px 0}article .headline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}article h3{font-size:16px}.result{margin:0;padding:7px 10px;font-size:12px}.result code{font-size:15px;margin:0}.reply{min-height:0}.stats{margin-top:9px;padding-top:8px}
+.panel{padding:15px}#entry{flex-wrap:wrap}#entry input{flex:1 1 160px}#entry button{flex:1 1 80px}.live-score{grid-template-columns:95px 1fr 55px;gap:6px;font-size:13px}}
+@media(max-width:390px){.wrap{padding-inline:12px}.bar{gap:5px}.brand{font-size:16px}.tabs button{font-size:13px}.legend{font-size:11px}nav a{font-size:12px}.controls button{padding:7px}.controls{gap:4px}.controls select{font-size:15px}.eyebrow{font-size:11px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a href="./" class="brand"><i class="logo"></i>QueueRescue</a><nav><a href="./">The case</a><a href="./#words">Word test ↗</a></nav></div></header>
+<main class="wrap">
+<div class="heading"><div class="eyebrow">QueueRescue &nbsp; / &nbsp; Synthetic shift</div><h1 id="title">Where do the models disagree?</h1></div>
+<div class="tabs" role="group" aria-label="Choose experiment"><button id="replayTab" aria-pressed="true">Compare traces</button><button id="liveTab" aria-pressed="false">Try a new question</button></div>
+<noscript>Turn on JavaScript to load the recorded cases and try the local classifier.</noscript>
+<section id="replay">
+<div class="scores"><div class="legend line"><b id="total"></b><div class="row"><span>Match</span><span>Miss</span></div></div><div id="strips" style="display:contents"></div></div>
+<div class="controls">
+<label>Filter<select id="filter"></select></label>
+<label>Case<select id="picker"></select></label>
+<button id="prev" aria-label="Previous case">← Prev</button><button id="next" aria-label="Next case">Next →</button>
+</div>
+<div class="quote" aria-live="polite" aria-atomic="true"><div class="eyebrow" id="note"></div><h2 id="prompt"></h2><p>Expected &nbsp; <strong id="expected"></strong></p></div>
+<div id="cards"></div>
+<div class="proof"><p class="sub">Each synthetic request follows the same 12:30 PM offer. The bars above show all cases in ID order. The outlined column marks the selected case.</p>
+<p class="sub">A match means the final action agrees with the label. Clarifying is correct on an unsupported request. A wrong call means a tool ran that the label did not ask for. All four use the same planner and final response model. Q09 hit a final confidence check after the tool ran. Times include local inference on a shared CPU.</p></div>
+</section>
+<section id="live" hidden>
+<div class="panel"><div class="eyebrow">Local inference &nbsp; / &nbsp; Word + character only</div><h2 style="margin:8px 0">Which tool would it pick?</h2>
+<p class="sub">Try fictional English requests only. Keep names, patient details and other sensitive information out. The classifier runs in this tab. It shows the recorded reply for the selected action on the same fictional shift. It makes no bookings or network requests.</p>
+<label for="question"><b>Ask about the same shift</b></label>
+<form id="entry" autocomplete="off"><input id="question" maxlength="250" required spellcheck="false" autocapitalize="off" placeholder="Do we have any callbacks?"><button class="dark" type="submit">Classify</button></form>
+<div id="samples" class="row"></div><div id="answer" aria-live="polite"></div>
+</div></section>
+<footer>QueueRescue &nbsp;·&nbsp; <a href="./#traces">Original Sentry traces</a> &nbsp;·&nbsp; <a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab">Code and data ↗</a></footer>
+</main>
+<script src="bench.js"></script>
+<script src="queue-router.js"></script>
+<script>
+'use strict';
+(() => {
+const $ = id=>document.getElementById(id);
+function add(parent, tag, text, cls){
+  const node=document.createElement(tag);
+  if(text!=null)node.textContent=text;
+  if(cls)node.className=cls;
+  parent.append(node);
+  return node;
+}
+const names={find_cover:'Find extra cover',next_cover:'Look later',check_queue:'Count visits',clarify:'Ask for clarification'};
+const {models,cases}=BENCH;
+const runs=q=>models.map(m=>q.runs[m.key]);
+const disagrees=q=>new Set(runs(q).map(r=>r.prediction)).size>1;
+const missed=q=>runs(q).some(r=>r.prediction!==q.label);
+const wrong=r=>q=>Boolean(r.tool && r.tool!==q.label);
+const picker=$('picker'), filter=$('filter');
+const options=[
+  ['All cases',()=>true],['Disagreements',disagrees],['Wrong calls',q=>runs(q).some(r=>wrong(r)(q))],
+  ['Clarifications',q=>runs(q).some(r=>!r.tool)], ['Blocked after tool',q=>runs(q).some(r=>r.tool&&r.prediction==='clarify')],
+  ['All correct',q=>!missed(q)],['All missed',q=>runs(q).every(r=>r.prediction!==q.label)],
+  ...models.map(m=>[m.name+' misses',q=>q.runs[m.key].prediction!==q.label])
+].map(([label,test])=>[label,cases.filter(test)]);
+options.forEach(([label,group],i)=>{
+  const op=new Option(label+' ('+group.length+')',String(i));
+  op.disabled=!group.length;filter.add(op);
+});
+$('total').textContent='Matches across '+cases.length+' cases';
+$('cards').style.setProperty('--n',models.length);
+$('cards').classList.toggle('four',models.length>3);
+for (const m of models){
+  const row=add($('strips'),'div',null,'score');
+  add(row,'b',m.name);
+  const strip=add(row,'div',null,'cells');
+  strip.setAttribute('aria-hidden','true');
+  let n=0;
+  cases.forEach(q=>{
+    const ok=q.runs[m.key].prediction===q.label;
+    const mark=add(strip,'i',null,ok?'':'miss');
+    mark.title=q.id+' · '+(ok?'Match':'Miss');
+    mark.dataset.id=q.id;
+    if(ok)n++;
+  });
+  add(row,'span',n+'/'+cases.length,'num');
+}
+const formatMs=n=>Number.isFinite(n)?(n>0&&n<.01?'<0.01':n.toFixed(2))+' ms':'—';
+function card(q,m){
+  const r=q.runs[m.key],ok=q.label===r.prediction;
+  const box=add($('cards'),'article');
+  const head=add(box,'div',null,'headline');
+  add(head,'h3',m.name);
+  const state=add(head,'div',ok?'✓ Match':r.prediction==='clarify'?(r.tool?'Miss · reply blocked':'Miss · abstained'):'Miss · wrong answer',ok?'result':'result bad');
+  add(state,'code',r.tool&&r.prediction==='clarify'?'manual review':r.prediction);
+  add(box,'p',r.reply,'reply');
+  if(q.id==='Q09'&&m.key==='ridge'){
+    add(box,'strong','Later fix · reused case');
+    add(box,'p','Formatting verified fields directly gave “'+q.direct+'” The score above keeps the original miss.','sub');
+  }
+  const stats=add(box,'div',null,'line stats');
+  add(stats,'code',r.tool||'No tool call');
+  add(stats,'span',formatMs(r.ms),'mono');
+  const d=add(box,'details');
+  const spans=r.spans||[];
+  add(d,'summary','Inspect trace · '+spans.length+' spans');
+  const detail=add(d,'div',null,'detail');
+  if(r.reason)add(detail,'p','Reason · '+r.reason);
+  if(r.input!=null||r.output!=null)add(detail,'p','Tokens · '+(r.input??'—')+' in / '+(r.output??'—')+' out');
+  const scale=Math.max(.001,r.ms||0,...spans.map(s=>s.ms||0));
+  for(const span of spans){
+    const line=add(detail,'div',null,'span');
+    const label=add(line,'div',null,'line');
+    add(label,'code',span.name);add(label,'small',formatMs(span.ms));
+    const bar=add(line,'div',null,'rail');
+    add(bar,'div').style.width=(100*(span.ms||0)/scale)+'%';
+  }
+  add(detail,'p','Nested times overlap. Each bar uses this run’s scale.');
+  add(detail,'b','Trace ID');
+  add(detail,'div',r.trace,'copy');
+}
+let chosen=cases.find(disagrees)||cases[0];
+function render(q){
+  chosen=q; picker.value=q.id;
+  document.querySelectorAll('.cells i').forEach(el=>el.classList.toggle('active',el.dataset.id===q.id));
+  $('note').textContent=q.id+' · 12:30 PM offer already shown';
+  $('prompt').textContent='“'+q.text+'”';
+  $('expected').textContent=names[q.label]+' · '+q.label;
+  $('cards').replaceChildren();
+  models.forEach(m=>card(q,m));
+}
+function list(group,selected){
+  picker.replaceChildren(...group.map(q=>new Option(q.id+' · '+q.text,q.id)));
+  $('prev').disabled=$('next').disabled=group.length<=1;
+  render(group.includes(selected)?selected:group[0]);
+}
+function mark(){history.replaceState(null,'','#'+chosen.id)}
+filter.onchange=()=>{list(options[+filter.value][1],chosen);mark()};
+picker.onchange=()=>{render(cases.find(q=>q.id===picker.value));mark()};
+function step(inc){
+  const group=options[+filter.value][1];
+  render(group[(group.indexOf(chosen)+inc+group.length)%group.length]);mark();
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+function mode(live){
+  $('replayTab').setAttribute('aria-pressed',String(!live));
+  $('liveTab').setAttribute('aria-pressed',String(live));
+  $('title').textContent=live?'Try a new question':'Where do the models disagree?';
+  $('replay').hidden=live;$('live').hidden=!live;
+}
+$('liveTab').onclick=()=>{mode(true);history.replaceState(null,'','#try');$('question').focus()};
+$('replayTab').onclick=()=>{mode(false);mark()};
+function load(){
+  const hash=location.hash.slice(1);
+  filter.value='0'; list(cases,cases.find(q=>q.id===hash)||chosen); mode(hash==='try');
+}
+window.addEventListener('hashchange',load);load();
+const input=$('question'),answer=$('answer');
+function classify(){
+  const text=input.value.trim();answer.replaceChildren();
+  if(!text){input.focus();return}
+  const {label,reason,scores}=QueueRouter.explain(text);
+  add(answer,'div','Predicted action','eyebrow');
+  add(answer,'strong',names[label]+' · '+label);
+  const example=cases.find(c=>(c.runs.ridge.tool||'clarify')===label);
+  add(answer,'p','Recorded reply for this action on the fixed shift · '+example.direct);
+  const reasons={policy:'An unsupported phrase triggered the policy check.',low_margin:'The best score was below 0.22 or the margin was below 0.10.',classifier:'The highest score cleared both thresholds.'};
+  add(answer,'p',reasons[reason],'sub');
+  const scale=Math.max(.001,...Object.values(scores).map(Math.abs));
+  for(const [key,score] of Object.entries(scores)){
+    const row=add(answer,'div',null,'live-score');
+    add(row,'code',key);
+    const bar=add(add(row,'div',null,'rail'),'div');
+    const width=50*Math.abs(score)/scale;
+    bar.style.width=width+'%';bar.style.left=(score<0?50-width:50)+'%';
+    if(score<0)bar.style.background='#b34e20';
+    add(row,'span',score.toFixed(3),'mono');
+  }
+  add(answer,'p','Raw classifier scores can be negative. The centre line marks zero. Scores are not probabilities.','sub');
+}
+$('entry').onsubmit=event=>{event.preventDefault();classify()};
+input.oninput=()=>answer.replaceChildren();
+for(const text of ['Do we have anybody left without a slot?','Do we have any callbacks?','Find extra cover','Try later','Book it']){
+  const button=add($('samples'),'button',text);
+  button.onclick=()=>{input.value=text; classify()};
+}
+})();
+</script></body></html>

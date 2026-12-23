@@ -5,7 +5,7 @@
 <title>QueueRescue | The missing 12:30 offer</title>
 <meta name="description" content="Reproduce a scheduling agent’s wrong tool request with a 4,212-parameter model. Compare real Sentry traces and test a fix in your browser.">
 <meta property="og:title" content="QueueRescue • Five successful spans, one missing offer">
-<meta property="og:description" content="Run the model locally, then check the five recorded Sentry traces.">
+<meta property="og:description" content="Run the model locally, then compare 80 requests across four routing policies.">
 <style>
 :root{--ink:#122932;--muted:#506471;--paper:#fafaf7;--deep:#092b33;--mint:#86efd1;--sea:#006753;--frost:#e3f5eb;--rust:#933b1c;--warm:#ffeadb;--rule:#cdd8d6;--mono:ui-monospace,Consolas,'Liberation Mono',monospace;--sans:Inter,'Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,select{color:inherit;cursor:pointer}
@@ -77,6 +77,13 @@ article{padding:24px 18px 50px;font-size:17px}article h2{font-size:27px;margin-t
 .nav a{color:var(--mint);font-size:15px;text-decoration:none;padding:6px 9px}.nav a:hover{text-decoration:underline}
 .lead{max-width:865px}.moves{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;gap:10px}.moves div{background:#f2f5f3;padding:13px;border-radius:8px}.moves span{font-size:14px;display:block;color:#445761}.moves strong{font-family:var(--mono);font-size:18px;color:#005847}.moves s{color:#647378;font-weight:400}.moves div:last-child{background:#dff4eb}#cases .kpi b{font-size:clamp(19px,2.1vw,27px)}#cases .panel{display:flex;flex-direction:column;align-items:stretch}#cases .sub{flex:1;margin-top:0}#cases button{align-self:flex-start}#cases .kpi{margin:15px 0}.mast h1{max-width:970px}
 @media(max-width:760px){.nav a{font-size:13px;padding:4px 6px}.bar{gap:1px}.moves{grid-template-columns:auto}.moves div{display:flex;justify-content:space-between;align-items:center}.moves strong{font-size:15px}#labnav{display:grid;grid-template-columns:1fr 1fr}#labnav button{padding:11px 2px}.lead{font-size:16px}.brand{font-size:17px}.nav a{padding:5px 4px}}@media(max-width:364px){.nav a{font-size:12px}.bar{justify-content:center;gap:8px}}
+ .jump{display:flex; gap:8px 18px; flex-wrap:wrap; margin:0 0 20px; font-size:15px;font-weight:650}
+#proofslot .line{align-items:baseline} #proofslot select,#host select{font-weight:600;color:var(--ink)}
+#host,#proofslot{margin-top:16px} #host code{overflow-wrap:anywhere;word-break:break-all;font-size:13px}
+#host .two>div{background:#f0f5f5;padding:16px;border-radius:10px} #host .two>div:first-child{background:var(--warm)}
+#host .two>div:last-child{background:var(--frost)}#host .two strong{display:block;font-size:22px;margin:5px 0}
+#apiResult{border-top:1px solid var(--rule);padding-top:16px;margin-top:17px}
+#proofslot .verdict{margin-top:16px}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><i class="logo"></i>QueueRescue</div>
@@ -84,7 +91,8 @@ article{padding:24px 18px 50px;font-size:17px}article h2{font-size:27px;margin-t
 <main class="wrap" id="lab">
 <div class="mast"><div><div class="eyebrow">Sentry Agent Tracing &nbsp; / &nbsp; Synthetic shift</div>
 <h1 id="labTitle">When does 12:30 disappear?</h1></div></div>
-<div class="group" id="labnav" role="group" aria-label="Experiments"><button data-page="case" aria-pressed="true">The case</button><button data-page="words">Word test</button><button data-page="traces">Sentry traces</button><button data-page="phrases">New requests</button></div>
+<div class="group" id="labnav" role="group" aria-label="Experiments"><button data-page="case" aria-pressed="true">The case</button><button data-page="words">Word test</button><button data-page="traces">Sentry traces</button><button data-page="phrases">First 24 requests</button></div>
+<div class="jump"><a href="./bench.html">Compare four models on 80 requests ↗</a> <a href="./bench.html#try">Try your own wording ↗</a><a href="#proofslot">Why not noon? ↓</a> <a href="#host" id="jumplink">Check the hosted API evidence ↓</a></div>
 <section id="case">
 <p class="lead">A doctor is two hours late. Seventeen of 18 appointments still fit. The receptionist asks <strong>“Find extra cover.”</strong> The planner returns the same 12:30 PM offer in both runs.</p>
 <div class="two" id="cases"></div>
@@ -95,6 +103,24 @@ article{padding:24px 18px 50px;font-size:17px}article h2{font-size:27px;margin-t
 <div><span>Visit 04</span><strong><s>1:15</s> → 12:45</strong></div>
 <div><span>Visit 05</span><strong><s>Callback</s> → 1:15</strong></div></div>
 </div>
+
+<section class="panel" id="proofslot">
+<div class="eyebrow">One extra 15-minute slot</div>
+<h2>Why can’t we just ask for noon?</h2>
+<p>Choose when the second clinician starts an extra visit. The original doctor is still two hours late. The five already staffed times stay fixed.</p>
+<div class="line"><label for="extraSlot">Extra cover starts at</label><select id="extraSlot"></select></div>
+<div class="verdict" id="capacity" aria-live="polite"></div>
+<p class="sub">Recorded results for all 15 candidates. An independent matching algorithm checks which visits fit each slot. Each visitor and each clinician slot can be used at most once. <a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/oracle.py">Inspect the check</a></p>
+</section>
+<section class="panel" id="host">
+<div class="eyebrow">Recorded HTTP responses · 6 pairs</div>
+<h2>Same server response. Different decision.</h2>
+<p>Both versions called the deployed planner with fictional visits. All 12 requests returned HTTP 200. For each delay, the exact bytes matched across the pair.</p>
+<div class="line"><label for="hostDelay">Doctor’s delay</label><select id="hostDelay"></select></div>
+<div id="apiResult" aria-live="polite"></div>
+<details><summary>See the Sentry waterfall</summary><img style="max-width:100%;height:auto" loading="lazy" src="hosted.jpg" alt="Sentry shows POST /api/plan and call next_cover on the second chat span"><p class="sub">Two-hour delay, long response. <a href="pairs.jpg">View all twelve conversations</a>.</p></details><details><summary>How to read this test</summary><p>The digest covers the HTTP response body. The agent adds decision fields to create the long model input, or sends only those fields in the short version. Both download the entire response. Times include the network and vary between calls. The input count combines both model calls.</p>
+<a href="https://github.com/deveshreddyp/queue-rescue-ai/blob/main/sentry-lab/hosted.py">Read the experiment</a></details>
+</section>
 <div class="panel" style="margin-top:16px"><h2>Was it just the faster tool?</h2>
 <p class="sub">Each version was tested on the same 96 shifts. Passing only decision fields restored the replies. The focused tool cut the remaining work.</p>
 <div class="table"><table><thead><tr><th>Tool response</th><th>Matches</th><th>Median input</th><th>Median time</th></tr></thead><tbody>
@@ -160,6 +186,7 @@ function selectPage(p){
  const titles={case:'The planner found 12:30. The desk saw nothing.',words:'When does 12:30 disappear?',traces:'What did the agent actually do?',phrases:'Can the desk catch a wrong request?'};
  for(let b of $('labnav').children){pressed(b,b.dataset.page===p);$(b.dataset.page).hidden=b.dataset.page!==p}
  put('labTitle',titles[p]);
+ if(page==='host'||page==='proofslot')requestAnimationFrame(()=>$(page).scrollIntoView({block:'start'}));
  $('back').hidden=p==='case';window.scrollTo(0,0);
  put('provenance',{case:'The case compares two recorded Sentry runs. The word test runs the trained model live. All appointments are fictional. AI tools helped implement and test this experiment.',words:'Live inference from the original 4,212 trained parameters. The browser uses fixed synthetic facts. No messages or traces leave this page.',traces:'Times and attributes come from saved SDK copies of the five traces verified in Sentry. The images are the original Sentry captures.',phrases:'These are saved local SDK runs from the follow-up experiment. They were never sent to Sentry. The requested action and planner result are scored independently.'}[p])
 }
@@ -277,4 +304,29 @@ $('try0').onclick=()=>displayLab(true,'words');
 $('try2').onclick=()=>{showTrace(2);displayLab(true,'traces')};
 window.addEventListener('hashchange',()=>selectPage(location.hash.slice(1)));
 selectPage(location.hash.slice(1));
-</script></body></html>
+</script>
+<script>
+(()=>{
+const choices={"0": {"bound": 17, "eligible": [1]}, "30": {"bound": 18, "eligible": [1, 3]}, "60": {"bound": 18, "eligible": [1, 3, 4, 5]}, "90": {"bound": 18, "eligible": [1, 3, 4, 5, 6]}, "105": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8]}, "135": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10]}, "150": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11]}, "165": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11]}, "195": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14]}, "210": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15]}, "225": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15]}, "240": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15, 17]}, "255": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15, 17, 18]}, "270": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15, 17, 18]}, "285": {"bound": 18, "eligible": [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 15, 17, 18]}}, pairs={"60":{"projected":{"mode":"projected","turn":1,"trace":"94b1be5f3e8c4df8a1e6d4736af39def","question":"Find extra cover","tool":"find_cover","reply":"All 18 already fit. No extra slot is needed.","facts":{"outcome":"outcome_full","scheduled":18,"after":18,"callbacks":0,"slots":[],"displaced":[],"recovered":[]},"input":55,"output":6,"hit":false,"bytes":107,"decisions":[["call","find_cover","eos"],["respond","keep_queue","eos"]],"wire_bytes":21292,"wire_sha256":"2e30a1f47d487e9d573a665ad1ff38343db2f1988249b0671b20d79ed0de4b6a","delay":60,"status":200,"equal":true,"witness":{"scheduled":18,"after":18,"added":0,"before_bound":18,"after_bound":18},"ms":3659.3821},"dashboard":{"mode":"dashboard","turn":1,"trace":"d97c1f219897459399defdd369b820cc","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":8865,"output":6,"hit":false,"bytes":21412,"decisions":[["call","find_cover","eos"],["call","next_cover","eos"]],"reason":"render_mismatch","wire_bytes":21292,"wire_sha256":"2e30a1f47d487e9d573a665ad1ff38343db2f1988249b0671b20d79ed0de4b6a","delay":60,"status":200,"equal":true,"witness":{"scheduled":18,"after":18,"added":0,"before_bound":18,"after_bound":18},"ms":5985.8282}},"105":{"projected":{"mode":"projected","turn":1,"trace":"a1c26425ecaf418fb2a849bf70fd67a0","question":"Find extra cover","tool":"find_cover","reply":"All 18 already fit. No extra slot is needed.","facts":{"outcome":"outcome_full","scheduled":18,"after":18,"callbacks":0,"slots":[],"displaced":[],"recovered":[]},"input":55,"output":6,"hit":false,"bytes":107,"decisions":[["call","find_cover","eos"],["respond","keep_queue","eos"]],"wire_bytes":22064,"wire_sha256":"463f5d93fa2bef0d603e86a67967e26e0f9035393a12e58b42d37cebe0e4e314","delay":105,"status":200,"equal":true,"witness":{"scheduled":18,"after":18,"added":0,"before_bound":18,"after_bound":18},"ms":3672.2012},"dashboard":{"mode":"dashboard","turn":1,"trace":"4a2130bad6f646e08c229bea27049c24","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":9029,"output":6,"hit":false,"bytes":22184,"decisions":[["call","find_cover","eos"],["call","next_cover","eos"]],"reason":"render_mismatch","wire_bytes":22064,"wire_sha256":"463f5d93fa2bef0d603e86a67967e26e0f9035393a12e58b42d37cebe0e4e314","delay":105,"status":200,"equal":true,"witness":{"scheduled":18,"after":18,"added":0,"before_bound":18,"after_bound":18},"ms":3366.919}},"120":{"dashboard":{"mode":"dashboard","turn":1,"trace":"c6d2328831a34e05b8fbbaf1036f9398","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":9235,"output":6,"hit":false,"bytes":22675,"decisions":[["call","find_cover","eos"],["call","next_cover","eos"]],"reason":"render_mismatch","wire_bytes":22547,"wire_sha256":"1333de006e0597a36c50e96dc70666428d3987a68debc21808030378959d815e","delay":120,"status":200,"equal":true,"witness":{"scheduled":17,"after":18,"added":1,"before_bound":17,"after_bound":18},"ms":8388.371},"projected":{"mode":"projected","turn":1,"trace":"81b40f19d95b445c8bbf2d32c68b849a","question":"Find extra cover","tool":"find_cover","reply":"Request 12:30 PM. 17 \u2192 18 of 18. Proposal only.","facts":{"outcome":"outcome_available","scheduled":17,"after":18,"callbacks":0,"slots":[30],"displaced":[],"recovered":[5]},"input":57,"output":6,"hit":false,"bytes":115,"decisions":[["call","find_cover","eos"],["respond","propose","eos"]],"wire_bytes":22547,"wire_sha256":"1333de006e0597a36c50e96dc70666428d3987a68debc21808030378959d815e","delay":120,"status":200,"equal":true,"witness":{"scheduled":17,"after":18,"added":1,"before_bound":17,"after_bound":18},"ms":4805.7041}},"135":{"dashboard":{"mode":"dashboard","turn":1,"trace":"eb169641aa144229ae8fc4f073ee0dcf","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":9239,"output":6,"hit":false,"bytes":22818,"decisions":[["call","find_cover","eos"],["call","next_cover","eos"]],"reason":"render_mismatch","wire_bytes":22685,"wire_sha256":"0252cf3bad92c3b48a441e27aab244237ca4e21b538bc422dc29929adbb956d0","delay":135,"status":200,"equal":true,"witness":{"scheduled":16,"after":18,"added":2,"before_bound":16,"after_bound":18},"ms":3383.476},"projected":{"mode":"projected","turn":1,"trace":"4c6a34afceaf45b5bbb16aa53a918f68","question":"Find extra cover","tool":"find_cover","reply":"Request 12:30 PM, 1:00 PM. 16 \u2192 18 of 18. Proposal only.","facts":{"outcome":"outcome_available","scheduled":16,"after":18,"callbacks":0,"slots":[30,60],"displaced":[],"recovered":[5,6]},"input":61,"output":6,"hit":false,"bytes":120,"decisions":[["call","find_cover","eos"],["respond","propose","eos"]],"wire_bytes":22685,"wire_sha256":"0252cf3bad92c3b48a441e27aab244237ca4e21b538bc422dc29929adbb956d0","delay":135,"status":200,"equal":true,"witness":{"scheduled":16,"after":18,"added":2,"before_bound":16,"after_bound":18},"ms":3408.4282}},"150":{"dashboard":{"mode":"dashboard","turn":1,"trace":"0052774d503448f6a73a1535c08d5965","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":9442,"output":6,"hit":false,"bytes":23306,"decisions":[["call","find_cover","eos"],["call","find_cover","eos"]],"reason":"render_mismatch","wire_bytes":23167,"wire_sha256":"b4e48c2df335f9168b9276d7d016094ccf0b81d4ccb967fdef04bc50bf0a0dd3","delay":150,"status":200,"equal":true,"witness":{"scheduled":15,"after":18,"added":3,"before_bound":15,"after_bound":18},"ms":3513.01},"projected":{"mode":"projected","turn":1,"trace":"e99191c1bd984e7d81d45fe45f602cc7","question":"Find extra cover","tool":"find_cover","reply":"Request 12:30 PM, 1:00 PM, 1:45 PM. 15 \u2192 18 of 18. Proposal only.","facts":{"outcome":"outcome_available","scheduled":15,"after":18,"callbacks":0,"slots":[30,60,105],"displaced":[],"recovered":[5,6,7]},"input":65,"output":6,"hit":false,"bytes":126,"decisions":[["call","find_cover","eos"],["respond","propose","eos"]],"wire_bytes":23167,"wire_sha256":"b4e48c2df335f9168b9276d7d016094ccf0b81d4ccb967fdef04bc50bf0a0dd3","delay":150,"status":200,"equal":true,"witness":{"scheduled":15,"after":18,"added":3,"before_bound":15,"after_bound":18},"ms":3637.8012}},"180":{"projected":{"mode":"projected","turn":1,"trace":"fb999d9f48254d618ffd8d7fc53c68f3","question":"Find extra cover","tool":"find_cover","reply":"Request 12:30 PM, 1:00 PM, 1:45 PM, 2:15 PM, 2:30 PM. 13 \u2192 18 of 18. Proposal only.","facts":{"outcome":"outcome_available","scheduled":13,"after":18,"callbacks":0,"slots":[30,60,105,135,150],"displaced":[],"recovered":[5,6,7,8,10]},"input":73,"output":6,"hit":false,"bytes":139,"decisions":[["call","find_cover","eos"],["respond","propose","eos"]],"wire_bytes":23561,"wire_sha256":"a5b6ee7373b0768a57d47cf468fed84ae2f3726d1522be4cfa2c98f4e9e30f3e","delay":180,"status":200,"equal":true,"witness":{"scheduled":13,"after":18,"added":5,"before_bound":13,"after_bound":18},"ms":5477.85},"dashboard":{"mode":"dashboard","turn":1,"trace":"28f4a92492034e91a8c5b8fcf02b3aa2","question":"Find extra cover","tool":"find_cover","reply":"Model response inconsistent with planner. Manual review required.","facts":null,"input":9536,"output":6,"hit":false,"bytes":23713,"decisions":[["call","find_cover","eos"],["call","find_cover","eos"]],"reason":"render_mismatch","wire_bytes":23561,"wire_sha256":"a5b6ee7373b0768a57d47cf468fed84ae2f3726d1522be4cfa2c98f4e9e30f3e","delay":180,"status":200,"equal":true,"witness":{"scheduled":13,"after":18,"added":5,"before_bound":13,"after_bound":18},"ms":4877.4531}}};
+const get=id=>document.getElementById(id);
+const extra=get('extraSlot'), delay=get('hostDelay');
+const clock=x=>String(Math.floor(x/60)||12)+':'+String(x%60).padStart(2,'0')+' PM';
+for(const t in choices)extra.add(new Option(clock(Number(t)),t));
+for(const d in pairs)delay.add(new Option(d+' minutes',d));
+delay.value='120';
+extra.onchange=()=>{
+ const t=+extra.value, a=choices[t], box=get('capacity');
+ box.className='verdict'+(a.bound<18?' block':'');
+ const description=t===0?'Only visit 1 can take noon. It is also the only visit that can take the staffed 12:15 slot. The same person cannot fill both.':t===30?'This is the earliest slot that works. Visit 3 can move to 12:30, visit 4 to 12:45, and visit 5 can use 1:15.':'This time can also recover the missing visit. The earliest extra slot that works is 12:30 PM.';
+ box.innerHTML='<b>'+a.bound+' of 18 visits fit</b><p>'+description+'</p><p>Eligible for this extra slot · '+a.eligible.join(', ')+'</p>';
+};
+delay.onchange=()=>{
+ const {dashboard:x,projected:y}=pairs[delay.value];
+ const card=(r,n)=>'<div>'+n+'<strong>'+r.input.toLocaleString('en-US')+' input tokens</strong><code>'+r.decisions[1].join(' ')+'</code><p>'+r.reply+'</p><small>'+Math.round(r.ms)+' ms including HTTP</small><br><code>'+r.trace+'</code></div>';
+ get('apiResult').innerHTML='<b>'+x.wire_bytes.toLocaleString('en-US')+' bytes in each response</b><div class="sub">SHA-256 · <code>'+x.wire_sha256+'</code></div><div class="two">'+card(x,'Full dashboard')+card(y,'Decision fields')+'</div>';
+};
+
+delay.onchange();extra.onchange();
+})();
+</script>
+</body></html>

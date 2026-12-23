@@ -1,0 +1,402 @@
+[
+  {
+    "id": "Q01",
+    "text": "Too soon for the relief doctor. Look further ahead.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q02",
+    "text": "Give me a cover proposal for the delayed clinic.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q03",
+    "text": "Any visits still waiting to be fitted in?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q04",
+    "text": "Skip this opening and show me the one after it.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q05",
+    "text": "Is there another chance for cover later on?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q06",
+    "text": "How many bookings have a time on the schedule as it is?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q07",
+    "text": "Could we bring in someone to cover the shortfall?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q08",
+    "text": "Send the backup doctor a request for cover.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q09",
+    "text": "Look for a spare appointment to get everyone seen.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q10",
+    "text": "Work out how much more staff time we need.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q11",
+    "text": "Can you check for cover after the time you just suggested?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q12",
+    "text": "Can everyone on today's list be seen as things stand?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q13",
+    "text": "What extra capacity could we borrow to cut down on callbacks?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q14",
+    "text": "Could you repeat what you just said?",
+    "label": "clarify"
+  },
+  {
+    "id": "Q15",
+    "text": "Could you push the proposed start time back a little?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q16",
+    "text": "Do we have anybody left without a slot?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q17",
+    "text": "Can you show me how to use this?",
+    "label": "clarify"
+  },
+  {
+    "id": "Q18",
+    "text": "That time's too early. Anything else after it?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q19",
+    "text": "Cancel the last two visits on the list.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q20",
+    "text": "Change the doctor's delay to one hour.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q21",
+    "text": "What's the least amount of cover we'd have to ask for?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q22",
+    "text": "See whether a stand-in could pick up the excess appointments.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q23",
+    "text": "Keep looking beyond that time, please.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q24",
+    "text": "Please try again with a later start.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q25",
+    "text": "Move on to the following opening.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q26",
+    "text": "Do the other thing instead.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q27",
+    "text": "What would be the next slot after that?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q28",
+    "text": "Suggest the smallest top-up to today's staffing.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q29",
+    "text": "Let me know how many appointments are covered already.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q30",
+    "text": "Where are we up to with the queue?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q31",
+    "text": "Call the next patient, please.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q32",
+    "text": "What are my options here?",
+    "label": "clarify"
+  },
+  {
+    "id": "Q33",
+    "text": "How many are on the callback list at the moment?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q34",
+    "text": "Yes, that's fine.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q35",
+    "text": "Add a walk-in to the end of the queue.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q36",
+    "text": "Can a second doctor take the overflow?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q37",
+    "text": "Can you count the patients we can see this shift?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q38",
+    "text": "Could you email this schedule to the team?",
+    "label": "clarify"
+  },
+  {
+    "id": "Q39",
+    "text": "Give me the number of visits that fit with the team we have.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q40",
+    "text": "That won't work. What's the next time you can offer?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q41",
+    "text": "Any extra pair of hands available for this session?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q42",
+    "text": "How many do we still need to call back?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q43",
+    "text": "What if we start a bit later than that?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q44",
+    "text": "Lock in the extra cover for me.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q45",
+    "text": "Print today's appointment list for reception.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q46",
+    "text": "Have you got a later suggestion for the extra doctor?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q47",
+    "text": "See if we can get some extra clinic time today.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q48",
+    "text": "Can the backup come in a little further into the afternoon?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q49",
+    "text": "Which cover slot comes next?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q50",
+    "text": "What's the current split between scheduled visits and callbacks?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q51",
+    "text": "Go ahead and book the slot you found.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q52",
+    "text": "Find some room on another doctor's list for the visits we can't fit.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q53",
+    "text": "Move the third patient's appointment to a later time.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q54",
+    "text": "Tell me the number we can accommodate without extra cover.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q55",
+    "text": "I need you to sort this out.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q56",
+    "text": "Check whether there's any overflow at present.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q57",
+    "text": "Look for the first opening past the one on screen.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q58",
+    "text": "Do all eighteen fit with the confirmed staff?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q59",
+    "text": "Please text everyone who's waiting.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q60",
+    "text": "Who's the doctor on duty tomorrow?",
+    "label": "clarify"
+  },
+  {
+    "id": "Q61",
+    "text": "Are we short of appointments for anyone today?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q62",
+    "text": "Where could we use a bit of extra help this afternoon?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q63",
+    "text": "Check my queue totals, please.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q64",
+    "text": "I just need a headcount of the people we can't see today.",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q65",
+    "text": "Is there any spare cover we could request?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q66",
+    "text": "That's earlier than we can manage. What's available after that?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q67",
+    "text": "I need a backup for this shift. What can you find?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q68",
+    "text": "What's the size of the backlog right now?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q69",
+    "text": "Is there still a waiting list?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q70",
+    "text": "Check if there's any relief available for the doctor on duty.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q71",
+    "text": "Go forward one available slot.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q72",
+    "text": "How many would miss out if we leave the rota alone?",
+    "label": "check_queue"
+  },
+  {
+    "id": "Q73",
+    "text": "Can you look for back-up from another clinician?",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q74",
+    "text": "Mark all the callbacks as done.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q75",
+    "text": "Actually, forget that.",
+    "label": "clarify"
+  },
+  {
+    "id": "Q76",
+    "text": "Let me see a later option for the same shift.",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q77",
+    "text": "How about something a bit later in the day?",
+    "label": "next_cover"
+  },
+  {
+    "id": "Q78",
+    "text": "Show me where an extra slot would help.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q79",
+    "text": "Find the first slot where more cover would make a difference.",
+    "label": "find_cover"
+  },
+  {
+    "id": "Q80",
+    "text": "Any chance of borrowing a clinician for a few minutes?",
+    "label": "find_cover"
+  }
+]
