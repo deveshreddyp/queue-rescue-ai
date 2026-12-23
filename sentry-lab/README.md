@@ -1,5 +1,42 @@
 # QueueRescue · Who asked for a later slot?
 
+[**Break the agent**](https://queue-rescue-ai.vercel.app/sentry/stress.html) · [Compare Sentry traces](https://queue-rescue-ai.vercel.app/sentry/report.html) · [Try the split desk](https://queue-rescue-ai.vercel.app/sentry/report.html#desk) · [91-second walkthrough](https://queue-rescue-ai.vercel.app/sentry/watch.html)
+
+## Why v3 stayed out of the demo
+
+The new release test used [600 messages](trial600.md), grouped as 200 original requests, each repeated with a short background note and with a transposition. The [prompts, implementations and decision rule](https://github.com/deveshreddyp/queue-rescue-ai/commit/957f580e22310c29c9b9db20d5b386c67c50481e) were committed before scoring. V3 fixed contextual mistakes on previously seen prompts but made 10 more wrong tool calls on these cases than v2. The live desk keeps v2.
+
+| Policy | Correct | Wrong call | Valid request deferred | All three forms right / 200 | Median / p95 agent ms |
+|---|---:|---:|---:|---:|---:|
+| Guard (v1) | 440 | 40 | 120 | 120 | 31.4 / 193.3 |
+| Revised (v2) | 443 | 36 | 121 | 119 | 30.0 / 184.1 |
+| Context (v3) | 464 | 46 | 90 | 123 | 34.5 / 184.5 |
+
+These are local SDK recordings of the word/character classifier with verified rendering, without language-model generation. All 1,800 runs start with the same 12:30 offer. The 7,582 captured spans include the actual tool and timing. Local time includes Python verification, scheduler overhead and other machine load. No clinician validated the labels. These cases do not estimate real-world error rates.
+
+**T115 → T116**. A background note about a later start changed a headcount request into a search for a later slot. V2 changed decisions on 38/200 pairs. Its wrong calls rose from 6 to 17. The live desk now offers separate fields, scores the request in the browser and leaves confirmation to the reader. In the reverse direction, three originally correct handoffs become wrong calls when the note is removed. This is a post-hoc comparison using the same 200 pairs. We know the boundary because we created the notes. No automatic parsing or score credit for manual confirmation.
+
+## One word, same token count
+
+The [new probe](boundary.py) sent 15 synthetic agent turns (90 spans) to Sentry. All span IDs are covered by HTTP 200 receipts in [the allowlisted capture](results/boundary.json.gz). This establishes delivery, not permanent indexing. The original 337-run screenshot below predates the probe. Look for `span.op:gen_ai.invoke_agent qr.experiment:boundary` and filter by `qr.confident_mismatch:true`. Compare `qr.copies`, `qr.term`, `qr.render_score`, `qr.actual_action` and `qr.expected_action`. Each run actually calls find_cover once. A proposed second call is never executed.
+
+At 13 repeats both runs use 83 input tokens across two model calls and six output tokens. Repeating “minutes later” makes the agent request another search (0.8243). Repeating “minutes now” makes it propose the original slot (0.9993). The deliberately unnatural control keeps token count fixed. The no-login dashboard replays these recordings, with live local inference available separately.
+
+## Reproduce the new checks
+
+From this folder with Python 3.12, the base requirements and Node 20 or later, run
+
+```sh
+python run600.py results/trial600.json.gz --export
+python dashboard_data.py
+node check_browser.cjs
+python run600.py my-replay.json.gz --run
+python boundary.py my-boundary.json.gz
+```
+
+Use a new output path each time. No network access is needed for these checks once dependencies are available. Only the optional `--send` switch on boundary.py sends 15 built-in English requests to the Sentry project selected by SENTRY_DSN. No patient data or text from visitors is submitted. No booking or messaging operation exists. All published timing and trace IDs correspond to the saved runs. The older results below are separate experiments.
+
+
 [New · Two locked evaluations and NHS booking volumes](field-test.md) · [Explore all 80 new requests](https://queue-rescue-ai.vercel.app/sentry/field.html)
 
 [Watch the updated walkthrough](https://queue-rescue-ai.vercel.app/sentry/watch.html) · [Explore NHS durations](https://queue-rescue-ai.vercel.app/sentry/limits.html) · [Replay all five mistakes](https://queue-rescue-ai.vercel.app/sentry/limits.html#audit)
