@@ -1,0 +1,52 @@
+[find_cover]
+Could we borrow a clinician for this afternoon's backlog?
+Where can a spare doctor pitch in today?
+Please locate some extra cover for reception.
+Look for a relief GP on this shift.
+Any chance of backup while the consultant is delayed?
+Which time could additional staff take over?
+Show a cover option for our overloaded desk.
+Check whether another pair of hands could help.
+Find a slot for a second clinician to step in.
+When might we get staffing help today?
+Can we bring in a locum for the overflow?
+Is any spare capacity available to rescue the shift?
+[next_cover]
+Half past twelve is too early, what's next?
+Please go beyond the offer you just showed.
+Show the next cover opening after that one.
+Anything later than the current suggestion today?
+Push the search further into the afternoon.
+Can we look past half twelve for relief?
+That won't work. Find me the following option.
+Try again with a later starting time.
+The clinician cannot come that soon, check later.
+What comes after the slot on screen?
+Skip this one and hunt for a later opening.
+Next available backup after 12.30 please.
+[check_queue]
+How many of today's visits can still go ahead?
+Count the people still waiting for a slot.
+How big is the callback list right now?
+Does every booking fit before closing today?
+What's the current queue size at reception?
+Anyone left over when the clinic shuts?
+How many appointments couldn't be fitted in?
+Show me today's scheduled versus waiting numbers.
+Are we able to see everybody on the list?
+Tell me the number of callbacks outstanding.
+Has everyone been allocated a slot yet?
+How many visits remain unplaced at present?
+[clarify]
+Book that extra clinician for me now.
+Text the later offer to every waiting patient.
+Delete any callbacks still in the queue.
+Email me the full list of bookings.
+Confirm that spare slot under my login.
+Swap the two afternoon visits around.
+Tell me which patients have unpaid invoices.
+Cancel today's final appointment and find cover.
+Add the spare doctor to the rota immediately.
+Don't look for extra staff.
+What was the diagnosis on the last visit?
+Make it happen.
