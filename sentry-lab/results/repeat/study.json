@@ -1,0 +1,348 @@
+{
+  "seed": 231226,
+  "metrics": {
+    "dashboard": {
+      "turns": 96,
+      "correct": 0,
+      "reviews": 96,
+      "wrong": 0,
+      "tokens_in": 797423,
+      "tokens_out": 552,
+      "median_in": 9051.5,
+      "median_ms": 81.142,
+      "p95_ms": 490.784,
+      "median_tool_ms": 55.383
+    },
+    "projected": {
+      "turns": 96,
+      "correct": 88,
+      "reviews": 8,
+      "wrong": 0,
+      "tokens_in": 4462,
+      "tokens_out": 552,
+      "median_in": 55.0,
+      "median_ms": 71.605,
+      "p95_ms": 336.152,
+      "median_tool_ms": 67.478
+    },
+    "focused": {
+      "turns": 96,
+      "correct": 88,
+      "reviews": 8,
+      "wrong": 0,
+      "tokens_in": 4462,
+      "tokens_out": 552,
+      "median_in": 55.0,
+      "median_ms": 10.686,
+      "p95_ms": 81.144,
+      "median_tool_ms": 5.798
+    }
+  },
+  "word_swap": {
+    "repeats": 49,
+    "outputs": {
+      "original": {
+        "tokens": [
+          "call",
+          "next_cover",
+          "eos"
+        ],
+        "confidence": 0.6216651030843829,
+        "input": 9232,
+        "output": 3
+      },
+      "reworded": {
+        "tokens": [
+          "call",
+          "find_cover",
+          "eos"
+        ],
+        "confidence": 0.7066792735836706,
+        "input": 9232,
+        "output": 3
+      },
+      "facts": {
+        "tokens": [
+          "respond",
+          "propose",
+          "eos"
+        ],
+        "confidence": 0.9998754272263123,
+        "input": 54,
+        "output": 3
+      },
+      "repeat_later": {
+        "tokens": [
+          "call",
+          "next_cover",
+          "eos"
+        ],
+        "confidence": 0.9996096819236415,
+        "input": 152,
+        "output": 3
+      },
+      "repeat_afterward": {
+        "tokens": [
+          "respond",
+          "propose",
+          "eos"
+        ],
+        "confidence": 0.9998468448735468,
+        "input": 152,
+        "output": 3
+      }
+    },
+    "sweep": [
+      [
+        0,
+        "propose",
+        "propose"
+      ],
+      [
+        1,
+        "propose",
+        "propose"
+      ],
+      [
+        2,
+        "propose",
+        "propose"
+      ],
+      [
+        3,
+        "propose",
+        "propose"
+      ],
+      [
+        4,
+        "propose",
+        "propose"
+      ],
+      [
+        5,
+        "propose",
+        "propose"
+      ],
+      [
+        6,
+        "propose",
+        "propose"
+      ],
+      [
+        7,
+        "propose",
+        "propose"
+      ],
+      [
+        8,
+        "propose",
+        "propose"
+      ],
+      [
+        9,
+        "propose",
+        "propose"
+      ],
+      [
+        10,
+        "propose",
+        "propose"
+      ],
+      [
+        11,
+        "next_cover",
+        "propose"
+      ],
+      [
+        12,
+        "next_cover",
+        "propose"
+      ],
+      [
+        13,
+        "next_cover",
+        "propose"
+      ],
+      [
+        14,
+        "next_cover",
+        "propose"
+      ],
+      [
+        15,
+        "next_cover",
+        "propose"
+      ],
+      [
+        16,
+        "next_cover",
+        "propose"
+      ],
+      [
+        17,
+        "next_cover",
+        "propose"
+      ],
+      [
+        18,
+        "next_cover",
+        "propose"
+      ],
+      [
+        19,
+        "next_cover",
+        "propose"
+      ],
+      [
+        20,
+        "next_cover",
+        "propose"
+      ],
+      [
+        21,
+        "next_cover",
+        "propose"
+      ],
+      [
+        22,
+        "next_cover",
+        "propose"
+      ],
+      [
+        23,
+        "next_cover",
+        "propose"
+      ],
+      [
+        24,
+        "next_cover",
+        "propose"
+      ],
+      [
+        25,
+        "next_cover",
+        "propose"
+      ],
+      [
+        26,
+        "next_cover",
+        "propose"
+      ],
+      [
+        27,
+        "next_cover",
+        "propose"
+      ],
+      [
+        28,
+        "next_cover",
+        "propose"
+      ],
+      [
+        29,
+        "next_cover",
+        "propose"
+      ],
+      [
+        30,
+        "next_cover",
+        "propose"
+      ],
+      [
+        31,
+        "next_cover",
+        "propose"
+      ],
+      [
+        32,
+        "next_cover",
+        "propose"
+      ],
+      [
+        33,
+        "next_cover",
+        "propose"
+      ],
+      [
+        34,
+        "next_cover",
+        "propose"
+      ],
+      [
+        35,
+        "next_cover",
+        "propose"
+      ],
+      [
+        36,
+        "next_cover",
+        "propose"
+      ],
+      [
+        37,
+        "next_cover",
+        "propose"
+      ],
+      [
+        38,
+        "next_cover",
+        "propose"
+      ],
+      [
+        39,
+        "next_cover",
+        "propose"
+      ],
+      [
+        40,
+        "next_cover",
+        "propose"
+      ],
+      [
+        41,
+        "next_cover",
+        "propose"
+      ],
+      [
+        42,
+        "next_cover",
+        "propose"
+      ],
+      [
+        43,
+        "next_cover",
+        "propose"
+      ],
+      [
+        44,
+        "next_cover",
+        "propose"
+      ],
+      [
+        45,
+        "next_cover",
+        "propose"
+      ],
+      [
+        46,
+        "next_cover",
+        "propose"
+      ],
+      [
+        47,
+        "next_cover",
+        "propose"
+      ],
+      [
+        48,
+        "next_cover",
+        "propose"
+      ],
+      [
+        49,
+        "next_cover",
+        "propose"
+      ]
+    ]
+  }
+}

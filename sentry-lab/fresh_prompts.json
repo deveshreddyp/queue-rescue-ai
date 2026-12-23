@@ -1,0 +1,32 @@
+{
+  "find_cover": [
+    "Is there a spare slot for us?",
+    "Can another doctor help cover today's shift?",
+    "Look for extra capacity",
+    "We need a backup doctor",
+    "Could we borrow a slot?",
+    "Please get us some more cover",
+    "Find someone to help with the overflow",
+    "Any spare appointments we can use?"
+  ],
+  "next_cover": [
+    "Can you push that back a bit?",
+    "Is there a later opening?",
+    "That slot is too early for us",
+    "Show me the next available time",
+    "Could we try a little later?",
+    "Go to the next option please",
+    "I need something after that slot",
+    "What comes after this one?"
+  ],
+  "check_queue": [
+    "How many patients are waiting?",
+    "Give me the current queue count",
+    "Do all the visits fit today?",
+    "What's the queue status now?",
+    "Count today's appointments",
+    "Can you check how many still fit?",
+    "Tell me where the queue stands",
+    "Do we have any callbacks?"
+  ]
+}

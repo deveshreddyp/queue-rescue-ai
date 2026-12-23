@@ -1,0 +1,783 @@
+{
+  "target": "Verified in Sentry Explore on 23 December 2026. Five trace IDs with five spans each. Records are the filtered SDK copies from that run.",
+  "weights_sha256": "dfe7d06818312c4e9739f232b8922af0744904db692b8e6d24d2c74c8d5a6654",
+  "turns": [
+    {
+      "mode": "dashboard",
+      "turn": 1,
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "question": "Find extra cover",
+      "tool": "find_cover",
+      "reply": "Model response inconsistent with planner. Manual review required.",
+      "facts": null,
+      "input": 9235,
+      "output": 6,
+      "hit": false,
+      "bytes": 22675,
+      "decisions": [
+        [
+          "call",
+          "find_cover",
+          "eos"
+        ],
+        [
+          "call",
+          "next_cover",
+          "eos"
+        ]
+      ],
+      "ms": 52.578,
+      "tool_ms": 42.485
+    },
+    {
+      "mode": "projected",
+      "turn": 1,
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "question": "Find extra cover",
+      "tool": "find_cover",
+      "reply": "Request 12:30 PM. 17 → 18 of 18. Proposal only.",
+      "facts": {
+        "outcome": "outcome_available",
+        "scheduled": 17,
+        "after": 18,
+        "callbacks": 0,
+        "slots": [
+          30
+        ],
+        "displaced": [],
+        "recovered": [
+          5
+        ]
+      },
+      "input": 57,
+      "output": 6,
+      "hit": false,
+      "bytes": 115,
+      "decisions": [
+        [
+          "call",
+          "find_cover",
+          "eos"
+        ],
+        [
+          "respond",
+          "propose",
+          "eos"
+        ]
+      ],
+      "ms": 326.2742,
+      "tool_ms": 314.991
+    },
+    {
+      "mode": "focused",
+      "turn": 1,
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "question": "Find extra cover",
+      "tool": "find_cover",
+      "reply": "Request 12:30 PM. 17 → 18 of 18. Proposal only.",
+      "facts": {
+        "outcome": "outcome_available",
+        "scheduled": 17,
+        "after": 18,
+        "callbacks": 0,
+        "slots": [
+          30
+        ],
+        "displaced": [],
+        "recovered": [
+          5
+        ]
+      },
+      "input": 57,
+      "output": 6,
+      "hit": false,
+      "bytes": 115,
+      "decisions": [
+        [
+          "call",
+          "find_cover",
+          "eos"
+        ],
+        [
+          "respond",
+          "propose",
+          "eos"
+        ]
+      ],
+      "ms": 33.5848,
+      "tool_ms": 31.882
+    },
+    {
+      "mode": "focused",
+      "turn": 2,
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "question": "Try later",
+      "tool": "next_cover",
+      "reply": "Request 1:00 PM. 17 → 18 of 18. Proposal only.",
+      "facts": {
+        "outcome": "outcome_available",
+        "scheduled": 17,
+        "after": 18,
+        "callbacks": 0,
+        "slots": [
+          60
+        ],
+        "displaced": [],
+        "recovered": [
+          5
+        ]
+      },
+      "input": 55,
+      "output": 6,
+      "hit": true,
+      "bytes": 115,
+      "decisions": [
+        [
+          "call",
+          "next_cover",
+          "eos"
+        ],
+        [
+          "respond",
+          "propose",
+          "eos"
+        ]
+      ],
+      "ms": 31.251,
+      "tool_ms": 20.304
+    },
+    {
+      "mode": "focused",
+      "turn": 3,
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "question": "Try later",
+      "tool": "next_cover",
+      "reply": "Request 1:30 PM. 17 → 18 of 18. Proposal only.",
+      "facts": {
+        "outcome": "outcome_available",
+        "scheduled": 17,
+        "after": 18,
+        "callbacks": 0,
+        "slots": [
+          90
+        ],
+        "displaced": [],
+        "recovered": [
+          5
+        ]
+      },
+      "input": 55,
+      "output": 6,
+      "hit": true,
+      "bytes": 115,
+      "decisions": [
+        [
+          "call",
+          "next_cover",
+          "eos"
+        ],
+        [
+          "respond",
+          "propose",
+          "eos"
+        ]
+      ],
+      "ms": 18.857,
+      "tool_ms": 11.4141
+    }
+  ],
+  "spans": [
+    {
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "id": "89ec7de45c72e451",
+      "parent": null,
+      "name": "QueueRescue / dashboard",
+      "status": "ok",
+      "start": 1798005163.342717,
+      "ms": 55.383,
+      "attributes": {
+        "sentry.op": "task",
+        "qr.variant": "dashboard",
+        "qr.turn": 1,
+        "qr.delay": 120
+      }
+    },
+    {
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "id": "8e55a8d97079e67a",
+      "parent": "89ec7de45c72e451",
+      "name": "invoke_agent QueueRescue",
+      "status": "ok",
+      "start": 1798005163.342876,
+      "ms": 52.578,
+      "attributes": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-cebf235ac6ef4e85",
+        "qr.variant": "dashboard",
+        "qr.turn": 1,
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "qr.blocked": true,
+        "qr.rejected_output": "call next_cover eos",
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"Model response inconsistent with planner. Manual review required.\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "qr.review": true
+      }
+    },
+    {
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "id": "baf979883fdfc557",
+      "parent": "8e55a8d97079e67a",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.343043,
+      "ms": 0.592,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-cebf235ac6ef4e85",
+        "qr.variant": "dashboard",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "select",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.tool.definitions": "[{\"description\":\"Find the smallest extra cover proposal\",\"name\":\"find_cover\"},{\"description\":\"Move the earliest proposed slot later\",\"name\":\"next_cover\"},{\"description\":\"Count scheduled visits with confirmed staffing\",\"name\":\"check_queue\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 3,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998393999063745,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call find_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "id": "95f7b25efcfcd444",
+      "parent": "8e55a8d97079e67a",
+      "name": "execute_tool find_cover",
+      "status": "ok",
+      "start": 1798005163.344136,
+      "ms": 42.485,
+      "attributes": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-cebf235ac6ef4e85",
+        "qr.variant": "dashboard",
+        "qr.turn": 1,
+        "gen_ai.tool.name": "find_cover",
+        "gen_ai.tool.description": "Find the smallest extra cover proposal",
+        "gen_ai.tool.call.arguments": "{\"delay\":120,\"request_from\":0}",
+        "qr.payload_bytes": 22675,
+        "qr.minutes_later": 49,
+        "qr.memo_hit": false,
+        "qr.lower_bound_min": 0,
+        "gen_ai.tool.call.result": "{\"after\":18,\"callbacks\":0,\"displaced\":[],\"outcome\":\"outcome_available\",\"recovered\":[5],\"scheduled\":17,\"slots\":[30]}",
+        "qr.summary_only": true
+      }
+    },
+    {
+      "trace": "c0efbbb91d674b15b361ccbaea006388",
+      "id": "b6eea123254c30a0",
+      "parent": "8e55a8d97079e67a",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.386912,
+      "ms": 7.308,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-cebf235ac6ef4e85",
+        "qr.variant": "dashboard",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "render",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover tool {\\\"after\\\":18,\\\"callbacks\\\":0,\\\"displaced\\\":[],\\\"outcome\\\":\\\"outcome_available\\\",\\\"recovered\\\":[5],\\\"scheduled\\\":17,\\\"slots\\\":[30]}\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 9232,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.6216651030843829,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call next_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": true
+      }
+    },
+    {
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "id": "bea168d01ccee3e6",
+      "parent": null,
+      "name": "QueueRescue / projected",
+      "status": "ok",
+      "start": 1798005163.400336,
+      "ms": 328.4431,
+      "attributes": {
+        "sentry.op": "task",
+        "qr.variant": "projected",
+        "qr.turn": 1,
+        "qr.delay": 120
+      }
+    },
+    {
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "id": "ac9563e9087e36c3",
+      "parent": "bea168d01ccee3e6",
+      "name": "invoke_agent QueueRescue",
+      "status": "ok",
+      "start": 1798005163.402464,
+      "ms": 326.2742,
+      "attributes": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-9149746b7552498a",
+        "qr.variant": "projected",
+        "qr.turn": 1,
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"Request 12:30 PM. 17 → 18 of 18. Proposal only.\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "qr.review": false
+      }
+    },
+    {
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "id": "92704ea0e078b3e8",
+      "parent": "ac9563e9087e36c3",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.407305,
+      "ms": 4.59,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-9149746b7552498a",
+        "qr.variant": "projected",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "select",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.tool.definitions": "[{\"description\":\"Find the smallest extra cover proposal\",\"name\":\"find_cover\"},{\"description\":\"Move the earliest proposed slot later\",\"name\":\"next_cover\"},{\"description\":\"Count scheduled visits with confirmed staffing\",\"name\":\"check_queue\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 3,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998393999063745,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call find_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "id": "85175c1b2a5f33e0",
+      "parent": "ac9563e9087e36c3",
+      "name": "execute_tool find_cover",
+      "status": "ok",
+      "start": 1798005163.412163,
+      "ms": 314.991,
+      "attributes": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-9149746b7552498a",
+        "qr.variant": "projected",
+        "qr.turn": 1,
+        "gen_ai.tool.name": "find_cover",
+        "gen_ai.tool.description": "Find the smallest extra cover proposal",
+        "gen_ai.tool.call.arguments": "{\"delay\":120,\"request_from\":0}",
+        "qr.payload_bytes": 115,
+        "qr.minutes_later": 0,
+        "qr.memo_hit": false,
+        "qr.lower_bound_min": 0,
+        "gen_ai.tool.call.result": "{\"after\":18,\"callbacks\":0,\"displaced\":[],\"outcome\":\"outcome_available\",\"recovered\":[5],\"scheduled\":17,\"slots\":[30]}",
+        "qr.summary_only": false
+      }
+    },
+    {
+      "trace": "80ca839f93a14083ac07a6e79a320f13",
+      "id": "9ddaea496cd8e786",
+      "parent": "ac9563e9087e36c3",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.728274,
+      "ms": 0.2928,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-9149746b7552498a",
+        "qr.variant": "projected",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "render",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover tool {\\\"after\\\":18,\\\"callbacks\\\":0,\\\"displaced\\\":[],\\\"outcome\\\":\\\"outcome_available\\\",\\\"recovered\\\":[5],\\\"scheduled\\\":17,\\\"slots\\\":[30]}\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 54,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998754272263123,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"respond propose eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "id": "afac9ccc1d6a667f",
+      "parent": null,
+      "name": "QueueRescue / focused",
+      "status": "ok",
+      "start": 1798005163.744071,
+      "ms": 35.0559,
+      "attributes": {
+        "sentry.op": "task",
+        "qr.variant": "focused",
+        "qr.turn": 1,
+        "qr.delay": 120
+      }
+    },
+    {
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "id": "aa428a2f04aed679",
+      "parent": "afac9ccc1d6a667f",
+      "name": "invoke_agent QueueRescue",
+      "status": "ok",
+      "start": 1798005163.745515,
+      "ms": 33.5848,
+      "attributes": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 1,
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"Request 12:30 PM. 17 → 18 of 18. Proposal only.\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "qr.review": false
+      }
+    },
+    {
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "id": "9f19e87abb630c09",
+      "parent": "aa428a2f04aed679",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.745648,
+      "ms": 0.8562,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "select",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.tool.definitions": "[{\"description\":\"Find the smallest extra cover proposal\",\"name\":\"find_cover\"},{\"description\":\"Move the earliest proposed slot later\",\"name\":\"next_cover\"},{\"description\":\"Count scheduled visits with confirmed staffing\",\"name\":\"check_queue\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 3,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998393999063745,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call find_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "id": "80d5e3dc664f146a",
+      "parent": "aa428a2f04aed679",
+      "name": "execute_tool find_cover",
+      "status": "ok",
+      "start": 1798005163.746646,
+      "ms": 31.882,
+      "attributes": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 1,
+        "gen_ai.tool.name": "find_cover",
+        "gen_ai.tool.description": "Find the smallest extra cover proposal",
+        "gen_ai.tool.call.arguments": "{\"delay\":120,\"request_from\":0}",
+        "qr.payload_bytes": 115,
+        "qr.minutes_later": 0,
+        "qr.memo_hit": false,
+        "qr.lower_bound_min": 0,
+        "gen_ai.tool.call.result": "{\"after\":18,\"callbacks\":0,\"displaced\":[],\"outcome\":\"outcome_available\",\"recovered\":[5],\"scheduled\":17,\"slots\":[30]}",
+        "qr.summary_only": false
+      }
+    },
+    {
+      "trace": "86057dba65f94aaaad80a3b5299256ba",
+      "id": "af896f6a143e0d85",
+      "parent": "aa428a2f04aed679",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.778722,
+      "ms": 0.293,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 1,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "render",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Find extra cover tool {\\\"after\\\":18,\\\"callbacks\\\":0,\\\"displaced\\\":[],\\\"outcome\\\":\\\"outcome_available\\\",\\\"recovered\\\":[5],\\\"scheduled\\\":17,\\\"slots\\\":[30]}\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 54,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998754272263123,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"respond propose eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "id": "bd0dd8a510a0a61a",
+      "parent": null,
+      "name": "QueueRescue / focused",
+      "status": "ok",
+      "start": 1798005163.781525,
+      "ms": 33.561,
+      "attributes": {
+        "sentry.op": "task",
+        "qr.variant": "focused",
+        "qr.turn": 2,
+        "qr.delay": 120
+      }
+    },
+    {
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "id": "bb8600f43c83f6b7",
+      "parent": "bd0dd8a510a0a61a",
+      "name": "invoke_agent QueueRescue",
+      "status": "ok",
+      "start": 1798005163.783785,
+      "ms": 31.251,
+      "attributes": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 2,
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"Request 1:00 PM. 17 → 18 of 18. Proposal only.\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "qr.review": false
+      }
+    },
+    {
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "id": "86b94ce2e6cc2de3",
+      "parent": "bb8600f43c83f6b7",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.783879,
+      "ms": 6.449,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 2,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "select",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.tool.definitions": "[{\"description\":\"Find the smallest extra cover proposal\",\"name\":\"find_cover\"},{\"description\":\"Move the earliest proposed slot later\",\"name\":\"next_cover\"},{\"description\":\"Count scheduled visits with confirmed staffing\",\"name\":\"check_queue\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 2,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998605804936559,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call next_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "id": "ae7e2f034751ef54",
+      "parent": "bb8600f43c83f6b7",
+      "name": "execute_tool next_cover",
+      "status": "ok",
+      "start": 1798005163.790554,
+      "ms": 20.304,
+      "attributes": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 2,
+        "gen_ai.tool.name": "next_cover",
+        "gen_ai.tool.description": "Move the earliest proposed slot later",
+        "gen_ai.tool.call.arguments": "{\"delay\":120,\"request_from\":0}",
+        "qr.payload_bytes": 115,
+        "qr.minutes_later": 0,
+        "qr.memo_hit": true,
+        "qr.lower_bound_min": 45,
+        "gen_ai.tool.call.result": "{\"after\":18,\"callbacks\":0,\"displaced\":[],\"outcome\":\"outcome_available\",\"recovered\":[5],\"scheduled\":17,\"slots\":[60]}",
+        "qr.summary_only": false
+      }
+    },
+    {
+      "trace": "4725bc12ec0a4f648a1a23da7d45edc2",
+      "id": "afc4189c6fa228bf",
+      "parent": "bb8600f43c83f6b7",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.812269,
+      "ms": 1.514,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 2,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "render",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later tool {\\\"after\\\":18,\\\"callbacks\\\":0,\\\"displaced\\\":[],\\\"outcome\\\":\\\"outcome_available\\\",\\\"recovered\\\":[5],\\\"scheduled\\\":17,\\\"slots\\\":[60]}\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 53,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9999169213617349,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"respond propose eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "id": "8014b5cc9457e1e0",
+      "parent": null,
+      "name": "QueueRescue / focused",
+      "status": "ok",
+      "start": 1798005163.817404,
+      "ms": 19.105,
+      "attributes": {
+        "sentry.op": "task",
+        "qr.variant": "focused",
+        "qr.turn": 3,
+        "qr.delay": 120
+      }
+    },
+    {
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "id": "adef3fd08fe6f0e8",
+      "parent": "8014b5cc9457e1e0",
+      "name": "invoke_agent QueueRescue",
+      "status": "ok",
+      "start": 1798005163.817527,
+      "ms": 18.857,
+      "attributes": {
+        "sentry.op": "gen_ai.invoke_agent",
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 3,
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"Request 1:30 PM. 17 → 18 of 18. Proposal only.\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "qr.review": false
+      }
+    },
+    {
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "id": "8bf78d87c1277ab5",
+      "parent": "adef3fd08fe6f0e8",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.817644,
+      "ms": 1.6282,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 3,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "select",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.tool.definitions": "[{\"description\":\"Find the smallest extra cover proposal\",\"name\":\"find_cover\"},{\"description\":\"Move the earliest proposed slot later\",\"name\":\"next_cover\"},{\"description\":\"Count scheduled visits with confirmed staffing\",\"name\":\"check_queue\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 2,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9998605804936559,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"call next_cover eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    },
+    {
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "id": "bf068295c046d7d1",
+      "parent": "adef3fd08fe6f0e8",
+      "name": "execute_tool next_cover",
+      "status": "ok",
+      "start": 1798005163.819387,
+      "ms": 11.4141,
+      "attributes": {
+        "sentry.op": "gen_ai.execute_tool",
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 3,
+        "gen_ai.tool.name": "next_cover",
+        "gen_ai.tool.description": "Move the earliest proposed slot later",
+        "gen_ai.tool.call.arguments": "{\"delay\":120,\"request_from\":45}",
+        "qr.payload_bytes": 115,
+        "qr.minutes_later": 0,
+        "qr.memo_hit": true,
+        "qr.lower_bound_min": 75,
+        "gen_ai.tool.call.result": "{\"after\":18,\"callbacks\":0,\"displaced\":[],\"outcome\":\"outcome_available\",\"recovered\":[5],\"scheduled\":17,\"slots\":[90]}",
+        "qr.summary_only": false
+      }
+    },
+    {
+      "trace": "c18f1eea92764632a75b1c5f2d1db1ee",
+      "id": "b22fdba4e128ca20",
+      "parent": "adef3fd08fe6f0e8",
+      "name": "chat desk-attention-v1",
+      "status": "ok",
+      "start": 1798005163.831036,
+      "ms": 0.2499,
+      "attributes": {
+        "sentry.op": "gen_ai.chat",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.agent.name": "QueueRescue",
+        "gen_ai.conversation.id": "demo-b2a980ff713c4e83",
+        "qr.variant": "focused",
+        "qr.turn": 3,
+        "gen_ai.provider.name": "local",
+        "gen_ai.request.model": "desk-attention-v1",
+        "qr.phase": "render",
+        "gen_ai.input.messages": "[{\"parts\":[{\"content\":\"Try later tool {\\\"after\\\":18,\\\"callbacks\\\":0,\\\"displaced\\\":[],\\\"outcome\\\":\\\"outcome_available\\\",\\\"recovered\\\":[5],\\\"scheduled\\\":17,\\\"slots\\\":[90]}\",\"type\":\"text\"}],\"role\":\"user\"}]",
+        "gen_ai.response.model": "desk-attention-v1",
+        "gen_ai.usage.input_tokens": 53,
+        "gen_ai.usage.output_tokens": 3,
+        "qr.min_probability": 0.9999169213617349,
+        "gen_ai.output.messages": "[{\"parts\":[{\"content\":\"respond propose eos\",\"type\":\"text\"}],\"role\":\"assistant\"}]",
+        "gen_ai.response.finish_reasons": "[\"stop\"]",
+        "qr.input_redacted": false
+      }
+    }
+  ]
+}

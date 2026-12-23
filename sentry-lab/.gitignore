@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+replay.html
+remote-run/
+results/followup.json
+results/trials.json

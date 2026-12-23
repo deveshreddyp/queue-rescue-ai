@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>QueueRescue | The missing 12:30 offer</title>
+<meta name="description" content="Reproduce a scheduling agent’s wrong tool request with a 4,212-parameter model. Compare real Sentry traces and test a fix in your browser.">
+<meta property="og:title" content="QueueRescue • Five successful spans, one missing offer">
+<meta property="og:description" content="Run the model locally, then check the five recorded Sentry traces.">
+<style>
+:root{--ink:#122932;--muted:#506471;--paper:#fafaf7;--deep:#092b33;--mint:#86efd1;--sea:#006753;--frost:#e3f5eb;--rust:#933b1c;--warm:#ffeadb;--rule:#cdd8d6;--mono:ui-monospace,Consolas,'Liberation Mono',monospace;--sans:Inter,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button,select{color:inherit;cursor:pointer}
+button{border:1px solid #c4d3d0;background:#fff;border-radius:8px;padding:10px 15px;font-size:15px;font-weight:640;line-height:1.3}button:hover,select:hover{border-color:var(--sea);background:#eef8f4}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #df814a;outline-offset:3px}
+button[aria-pressed=true],button.dark,.video{background:var(--deep);color:white;border-color:var(--deep)}
+[hidden]{display:none!important}a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+header{background:var(--deep);color:white}header>div,.wrap{max-width:1040px;padding-left:30px;padding-right:30px;margin:auto}
+.bar,.nav,.line,.ribbon,.group,.by,.mast,.checks{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.bar,.line,.by,.mast{justify-content:space-between}.bar{min-height:78px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:745;letter-spacing:-.05em}
+.logo{width:24px;height:24px;border:5px solid var(--mint);border-radius:50%;position:relative;margin-right:2px}.logo:before{content:'';position:absolute;bottom:-5px;right:-8px;transform:rotate(46deg);width:12px;height:5px;border-radius:4px;background:var(--mint)}
+.nav{gap:5px}.nav button{border-color:transparent;background:transparent;color:#d1e4e5}
+.nav button[aria-pressed=true],.nav button:hover{color:var(--deep);background:var(--mint)}
+.mono,code,.eyebrow,.number,.action{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{text-transform:uppercase;letter-spacing:.11em;font-size:12px;font-weight:700;color:var(--sea)}header .eyebrow{color:var(--mint)}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,57px);max-width:830px;font-weight:725}h2{font-size:31px}h3{font-size:23px}p{margin:0 0 19px}
+.hero{padding-top:40px;padding-bottom:34px;border-top:1px solid #37545a}.hero h1{margin:14px 0 28px;max-width:880px}
+.by{color:#c1d5d6;font-size:14px}.by b{color:white}.taglist{word-spacing:9px}.ribbon{gap:0;background:#e6f2eb;border-bottom:1px solid #cbded5}
+.ribbon>div{display:flex;flex:1;align-items:baseline;gap:10px;padding:19px 0;flex-wrap:wrap;justify-content:center}
+.ribbon strong{color:#0a5748;font-size:23px;line-height:1;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.ribbon span{font-size:14px;color:#374f52}
+article{max-width:788px;margin:auto;font-size:19px;line-height:1.64;padding:30px 22px 95px}
+article h2{margin:42px 0 17px}article h3{margin:34px 0 16px;letter-spacing:-.025em}
+article>p:first-child,article>p:last-child{font-size:15px;color:var(--muted)}article>p:first-child+h2{margin-top:30px}article>p:last-child{padding-top:22px;border-top:1px solid var(--rule);margin-top:30px}
+article code,details code{font-size:.87em;background:#e5eee9;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+pre{margin:18px 0 23px;background:#102e36;color:#caf3e7;font:15px/1.55 var(--mono);padding:19px;border-radius:10px;overflow:auto}
+article pre code{font-size:inherit;white-space:pre;padding:0;background:transparent}
+li{margin:6px 0}ol{padding-left:26px}
+figure{margin:21px 0 25px}figure img{display:block;width:100%;border:1px solid #c8d3d1;border-radius:9px;cursor:zoom-in}figure.zoom img{min-width:1094px;cursor:zoom-out}figure.zoom{overflow:auto}
+.table{overflow:auto;border:1px solid var(--rule);border-radius:10px;margin:20px 0 24px;background:white}
+table{border-collapse:collapse;font-size:15px;line-height:1.45;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:13px 14px;text-align:left;min-width:90px;border-bottom:1px solid #d4dfdc}
+th{background:#133842;color:#fff}tr:last-child td{border:0;background:#e5f3ed;font-weight:640}
+td:first-child{min-width:86px}td code{white-space:nowrap}article .video{display:inline-flex;align-items:center;border-radius:8px;font-weight:650;padding:12px 18px;text-decoration:none;font-size:16px}article .video:before{content:'▶';font-size:14px;margin-right:13px;color:var(--mint)}.cta{background:#e3f3ec;border-radius:11px;padding:18px 20px;margin:20px 0 27px;font-size:15px}
+#lab{padding-top:34px;padding-bottom:40px}.mast{margin:0 0 20px}.mast h1{font-size:clamp(30px,4vw,43px);margin:8px 0 0}
+#labnav{margin:22px 0 22px;gap:7px}.panel{background:#fff;border:1px solid var(--rule);padding:24px;border-radius:15px;min-width:0}
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin:16px 0}.two>div{min-width:0}
+.sub{color:var(--muted);font-size:15px;line-height:1.52;margin:10px 0 0}
+.panel h2{font-size:24px;margin:0 0 9px}.panel p:last-child{margin-bottom:0}
+select{max-width:100%;min-height:46px;min-width:145px;border:1px solid #a6bbb5;border-radius:8px;background:#fff;padding:7px 10px;font-size:17px}
+.line label,.label{font-size:15px;font-weight:650}.number{font-size:29px;font-weight:700;letter-spacing:-.04em}
+input[type=range]{width:100%;accent-color:var(--sea);margin:7px 0;height:26px;cursor:grab}
+#repeats{font-size:33px}#quick button{padding:9px 0;min-width:38px;flex:1}
+#quick{gap:6px;margin-bottom:14px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 0}
+.kpi{display:flex;gap:16px;justify-content:space-between;margin:20px 0 19px;border-top:1px solid var(--rule);padding-top:14px}
+.kpi span{font-size:13px;color:var(--muted);display:block}.kpi b{font-size:28px;letter-spacing:-.035em;display:block;font-variant-numeric:tabular-nums}
+.verdict{border-radius:11px;background:var(--frost);color:var(--sea);padding:18px;margin-top:9px;font-size:16px}
+.verdict.block{background:var(--warm);color:var(--rust)}.action{font-size:18px;display:block;font-weight:700;margin:7px 0}
+.verdict b{display:block;font-size:21px;letter-spacing:-.02em}.verdict p{font-size:15px;margin:6px 0 0}
+.track{position:relative;height:10px;border-radius:9px;background:#e4edeb;margin:8px 0 16px}.fill{height:100%;background:#087565;border-radius:8px;transition:width .12s}
+.track:after{position:absolute;height:20px;top:-5px;left:80%;content:'';width:2px;background:#102f38}
+.answerLine{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted);align-items:center;justify-content:space-between}
+.stage{color:#304e57;font-size:15px;padding:15px 0 3px;line-height:1.55}.stage strong{color:#123b42}
+.chart{display:grid;grid-template-columns:repeat(50, minmax(0,1fr));gap:3px;height:60px;margin:15px 0 0;align-items:end}
+.chart i{background:#087565;border-radius:2px;min-height:4px}.chart i.stop{background:#bd5729}.chart i.warn{background:#c89b28}
+.chart i.on{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);margin-top:8px}
+#explain{font-size:15px;margin-top:14px}.proof{font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding:18px 0 10px;margin:24px 0 0}
+details{font-size:15px;margin:12px 0}summary{cursor:pointer;color:var(--sea);font-weight:600;padding:8px 0}
+#traceImage{width:100%;display:block;border:1px solid var(--rule);border-radius:9px}
+#request{font-size:16px;width:100%;margin:8px 0 14px}.checks label{display:flex;align-items:center;gap:8px;cursor:pointer}.checks input{accent-color:var(--sea);height:19px;width:19px}
+.pick{width:100%;text-align:left;margin-top:8px;padding:11px 13px}.pairheading{font-weight:650;margin:7px 0 8px}.answer{display:block;font-size:18px;line-height:1.4;margin:9px 0}
+.caption{margin-top:12px;font-size:14px;color:var(--muted)}.result{min-height:125px}.small{font-size:13px;color:var(--muted)}
+.liveHint{display:none}@media(max-width:760px){.liveHint{display:block;padding:9px;border-radius:8px;background:#eef4f0;font:600 13px/1.45 var(--mono)}.two{grid-template-columns:1fr}.wrap,header>div{padding-left:18px;padding-right:18px}.hero{padding-top:25px;padding-bottom:23px}.by{font-size:13px}.bar{min-height:68px}.brand{font-size:19px}.logo{width:21px;height:21px}.nav button{font-size:14px;padding:9px}.ribbon>div{padding:14px 2px;gap:3px;align-items:center;flex-direction:column}.ribbon span{font-size:12px}.ribbon strong{font-size:18px}.ribbon{padding:0 8px}
+article{padding:24px 18px 50px;font-size:17px}article h2{font-size:27px;margin-top:32px}article h3{font-size:21px}article pre{font-size:13px;padding:13px}th,td{padding:9px;font-size:13px;min-width:70px}article .video{font-size:15px;padding:12px}.panel{padding:17px}#lab{padding-top:22px}.chart{gap:2px}.mast{margin:0}.group{gap:5px}#labnav button{font-size:14px;padding:9px 10px}.action{font-size:16px}.kpi b{font-size:23px}.kpi span{font-size:12px}.kpi{gap:8px}#quick button{min-width:33px}.small{font-size:12px}.line label{font-size:14px}.nav{gap:2px}select{min-width:124px}.cta{padding:15px}}
+@media(max-width:380px){.bar{gap:6px}.nav button{padding:8px 7px;font-size:13px}.brand{font-size:17px}.ribbon span{font-size:11px}.nav{gap:3px}.logo{width:18px;height:18px;border-width:4px}#labnav button{font-size:13px;padding:9px 7px}}
+@media print{header{color:#122932;background:white}.nav,#lab,.cta{display:none!important}article{padding:0}figure,.table,pre,h2{break-inside:avoid}h2,h3{break-after:avoid}.by,.by b,header .eyebrow{color:#122932}}
+.nav a{color:var(--mint);font-size:15px;text-decoration:none;padding:6px 9px}.nav a:hover{text-decoration:underline}
+.lead{max-width:865px}.moves{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;gap:10px}.moves div{background:#f2f5f3;padding:13px;border-radius:8px}.moves span{font-size:14px;display:block;color:#445761}.moves strong{font-family:var(--mono);font-size:18px;color:#005847}.moves s{color:#647378;font-weight:400}.moves div:last-child{background:#dff4eb}#cases .kpi b{font-size:clamp(19px,2.1vw,27px)}#cases .panel{display:flex;flex-direction:column;align-items:stretch}#cases .sub{flex:1;margin-top:0}#cases button{align-self:flex-start}#cases .kpi{margin:15px 0}.mast h1{max-width:970px}
+@media(max-width:760px){.nav a{font-size:13px;padding:4px 6px}.bar{gap:1px}.moves{grid-template-columns:auto}.moves div{display:flex;justify-content:space-between;align-items:center}.moves strong{font-size:15px}#labnav{display:grid;grid-template-columns:1fr 1fr}#labnav button{padding:11px 2px}.lead{font-size:16px}.brand{font-size:17px}.nav a{padding:5px 4px}}@media(max-width:364px){.nav a{font-size:12px}.bar{justify-content:center;gap:8px}}
+</style></head>
+<body>
+<header><div class="bar"><div class="brand"><i class="logo"></i>QueueRescue</div>
+<nav class="nav" aria-label="Resources"><a href="https://youtu.be/DCl2F37PnFU" rel="noopener noreferrer" target="_blank">68s video</a><a href="https://github.com/deveshreddyp/queue-rescue-ai/tree/main/sentry-lab" rel="noopener noreferrer" target="_blank">Code &amp; data ↗</a></nav></div></header>
+<main class="wrap" id="lab">
+<div class="mast"><div><div class="eyebrow">Sentry Agent Tracing &nbsp; / &nbsp; Synthetic shift</div>
+<h1 id="labTitle">When does 12:30 disappear?</h1></div></div>
+<div class="group" id="labnav" role="group" aria-label="Experiments"><button data-page="case" aria-pressed="true">The case</button><button data-page="words">Word test</button><button data-page="traces">Sentry traces</button><button data-page="phrases">New requests</button></div>
+<section id="case">
+<p class="lead">A doctor is two hours late. Seventeen of 18 appointments still fit. The receptionist asks <strong>“Find extra cover.”</strong> The planner returns the same 12:30 PM offer in both runs.</p>
+<div class="two" id="cases"></div>
+<div class="panel" id="chain"><h2>How 15 minutes saves one visit</h2>
+<p class="sub">12:30 is the proposed start of additional clinician cover. Two visits move earlier, making room for the last one. No booking is made.</p>
+<div class="moves">
+<div><span>Visit 03</span><strong><s>12:45</s> → 12:30</strong></div>
+<div><span>Visit 04</span><strong><s>1:15</s> → 12:45</strong></div>
+<div><span>Visit 05</span><strong><s>Callback</s> → 1:15</strong></div></div>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Was it just the faster tool?</h2>
+<p class="sub">Each version was tested on the same 96 shifts. Passing only decision fields restored the replies. The focused tool cut the remaining work.</p>
+<div class="table"><table><thead><tr><th>Tool response</th><th>Matches</th><th>Median input</th><th>Median time</th></tr></thead><tbody>
+<tr><td>Full dashboard</td><td>0/96</td><td>9,051.5</td><td>40.8 ms</td></tr>
+<tr><td>Decision fields, same work</td><td>88/96</td><td>55</td><td>31.8 ms</td></tr>
+<tr><td>Focused tool</td><td>88/96</td><td>55</td><td>5.1 ms</td></tr></tbody></table></div>
+<p class="sub">All three versions called a tool 88 times. Only the first rejected every reply after that call. The remaining eight turns asked for clarification before calling a tool. These are local results on synthetic shifts. Latency varies by machine.</p></div></section>
+<section id="words" hidden>
+<p>The planner found extra cover at 12:30 PM. Change how many times “minutes later” appears in its reply. Try 8, 9, 11 and 13 copies. The trained model runs in this browser.</p>
+<div class="two">
+<div class="panel">
+<div class="line"><label for="word">Repeat “minutes …”</label><select id="word"><option>later</option><option>afterward</option><option>early</option><option>now</option></select></div>
+<div class="line" style="margin-top:15px"><label for="copies">Copies added</label><output class="number" for="copies" id="repeats">11</output></div>
+<input type="range" min="0" max="49" value="11" id="copies">
+<div class="group" id="quick"></div><div class="liveHint" id="liveHint" aria-live="polite"></div>
+<div class="chart" id="chart" role="img" aria-label="Minimum token probability from 0 through 49 added phrases"></div>
+<div class="legend"><span>0</span><span>Copies of the phrase</span><span>49</span></div>
+<p class="sub" id="explain"></p>
+</div>
+<div class="panel" aria-live="polite">
+<div class="eyebrow">Second model call</div>
+<div class="kpi"><div><span>Input tokens</span><b id="tokens"></b></div><div><span>Minimum probability</span><b id="prob"></b></div></div>
+<div class="answerLine"><span>Lowest of three generated tokens</span><span>Cutoff 0.80</span></div>
+<div class="track"><div class="fill" id="probBar"></div></div>
+<div class="verdict" id="verdict"><b id="outcome"></b><span class="action" id="prediction"></span><p id="why"></p></div>
+<div class="stage" id="confidence"></div>
+</div></div>
+<details><summary>Inspect the model input</summary><pre id="prompt" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+<div class="panel"><h2>What about the original dashboard?</h2><p class="sub">The full response also included the tip “Say try later for another option.” Change one part at a time and rerun the second call.</p>
+<div id="edits"></div><div id="fullResult" class="verdict" aria-live="polite"></div>
+<p class="sub">These runs use the original token counts per word. The model ignores word order, so the counts reproduce the full input without including the schedule.</p></div>
+</section>
+<section id="traces" hidden>
+<p>Compare the five recorded traces. The first three begin with the same request. The last two continue the focused conversation.</p>
+<div id="traceChoices" class="group"></div><div class="two"><div class="panel" id="traceInfo"></div><div class="panel" id="traceOps"></div></div>
+<div class="line"><h2 style="font-size:22px">Sentry capture</h2><button id="toggleImage">See tool fields</button></div>
+<figure><img id="traceImage" alt="Sentry Agent Activity"><figcaption class="caption" id="caption"></figcaption></figure>
+</section>
+<section id="phrases" hidden>
+<p>Compare two versions of the desk on 24 new phrasings. The model weights are identical. The new check requires a previous offer before searching for a later one.</p>
+<div class="panel"><label for="request" class="label">Choose a recorded request</label><select id="request"></select>
+<div class="checks"><label><input id="warm" type="checkbox">Show a 12:30 offer before every request</label></div>
+<p id="prior" class="sub"></p></div>
+<div class="two" id="pairs"></div>
+<div class="panel"><h2>All 24 requests</h2><p class="sub" id="totals"></p><div class="table" id="summary"></div><p class="sub">The same phrasing can still lead to a wrong action when a prior offer exists. These are regression tests on one shift, with one label per request. They do not estimate real-world accuracy.</p></div>
+</section>
+<div class="proof" id="provenance"></div><button id="back">Back to the case</button><span class="caption" style="margin-left:12px">Pusalapati Devesh Reddy</span>
+</main>
+<script src="./weights.js"></script><script src="./evidence.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=evidence, W=weights;
+const fmt=n=>n.toLocaleString('en-US'), put=(k,v)=>$(k).textContent=v;
+const pressed=(node,b)=>node.setAttribute('aria-pressed',String(b));
+let scrollBack=0, page='words', current=0, alt=false;
+function displayLab(enabled,p='case'){
+ if(location.hash!=='#'+p)location.hash=p;
+ else selectPage(p);
+}
+function selectPage(p){
+ page=p;
+ if(!['case','words','traces','phrases'].includes(p))p='case';
+ const titles={case:'The planner found 12:30. The desk saw nothing.',words:'When does 12:30 disappear?',traces:'What did the agent actually do?',phrases:'Can the desk catch a wrong request?'};
+ for(let b of $('labnav').children){pressed(b,b.dataset.page===p);$(b.dataset.page).hidden=b.dataset.page!==p}
+ put('labTitle',titles[p]);
+ $('back').hidden=p==='case';window.scrollTo(0,0);
+ put('provenance',{case:'The case compares two recorded Sentry runs. The word test runs the trained model live. All appointments are fictional. AI tools helped implement and test this experiment.',words:'Live inference from the original 4,212 trained parameters. The browser uses fixed synthetic facts. No messages or traces leave this page.',traces:'Times and attributes come from saved SDK copies of the five traces verified in Sentry. The images are the original Sentry captures.',phrases:'These are saved local SDK runs from the follow-up experiment. They were never sent to Sentry. The requested action and planner result are scored independently.'}[p])
+}
+$('back').onclick=()=>displayLab(true,'case');
+
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>displayLab(true,b.dataset.open);
+for(const b of $('labnav').children)b.onclick=()=>displayLab(true,b.dataset.page);
+for(const im of document.querySelectorAll('article img'))im.onclick=()=>im.parentElement.classList.toggle('zoom');
+const vocab=new Map(W.vocab.map((v,i)=>[v,i]));
+function countTokens(s){
+ let counts=new Array(W.vocab.length).fill(0);
+ for(const w of s.toLowerCase().match(/[a-z_]+|[0-9]+|[^\s]/g)||[])counts[vocab.get(w)??0]++;
+ return counts;
+}
+const sum=v=>v.reduce((a,b)=>a+b,0);
+function infer(counts){
+ let weights=counts.map((c,i)=>c*Math.exp(W.s[i])),total=sum(weights),ctx=Array(W.e[0].length).fill(0);
+ weights.forEach((w,i)=>{if(w>0)ctx.forEach((_,j)=>ctx[j]+=(w/total)*W.e[i][j])});
+ let previous=0,confidence=1,output=[];
+ for(let step=0;step<5;step++){
+  let logits=W.bias.slice();
+  ctx.forEach((x,i)=>{
+    let h=Math.tanh(x+W.r[previous][i]);
+    logits.forEach((_,j)=>logits[j]+=W.out[i][j]*h);
+  });
+  let peak=Math.max(...logits); previous=logits.indexOf(peak);
+  confidence=Math.min(confidence,1/sum(logits.map(x=>Math.exp(x-peak))));
+  output.push(W.output[previous]);if(output.at(-1)==='eos')break;
+ }
+ const action=output.join(' '),correct=action==='respond propose eos';
+ return {confidence,input:sum(counts),action,correct,allowed:correct&&confidence>=.8};
+}
+const promptAt=(word,n)=>D.prompt+(' minutes '+word).repeat(n);
+const probe=(word,n)=>infer(countTokens(promptAt(word,n)));
+for(const n of [0,8,9,11,13,49]){
+ let b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('copies').value=n;renderWord()};$('quick').append(b)
+}
+let series,wordBefore='';
+function renderWord(){
+ let w=$('word').value,n=+$('copies').value;
+ if(w!==wordBefore){series=Array.from({length:50},(_,i)=>probe(w,i));wordBefore=w}
+ const result=series[n],c=result.confidence,above=c>=.8;
+ for(const b of $('quick').children)pressed(b,+b.textContent===n);
+ put('repeats',n);put('tokens',result.input);put('prob',c.toFixed(4));put('prediction', result.action);
+ put('prompt',promptAt(w,n));
+ put('liveHint',(result.allowed?'Show 12:30 PM':'Hold for review')+' · '+c.toFixed(4)+' · '+result.action.split(' ')[1]);
+ $('probBar').style.width=100*c+'%';$('probBar').style.background=above?'#097864':'#bd5729';
+ $('verdict').className='verdict'+(result.allowed?'':' block');
+ put('outcome',result.allowed?'Show 12:30 PM':'Hold for review');
+ put('why',result.allowed?'The reply matches the planner and clears the cutoff.':result.correct?'The action is correct, but one token falls below 0.80.':above?'The model cleared 0.80. Only the check against the planner stopped another search.':'Both checks fail. The model asks for a tool during the reply step and falls below 0.80.');
+ $('confidence').innerHTML='<strong>Confidence alone</strong> would '+(above?'accept':'reject')+' this output. '+(above&&!result.correct?'That would be a mistake.':'The cutoff uses the unrounded value.');
+ $('chart').innerHTML=series.map((a,i)=>'<i class="'+(a.allowed?'ok':a.correct?'warn':'stop')+(i===n?' on':'')+'" style="height:'+100*a.confidence+'%" title="'+i+' copies · '+a.action+' · '+a.confidence.toFixed(4)+'"></i>').join('');
+ let flip=series.findIndex(a=>!a.correct),hold=series.findIndex(a=>!a.allowed);
+ put('explain',(hold<0?'All 50 proposals pass. '+(w==='afterward'?'“Afterward” was absent from training.':'“Now” was in training.'):
+ 'The first block occurs at '+hold+' copies. The action changes at '+flip+'.')+' The bars show probability. Green passes, gold falls below the cutoff and orange requests another tool.');
+}
+$('copies').oninput=$('word').onchange=renderWord;renderWord();
+const editLabels={original:'Full dashboard',no_hint:'Remove the help tip',swap_explanations:'Reword the 49 explanations',both:'Make both edits',only_hint_and_facts:'Keep only the proposal and tip',facts:'Keep only the proposal'};
+function edit(k){
+ for(let b of $('edits').children)pressed(b,b.dataset.key===k);
+ let r=infer(D.full[k]);
+ $('fullResult').className='verdict'+(r.allowed?'':' block');
+ $('fullResult').innerHTML='<b>'+(r.allowed?'Show 12:30 PM':'Hold for review')+'</b><span class="action">'+r.action+'</span>'+fmt(r.input)+' input tokens · '+r.confidence.toFixed(4)+' minimum probability';
+}
+for(const [k,l] of Object.entries(editLabels)){
+ let b=document.createElement('button');b.textContent=l;b.dataset.key=k;b.className='pick';b.onclick=()=>edit(k);$('edits').append(b)
+}
+edit('no_hint');
+const traceLabels=['Full dashboard','Proposal only','Focused tool','Try later · 1','Try later · 2'];
+const shots=[
+ {src:'./baseline.jpg',alt:'Sentry shows one completed tool call followed by a second request for next_cover.'},
+ {src:'./fields.jpg',alt:'Sentry recorded 49 occurrences of minutes later in the 22,675-byte response.'},
+ {src:'./focused.jpg',alt:'The corrected reply shows 54 input tokens and respond propose eos.'},
+ {src:'./conversation.jpg',alt:'Sentry Conversations shows three turns, six model calls and 185 tokens.'}
+];
+function showTrace(n,fields=false){
+ current=n;alt=fields;
+ for(let [i,b] of [...$('traceChoices').children].entries())pressed(b,i===n);
+ const r=D.cloud.turns[n],ops=D.cloud.spans.filter(s=>s.trace===r.trace),[root,a,first,tool,second]=ops;
+ const x=tool.attributes;
+ $('traceInfo').innerHTML='<div class="eyebrow">Turn '+r.turn+' · '+r.mode+'</div><h2 style="margin-top:10px">“'+r.question+'”</h2><div class="verdict '+(r.facts?'':'block')+'">'+r.reply+'</div><p class="sub">Agent time '+r.ms.toFixed(2)+' ms · '+fmt(r.input)+' in / '+r.output+' out</p><p class="sub mono" style="overflow-wrap:anywhere">'+r.trace+'</p>';
+ $('traceOps').innerHTML='<div class="eyebrow">Inside the agent span</div>'+[first,tool,second].map((op,i)=>'<div class="stage"><div class="line"><strong>'+(i===1?x['gen_ai.tool.name']:i===0?'Select tool':'Read result')+'</strong><span>'+op.ms.toFixed(2)+' ms</span></div><span class="mono">'+(i===1?fmt(x['qr.payload_bytes'])+' bytes · '+x['qr.minutes_later']+' × “minutes later”':fmt(op.attributes['gen_ai.usage.input_tokens'])+' in · '+r.decisions[i/2].slice(0,2).join(' '))+'</span></div>').join('');
+ let imageIndex=n===0?(fields?1:0):n===2?2:3;
+ $('toggleImage').hidden=n!==0;put('toggleImage',fields?'See model output':'See tool fields');
+ $('traceImage').parentElement.hidden=n===1;
+ if(n!==1){$('traceImage').src=shots[imageIndex].src;$('traceImage').alt=shots[imageIndex].alt;put('caption',shots[imageIndex].alt)}
+ document.querySelector('#traces h2[style="font-size:22px"]').textContent=n===1?'Recorded result':'Sentry capture';
+ $('noImage').hidden=n!==1;
+}
+let note=document.createElement('p');note.id='noImage';note.className='sub';note.textContent='There is no separate screenshot for this intermediate run. The values above are from the saved span data. The benchmark uses 96 shifts per version.';$('traces').append(note);
+for(const [n,l] of traceLabels.entries()){
+ let b=document.createElement('button');b.textContent=l;b.onclick=()=>showTrace(n);$('traceChoices').append(b)
+}
+$('toggleImage').onclick=()=>showTrace(current,!alt);showTrace(0);
+const requests=D.routing.rows.filter(r=>r.agent==='Agent'&&r.context==='mixed');
+for(let r of requests){let o=document.createElement('option');o.textContent=o.value=r.question;$('request').append(o)}
+$('request').value='Do we have any callbacks?';
+function comparison(){
+ const ctx=$('warm').checked?'all_after_offer':'mixed',q=$('request').value;
+ const pair=D.routing.rows.filter(r=>r.question===q&&r.context===ctx);
+ put('prior',(pair[0].prior?'A 12:30 PM offer is visible.':'This is the first turn.')+' Expected tool · '+pair[0].expected_tool);
+ $('pairs').innerHTML=pair.map((r,i)=>'<div class="panel"><div class="eyebrow">'+(i?'With the new check':'Original focused tool')+'</div><div class="verdict result '+(r.status==='match'?'':'block')+'"><b>'+({match:'Matches the planner',review:'Asks for clarification',wrong:'Wrong answer'}[r.status])+'</b><span class="answer">'+r.reply+'</span></div><p class="sub">Model output · <code>'+r.decisions[0].join(' ')+'</code><br>Tool run · <code>'+(r.tool||'none')+'</code><br>Local trace · <code>'+r.trace.slice(0,12)+'</code></p></div>').join('');
+ put('totals',ctx==='mixed'?'Eight requests follow a proposal. Sixteen open a new conversation.':'All 24 requests follow a proposal. The extra check can no longer distinguish the mistakes.');
+ $('summary').innerHTML='<table><thead><tr><th>Desk</th><th>Correct</th><th>Clarify</th><th>Wrong</th></tr></thead><tbody>'+['Agent','DeskAgent'].map((k,i)=>{let r=D.routing.summary[ctx][k];return '<tr><td>'+(i?'Updated':'Original')+'</td><td>'+r.match+'</td><td>'+r.review+'</td><td>'+r.wrong+'</td></tr>'}).join('')+'</tbody></table>';
+}
+$('request').onchange=$('warm').onchange=comparison;comparison();
+$('cases').innerHTML=[0,2].map((i,j)=>{
+ const t=D.cloud.turns[i],op=D.cloud.spans.filter(s=>s.trace===t.trace);
+ return '<div class="panel"><div class="eyebrow">'+(j?'After · Decision fields':'Before · Full dashboard')+'</div><div class="verdict '+(j?'':'block')+'"><b>'+(j?'Propose 12:30 PM':'Manual review required')+'</b><span class="action">'+t.decisions[1].join(' ')+'</span></div>'+
+ '<div class="kpi"><div><span>Payload</span><b>'+fmt(t.bytes)+' B</b></div><div><span>Input tokens</span><b>'+fmt(t.input)+'</b></div><div><span>Errors</span><b>'+op.filter(s=>s.status!=='ok').length+'</b></div></div>'+
+ '<p class="sub">'+(j?'The model received only the decision fields and returned the proposal. The desk can still inspect the dashboard.':'The dashboard said “minutes later” 49 times. The model asked for another slot. A guard blocked that request.')+'</p>'+
+ '<button class="'+(j?'':'dark')+'" style="margin-top:18px" id="try'+i+'">'+(j?'Compare Sentry traces':'Run the word test')+' →</button></div>'
+}).join('');
+$('try0').onclick=()=>displayLab(true,'words');
+$('try2').onclick=()=>{showTrace(2);displayLab(true,'traces')};
+window.addEventListener('hashchange',()=>selectPage(location.hash.slice(1)));
+selectPage(location.hash.slice(1));
+</script></body></html>
