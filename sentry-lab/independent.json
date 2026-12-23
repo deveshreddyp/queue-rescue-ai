@@ -1,0 +1,962 @@
+[
+  {
+    "id": "R001",
+    "text": "Try further ahead than the displayed slot for desk help.",
+    "note": "The wall calendar is still on last month.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R002",
+    "text": "What are our numbers for today's queue, including callbacks?",
+    "note": "The reception phone has a new ringtone.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R003",
+    "text": "Anyone likely to need a call back today?",
+    "note": "Several staff members take lunch together.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R004",
+    "text": "When's the earliest we could have another pair of hands?",
+    "note": "The phones get busy after lunch.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R005",
+    "text": "Is there a later time we could have someone else on the counter?",
+    "note": "The callback forms have changed colour.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R006",
+    "text": "count the ones in the que please",
+    "note": "The ticket machine is by the door.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R007",
+    "text": "Anything for a second receptionist beyond half twelve today?",
+    "note": "A stack of messages arrived this morning.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R008",
+    "text": "When could we double up on the front desk?",
+    "note": "Staff parking is tight at noon.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R009",
+    "text": "That clashes with lunch. Any cover a little later?",
+    "note": "The usual lunch room is closed.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R010",
+    "text": "Find a later option and put it straight in the diary.",
+    "note": "The current proposal is too early for lunch relief.",
+    "label": "clarify"
+  },
+  {
+    "id": "R011",
+    "text": "What would be a good time for a second receptionist to join us?",
+    "note": "The foyer clock runs fast.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R012",
+    "text": "Find me a time further into the afternoon than this for backup.",
+    "note": "A new rota starts next week.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R013",
+    "text": "Have we room for the whole queue at 15 minutes each?",
+    "note": "Spare appointment cards are in the drawer.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R014",
+    "text": "Do we have enough appointments left for the folks in line?",
+    "note": "Two volunteers arrived early.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R015",
+    "text": "We're about to hand over. How many are in line and how many won't fit?",
+    "note": "Today's team briefing ran long.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R016",
+    "text": "Don't look for a later time.",
+    "note": "The suggestion overlaps a meeting.",
+    "label": "clarify"
+  },
+  {
+    "id": "R017",
+    "text": "how many still waiting pls",
+    "note": "A spare headset is charging.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R018",
+    "text": "How many can we squeeze in today?",
+    "note": "The lobby has fewer chairs this week.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R019",
+    "text": "Tell me when the pharmacy closes.",
+    "note": "The building is shared with a pharmacy.",
+    "label": "clarify"
+  },
+  {
+    "id": "R020",
+    "text": "Take the last entry off the callback list.",
+    "note": "The same ticket appeared twice.",
+    "label": "clarify"
+  },
+  {
+    "id": "R021",
+    "text": "Check availability for a bit of extra staffing today.",
+    "note": "The queue display is near the lift.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R022",
+    "text": "Can you scout out a spare 15-minute block for desk support?",
+    "note": "One handset has been replaced.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R023",
+    "text": "Show me where a spare team member could lend a hand.",
+    "note": "The afternoon list comes in on paper.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R024",
+    "text": "Any chance of clearing the backlog today on the regular rota?",
+    "note": "Several induction shifts are pencilled in for next week.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R025",
+    "text": "What's available in the way of extra help for reception?",
+    "note": "The callback tray is next to the monitor.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R026",
+    "text": "If we were to bring in a second person, when could they first start?",
+    "note": "The current shift ends this afternoon.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R027",
+    "text": "What's the soonest after that time someone could step in?",
+    "note": "Spare stationery is behind the second desk.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R028",
+    "text": "Got a time in mind for some reception backup?",
+    "note": "The morning count has already been filed.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R029",
+    "text": "When's our first shot at getting some cover?",
+    "note": "The office next door closes early.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R030",
+    "text": "12.30 is a little soon for us. What's the next possibility?",
+    "note": "The morning list was shorter than usual.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R031",
+    "text": "Can everyone waiting get a 15 min visit today?",
+    "note": "The door counter resets at midnight.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R032",
+    "text": "Is anyone free to help out at the counter for 15 mins?",
+    "note": "Lunch breaks are staggered.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R033",
+    "text": "Offer me a time we could reinforce the desk.",
+    "note": "The waiting count includes walk-ins.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R034",
+    "text": "Could we get through everyone on the list today with the people we have?",
+    "note": "The second desk is usually open on Fridays.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R035",
+    "text": "Please check for backup starting after the time suggested.",
+    "note": "The earliest shift started on time.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R036",
+    "text": "Show me the following option for desk cover.",
+    "note": "A fresh queue count is due at handover.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R037",
+    "text": "Are there more people waiting than spaces left?",
+    "note": "The spare room is being painted.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R038",
+    "text": "Could you see what opens up for relief once we're past this slot?",
+    "note": "The end desk is close to the window.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R039",
+    "text": "can u find cover for the desk today",
+    "note": "The phone queue uses separate software.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R040",
+    "text": "Book the extra person for half past twelve.",
+    "note": "The team calendar is open.",
+    "label": "clarify"
+  },
+  {
+    "id": "R041",
+    "text": "Suggest the earliest point today for adding a staff member.",
+    "note": "A new starter is shadowing tomorrow.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R042",
+    "text": "Do you see another chance for cover further down the day?",
+    "note": "The last staff survey mentioned breaks.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R043",
+    "text": "What's the weather like for the walk home?",
+    "note": "A raincoat is hanging by the desk.",
+    "label": "clarify"
+  },
+  {
+    "id": "R044",
+    "text": "Try the next available cover slot, please.",
+    "note": "Today's duty board is handwritten.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R045",
+    "text": "Can I get the waiting total and the number we can see?",
+    "note": "Monday's figures are in a separate book.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R046",
+    "text": "Show me a possible time for extra help.",
+    "note": "Yesterday there were four callbacks.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R047",
+    "text": "Where are we with today's line?",
+    "note": "Most arrivals used the side entrance.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R048",
+    "text": "I'd like a proposal for an additional person on reception.",
+    "note": "The afternoon phone cover is listed separately.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R049",
+    "text": "I want to see the earliest option for extra staff again.",
+    "note": "The original proposal is still visible.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R050",
+    "text": "And then what?",
+    "note": "A phone message was left earlier.",
+    "label": "clarify"
+  },
+  {
+    "id": "R051",
+    "text": "Can you go forward one option on the cover list?",
+    "note": "The queue numbers restart each day.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R052",
+    "text": "Please look for an extra staffing slot to help us catch up.",
+    "note": "Visitor badges are in short supply.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R053",
+    "text": "When could we get backup once half past twelve has gone by?",
+    "note": "A return call came in at eleven.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R054",
+    "text": "how many can we see with current staffing",
+    "note": "One staff pass was left in the break room.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R055",
+    "text": "Is the callback list going to be empty if we carry on like this?",
+    "note": "The lunch rota is provisional.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R056",
+    "text": "How about a later option than that one for the extra shift?",
+    "note": "The queue counter is battery powered.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R057",
+    "text": "Earliest back-up shift we could use today?",
+    "note": "A desk swap was booked last month.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R058",
+    "text": "What's the next time for help after this one?",
+    "note": "The kitchen clock stopped this morning.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R059",
+    "text": "Anything later on for that extra person?",
+    "note": "A shift request is awaiting review.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R060",
+    "text": "Any openings for an extra pair of hands today?",
+    "note": "A later lunch was discussed at the team huddle.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R061",
+    "text": "Do we have a waiting list at the moment, and if so how long is it?",
+    "note": "A paper diary is available as backup.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R062",
+    "text": "Total people still to be seen today?",
+    "note": "A visitor left a blue umbrella.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R063",
+    "text": "Where could another staff member fit in for fifteen minutes?",
+    "note": "The front door opens automatically.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R064",
+    "text": "Can you come up with a time for some more help on the desk today?",
+    "note": "The lunch break room is upstairs.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R065",
+    "text": "Any overflow if we stick to the current rota?",
+    "note": "A draft cover plan was discussed yesterday.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R066",
+    "text": "Can we look past the time you've got there for relief?",
+    "note": "The team uses a shared lunch calendar.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R067",
+    "text": "Before I look at cover, what does the queue look like now?",
+    "note": "The morning supervisor has gone home.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R068",
+    "text": "later staff cover than 1230?",
+    "note": "The queue stretches around a corner.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R069",
+    "text": "I need the home address of the last person booked in.",
+    "note": "The outgoing mail is in a tray.",
+    "label": "clarify"
+  },
+  {
+    "id": "R070",
+    "text": "People needing a ring back today — how many?",
+    "note": "An extra session was suggested at handover.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R071",
+    "text": "What's the next cover window going forward from here?",
+    "note": "The last visitor used the self-service kiosk.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R072",
+    "text": "How many on today's list would have to wait for another day?",
+    "note": "The last booked visit yesterday was at four.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R073",
+    "text": "How soon might we get someone else on the counter?",
+    "note": "The building hosts two other services.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R074",
+    "text": "That slot is too early. Anything further on?",
+    "note": "The printer has a new toner cartridge.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R075",
+    "text": "Are there any gaps for someone to cover the front for a quarter hour?",
+    "note": "Two people share the staff calendar.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R076",
+    "text": "What time might we get a spare receptionist for a quarter of an hour?",
+    "note": "The desk has two terminals.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R077",
+    "text": "Could you check that for me?",
+    "note": "The staff board mentions callbacks.",
+    "label": "clarify"
+  },
+  {
+    "id": "R078",
+    "text": "If 12:30 is the first opening, when's the one after it for cover?",
+    "note": "The morning staff briefing is over.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R079",
+    "text": "I'm not asking how many fit.",
+    "note": "The waiting room looks full.",
+    "label": "clarify"
+  },
+  {
+    "id": "R080",
+    "text": "What's the first opening for help that starts later than this one?",
+    "note": "The reception clock is digital.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R081",
+    "text": "How many people were waiting last Thursday?",
+    "note": "Old queue sheets are kept in a binder.",
+    "label": "clarify"
+  },
+  {
+    "id": "R082",
+    "text": "Today's queue at a glance, please.",
+    "note": "Shift change is at noon.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R083",
+    "text": "What's the gap between demand and remaining slots today?",
+    "note": "The on-call team has its own extension.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R084",
+    "text": "How many people would be left over?",
+    "note": "The waiting area is shared with another office.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R085",
+    "text": "next cover opiton after this?",
+    "note": "A temporary sign points to reception.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R086",
+    "text": "Show me a later 15 min stretch for extra staffing.",
+    "note": "Two people use the relief diary.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R087",
+    "text": "look for later cover pls",
+    "note": "Another service uses the same entrance.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R088",
+    "text": "Could we get a second person on duty at any point today? Just checking availability.",
+    "note": "A clipboard is missing from the desk.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R089",
+    "text": "Any later opening than the suggestion on screen?",
+    "note": "The first shift took an early break.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R090",
+    "text": "See if there's room for another member of staff to help with the line.",
+    "note": "The floor plan labels this station B.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R091",
+    "text": "Please reserve the first available extra slot.",
+    "note": "The main counter has space for two staff.",
+    "label": "clarify"
+  },
+  {
+    "id": "R092",
+    "text": "For the handover sheet I just need a count of people waiting.",
+    "note": "The waiting room has two sections.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R093",
+    "text": "Would the line clear by close as things stand?",
+    "note": "Relief staff use a different sign-in sheet.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R094",
+    "text": "Can you sort it out?",
+    "note": "The desk is short of appointment cards.",
+    "label": "clarify"
+  },
+  {
+    "id": "R095",
+    "text": "Any staff relief options for the queue?",
+    "note": "The corridor was busy at opening.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R096",
+    "text": "Move the proposed shift to 12:45 in the rota.",
+    "note": "The afternoon briefing starts at one.",
+    "label": "clarify"
+  },
+  {
+    "id": "R097",
+    "text": "What's the state of play with the queue right now?",
+    "note": "The relief diary is on the shelf.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R098",
+    "text": "How long?",
+    "note": "A number of people arrived together.",
+    "label": "clarify"
+  },
+  {
+    "id": "R099",
+    "text": "Mark all the callbacks as done.",
+    "note": "The phone team has just signed off.",
+    "label": "clarify"
+  },
+  {
+    "id": "R100",
+    "text": "Which room is the staff induction in tomorrow?",
+    "note": "The training calendar was updated yesterday.",
+    "label": "clarify"
+  },
+  {
+    "id": "R101",
+    "text": "I'd like to check availability for desk support at a later time than that.",
+    "note": "A grayed-out proposal is on the screen.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R102",
+    "text": "When's the next chance to double up after 12:30 today?",
+    "note": "The general enquiries line is busy.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R103",
+    "text": "Can you change the visit length to ten minutes?",
+    "note": "The slot display shows quarter hours.",
+    "label": "clarify"
+  },
+  {
+    "id": "R104",
+    "text": "Could we check the next slot beyond 12:30 for the extra pair of hands?",
+    "note": "There is a paper copy of the rota.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R105",
+    "text": "I need help with this.",
+    "note": "Today's queue is longer than yesterday's.",
+    "label": "clarify"
+  },
+  {
+    "id": "R106",
+    "text": "What's the Wi-Fi password in reception?",
+    "note": "A visitor is carrying a tablet.",
+    "label": "clarify"
+  },
+  {
+    "id": "R107",
+    "text": "I need the number of return calls we'd owe by closing time.",
+    "note": "A suggested relief time is on screen.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R108",
+    "text": "Check our numbers and email them to the manager.",
+    "note": "The daily report normally goes out at five.",
+    "label": "clarify"
+  },
+  {
+    "id": "R109",
+    "text": "Got anything for the desk after twelve thirty?",
+    "note": "The desk phone is on silent.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R110",
+    "text": "Can you check if we're running over capacity with this line?",
+    "note": "The screen at the entrance is offline.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R111",
+    "text": "What's our capacity for the rest of today in quarter-hour visits?",
+    "note": "A callback slip is on the counter.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R112",
+    "text": "How much of today's list will we get through before we shut?",
+    "note": "The later shift uses the same desk.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R113",
+    "text": "What comes after the proposed start for extra help?",
+    "note": "Two visitors are using the side lobby.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R114",
+    "text": "Are we caught up at reception yet?",
+    "note": "The afternoon team is in a meeting.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R115",
+    "text": "When could a floater first come over and help at reception?",
+    "note": "There are spare keys by the landline.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R116",
+    "text": "How many are we short of seeing everybody?",
+    "note": "A new reception chair arrived.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R117",
+    "text": "What about the other one?",
+    "note": "The waiting area has two doors.",
+    "label": "clarify"
+  },
+  {
+    "id": "R118",
+    "text": "Which staffing gap follows this one?",
+    "note": "Our morning report includes the waiting total.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R119",
+    "text": "Can you suggest some extra cover at reception today?",
+    "note": "The queue count is on the whiteboard.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R120",
+    "text": "I'd like the first relief option past the one you've just shown.",
+    "note": "The ticket roll was changed at opening.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R121",
+    "text": "Lock that one in.",
+    "note": "The cover suggestion is still pending.",
+    "label": "clarify"
+  },
+  {
+    "id": "R122",
+    "text": "Could you look a bit later for a spare receptionist?",
+    "note": "Earlier shifts usually fill quickly.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R123",
+    "text": "how many callbaks will there be today?",
+    "note": "The rota was printed before lunch.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R124",
+    "text": "Can you confirm that cover slot for me?",
+    "note": "A relief worker is nearby.",
+    "label": "clarify"
+  },
+  {
+    "id": "R125",
+    "text": "Is there any cover after 12:30?",
+    "note": "The queue grew just before noon.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R126",
+    "text": "Please don't find any more cover.",
+    "note": "The first proposal was reviewed at noon.",
+    "label": "clarify"
+  },
+  {
+    "id": "R127",
+    "text": "What's the first gap where someone could pitch in?",
+    "note": "Yesterday's line cleared early.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R128",
+    "text": "Let me see where the queue stands.",
+    "note": "There was a rush at opening time.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R129",
+    "text": "Forget about the callback count.",
+    "note": "The desk supervisor is on a break.",
+    "label": "clarify"
+  },
+  {
+    "id": "R130",
+    "text": "Show the phone number for the first callback.",
+    "note": "The line has been busy all morning.",
+    "label": "clarify"
+  },
+  {
+    "id": "R131",
+    "text": "find an extra slot for the team please",
+    "note": "The people waiting have numbered tickets.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R132",
+    "text": "Ring the next person on the waiting list now.",
+    "note": "There are spare headsets in the cupboard.",
+    "label": "clarify"
+  },
+  {
+    "id": "R133",
+    "text": "What was the person at the front of the queue here for?",
+    "note": "The next visitor has taken a seat.",
+    "label": "clarify"
+  },
+  {
+    "id": "R134",
+    "text": "Can you list the names of everyone in line?",
+    "note": "A sign-in sheet is on the counter.",
+    "label": "clarify"
+  },
+  {
+    "id": "R135",
+    "text": "No need to check the queue today.",
+    "note": "The shift lead has the paper list.",
+    "label": "clarify"
+  },
+  {
+    "id": "R136",
+    "text": "Add two people to today's queue.",
+    "note": "A pair of visitors is at the door.",
+    "label": "clarify"
+  },
+  {
+    "id": "R137",
+    "text": "Could I see a fresh suggestion for staffing relief today?",
+    "note": "A draft was left in the printer.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R138",
+    "text": "What size backlog are we looking at today?",
+    "note": "The noticeboard still shows last week's hours.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R139",
+    "text": "Yes please.",
+    "note": "A proposed cover slot is visible.",
+    "label": "clarify"
+  },
+  {
+    "id": "R140",
+    "text": "Look for the soonest opening for extra cover.",
+    "note": "An old handover form mentions a later start.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R141",
+    "text": "12:30?",
+    "note": "The relief worker's usual lunch is at one.",
+    "label": "clarify"
+  },
+  {
+    "id": "R142",
+    "text": "I need an idea of when a relief worker could step in.",
+    "note": "The manager is reviewing callback totals.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R143",
+    "text": "pls msg the team and ask for more hands",
+    "note": "The waiting list grew over lunch.",
+    "label": "clarify"
+  },
+  {
+    "id": "R144",
+    "text": "Find a possible cover time from scratch.",
+    "note": "The time on the display is provisional.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R145",
+    "text": "How many of today's requests can the desk handle?",
+    "note": "The bell rang twice this morning.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R146",
+    "text": "When would additional desk cover first be possible?",
+    "note": "A shift was cancelled yesterday.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R147",
+    "text": "Can we see if somebody's free later than that?",
+    "note": "The callback log is on the shared drive.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R148",
+    "text": "Give me a headcount for the waiting list today.",
+    "note": "Standby cover was available yesterday.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R149",
+    "text": "Send a text to everyone we can't fit in.",
+    "note": "The desk phone has been replaced.",
+    "label": "clarify"
+  },
+  {
+    "id": "R150",
+    "text": "A later suggestion for reception help would be useful.",
+    "note": "The early team had a busy shift.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R151",
+    "text": "Is there enough?",
+    "note": "The diary shows a gap near lunch.",
+    "label": "clarify"
+  },
+  {
+    "id": "R152",
+    "text": "Any chance of finding backup for the desk?",
+    "note": "The small meeting room is in use.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R153",
+    "text": "Find the next time after the current offer for a second staff member.",
+    "note": "The lobby chairs were moved this morning.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R154",
+    "text": "Just the callback count, thanks.",
+    "note": "The proposed slot falls during lunch.",
+    "label": "check_queue"
+  },
+  {
+    "id": "R155",
+    "text": "Cancel the cover we have for today.",
+    "note": "The rota has a new version.",
+    "label": "clarify"
+  },
+  {
+    "id": "R156",
+    "text": "Which patients have a birthday today?",
+    "note": "A calendar hangs beside the ticket machine.",
+    "label": "clarify"
+  },
+  {
+    "id": "R157",
+    "text": "What does it cost to pay a temp for fifteen minutes?",
+    "note": "The budget meeting is this afternoon.",
+    "label": "clarify"
+  },
+  {
+    "id": "R158",
+    "text": "First available relief slot please",
+    "note": "Tomorrow's roster is complete.",
+    "label": "find_cover"
+  },
+  {
+    "id": "R159",
+    "text": "Search after the first suggested time for a spare hand.",
+    "note": "The counter is shared at weekends.",
+    "label": "next_cover"
+  },
+  {
+    "id": "R160",
+    "text": "first availble cover for today?",
+    "note": "The appointment book has a yellow cover.",
+    "label": "find_cover"
+  }
+]
