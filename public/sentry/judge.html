@@ -88,6 +88,9 @@ table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{tex
 <div class="row"><h2>159 scored requests</h2><a href="report.html#desk">Try your wording in v4 →</a></div>
 <table aria-label="First action results"><thead><tr><th scope="col">Desk</th><th scope="col">Correct</th><th scope="col">Wrong calls</th><th scope="col">Deferrals</th></tr></thead>
 <tbody id="comparison"></tbody></table>
+<h3>What fixed the missed requests?</h3>
+<p class="note">Compare the same 159 requests one change at a time. Choose a count to inspect the original decisions and trace IDs. Opening a group leaves the quiz.</p>
+<div id="paired"></div>
 <p style="margin:8px 0"><a href="#R060">See how a lunch note moved the offer by 30 minutes in Sentry →</a></p><p class="note">Both versions received the request alone. A correct refusal counts as a match. A deferral means the desk asked for clarification on a valid request. One duplicate, R099, was excluded from the 160 messages.</p>
 </section>
 <footer class="note"><p>Five random requests are a quick demo. Your score is private and has no effect on the published results. The test author and the second reader were AI assistants. Neither represents a clinic staff member.</p></footer>
@@ -118,6 +121,26 @@ const groups=[
  ['v4 recovers',r=>r.base!==r.label&&r.candidate===r.label],['v4 regresses',r=>r.base===r.label&&r.candidate!==r.label]
 ];
 let sample=[],answers=[],pool=[],current,mode;
+for(const [title,before,after] of [
+ ['1. Remove the handoff note, keep v2','joined','base'],
+ ['2. Keep the note out, switch v2 to v4','base','candidate']
+]){
+ const section=make(el('paired'),'div','');
+ const delta=rows.reduce((n,r)=>n+Number(r[after]===r.label)-Number(r[before]===r.label),0);
+ make(section,'p',title+' · net '+(delta>=0?'+':'')+delta+' correct');
+ const tools=make(section,'div','','tools');
+ for(const [label,test] of [
+  ['recovered',r=>r[before]!==r.label&&r[after]===r.label],
+  ['regressed',r=>r[before]===r.label&&r[after]!==r.label],
+  ['still wrong',r=>r[before]!==r.label&&r[after]!==r.label]
+ ]){
+  const size=rows.filter(test).length;
+  const idx=groups.push([title.slice(0,1)+' · '+label,test])-1;
+  const b=make(tools,'button',size+' '+label);
+  b.disabled=!size;
+  b.onclick=()=>{filter(idx);inspect(pool[0],true);el('traces').open=true;el('request').focus()};
+ }
+}
 const score=fn=>answers.reduce((n,a,i)=>n+Number(fn(sample[i],a)===sample[i].label),0);
 const mine=()=>score((r,a)=>a), active=round.retained==='v4'?'candidate':'base';
 function setMode(m){
@@ -169,14 +192,15 @@ function reveal(answer){
  text('outcome',playing?(answer===r.label?'You matched the key.':'You chose a different action.'):(r.base===r.candidate?'Both versions agree.':'The versions disagree.'));
  if(playing)vote('You',answer,r.label);
  vote('Answer key',r.label,r.label);vote('AI reader',r.reader,r.label);
- vote('v2'+(active==='base'?' · in use':''),r.base,r.label);vote('v4'+(active==='candidate'?' · in use':''),r.candidate,r.label);
+ vote('v2 + note',r.joined,r.label);vote('v2'+(active==='base'?' · in use':''),r.base,r.label);vote('v4'+(active==='candidate'?' · in use':''),r.candidate,r.label);
  text('answer',(r.reader!==r.label?'The two AI labels disagree here. Treat the key with caution. ':'')+hints[r.label]);
  el('caseLink').href='#'+r.id;text('caseLink','Link to '+r.id);
  el('traceList').replaceChildren();
- for (const [name,key] of [['v2','base'],['v4','candidate']]){
+ for (const [name,key] of [['v2 + note','joined'],['v2 request only','base'],['v4 request only','candidate']]){
   const row=make(el('traceList'),'div','');
   make(row,'b',name+' · '+titles[r[key]]);
   make(row,'span',' · '+r[key+'Ms'].toFixed(2)+' ms','note');
+  make(row,'div','Decision reason: '+r[key+'Reason'].replaceAll('_',' '),'note');
   make(row,'code',r[key+'Trace']).id=key+'Trace';
  }
  replay(r,playing);if(!playing)return;
