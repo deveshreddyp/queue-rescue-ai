@@ -17,6 +17,11 @@ Built for Voqalize × OSCode Developers Assemble. This training desk uses synthe
 
 ## Evidence and limitations
 
+**Could the desk request fewer extra slots?** [An independent matching check](tests/cover_audit.py) reproduced the maximum visit count before and after extra staffing in 300 seeded fictional scenarios. These vary late arrivals, transfer refusals, locked appointments, deadlines, existing extra slots and the earliest staffing request. In 63 cases, additional cover could help. Across all 300, the desk proposed 164 extra quarter-hours for 164 additional visits. Each new slot can accommodate at most one more visit, so this reaches the minimum slot count in each tested case. This does not establish staffing availability, real clinic impact or voice recognition quality.
+
+Run `PYTHONPATH=. python tests/cover_audit.py` with Pydantic 2. The check uses a separate augmenting-path matcher and does not call a live service.
+
+
 The [reproducible benchmark](src/evidence.json) varies delay, cover, patient refusals, arrival locks and departure limits across 1,000 synthetic shifts with 18,000 visit requests. An independent unweighted matching algorithm checks the maximum number of feasible visits for both available staff and hypothetical extra cover. It does not evaluate the wait-time preferences.
 
 | Test | Result |
