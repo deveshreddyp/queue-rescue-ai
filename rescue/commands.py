@@ -60,7 +60,7 @@ def interpret(req):
         row=missing[0]
         if len(missing)>1:
             return reply('callbacks',f"{len(missing)} patients need callbacks. Choose a patient number for details.")
-        return reply('callbacks',f"Patient {row['id']} needs a callback. "+row['reason'],row['id'])
+        return reply('callbacks',f"Callback: Patient {row['id']}. "+row['reason'],row['id'])
     # What-if questions never alter the preview. Offer a distinct click to adopt.
     if not m and re.search(r"without (?:any )?cover|no cover|cover (?:is )?(?:gone|unavailable)|with cover",t) and re.search(r"what if|how many|could|would|what happens|suppose|what about",t):
         want=bool(re.search(r"\bwith cover",t))
@@ -105,8 +105,8 @@ def interpret(req):
         count=len(offer['slots'])
         slot=clock(offer['slots'][0])
         n=offer['scheduled']
-        request=("a 15-minute slot at "+slot if count==1 else f"{count} extra slots, the first at {slot}")
-        words=[f"Ask Dr Meera for {request}. {n} visits would fit. Say try later for another option.",
+        intro=slot if count==1 else f"First slot: {slot}"
+        words=[f"{intro}. {n} visits would fit. Ask Dr Meera for {count*15} extra minutes. Say try later for another option.",
             f"ಮೊದಲ ಹೆಚ್ಚುವರಿ ಸಮಯ {slot}. {n} ಭೇಟಿಗಳು ಸಾಧ್ಯ. ಪರದೆಯ ಮೇಲೆ ಪರಿಶೀಲಿಸಿ.",
             f"మొదటి అదనపు సమయం {slot}. {n} మందికి సమయం ఉంది. తెరపై సమీక్షించండి.",
             f"पहला अतिरिक्त समय {slot} है। {n} मुलाकातें संभव हैं। स्क्रीन पर जाँच करें।"]
@@ -153,6 +153,10 @@ def interpret(req):
             action="detail"
         else:
             return reply("help","Try ‘Explain patient 14’ or ‘Patient 14 must leave by 4 PM’.")
+    elif re.fullmatch(r"(?:please )?(?:requeue|replan|recalculate|reschedule|rearrange) (?:everything|everyone|all (?:the )?(?:visits|appointments)|(?:the )?(?:queue|schedule))[.!? ]*",t):
+        # The caller wants a fresh plan, not permission to apply appointments.
+        # Show the existing alternatives without changing constraints or bookings.
+        action="compare"
     elif re.search('compare|difference|options|तुलना|ಹೋಲಿಸಿ|పోల్చ',t):
         action="compare"
     elif re.search("undo|revert|वापस|ರದ್ದು|వెనక్కి",t):
@@ -204,7 +208,7 @@ def interpret(req):
         msg=[f"Patient {patient}, {slot}. {r['reason']}",f"ರೋಗಿ {patient}, {slot}. "+msg,f"రోగి {patient}, {slot}. "+msg,f"मरीज {patient}, {slot}. "+msg][l]
     elif l==0:
         if action=="compare":
-            msg=f"With the same staff, first available fits {schedule(s,'greedy')['scheduled']} visits. Balanced fits {schedule(s,'balanced')['scheduled']}. The original doctor alone fits {schedule(s,'continuity')['scheduled']}."
+            msg=f"Balanced fits {schedule(s,'balanced')['scheduled']} visits. First available: {schedule(s,'greedy')['scheduled']}. Same doctor: {schedule(s,'continuity')['scheduled']}. Review the options on screen."
         elif action=="messages":
             msg="Here are the drafts. No messages have been sent."
         elif action=="review":

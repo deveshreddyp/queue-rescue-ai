@@ -87,8 +87,11 @@ option{color:var(--ink);background:#fff}
 #mic:hover{transform:scale(1.06)}
 .active rect{transform-origin:center;animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scaleY(.32)}}
-#provider,#speech,#saved{text-align:center;font-size:12px;font-weight:500}
+#provider,#speech,#saved,#networkNotice{text-align:center;font-size:12px;font-weight:500}
 #provider{color:#e3deff}
+#networkNotice:not(:empty){color:#ffe9ac;line-height:1.45;margin-top:8px}
+#useText{color:#fff;border:1px solid #b6aefa;border-radius:8px;padding:7px 10px;margin:8px auto 0;font-size:12px}
+#useText[hidden]{display:none}
 #speech:not(:empty){margin-top:9px;line-height:1.5}
 #ask{display:flex;margin:16px 0 12px;padding:5px 6px 5px 12px;background:#ffffff12;border:1px solid #ffffff33;border-radius:10px;gap:5px}
 #command{background:none;outline:none;border:none;min-width:0;flex:1;font-size:13px}

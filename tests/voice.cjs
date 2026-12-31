@@ -57,6 +57,7 @@ const assert=require('node:assert/strict')
     await p.waitForFunction(()=>/Listening|Type to talk/.test(document.querySelector('#provider').textContent))
     await p.click('[data-id="120 min delay"]')
     await p.waitForFunction(()=>document.querySelector('#speech').textContent==='Sample turn.')
+    assert.equal(await p.inputValue('#command'),'')
     assert.match(await p.innerText('#incident'),/120 min/)
     await p.waitForFunction(()=>window.player?.currentTime>0)
     assert.ok((await p.evaluate(()=>turns)).includes('ui-event'))
@@ -64,6 +65,26 @@ const assert=require('node:assert/strict')
     await p.waitForSelector('#handsfree')
     console.log('Simulated peer audio, typed turn, screen update, sync and hangup passed. Simulated mic:',mic)
    }catch(e){console.log(await p.evaluate(()=>[turns,document.querySelector('#speech').textContent,window.player?.currentTime]));throw e}
+   // Hold the service response so a tester can deliberately abandon voice
+   // and retry the same command in the direct planner. No second call.
+   let release
+   const hold=new Promise(resolve=>release=resolve)
+   await p.route('https://signal.voqalize.com/**',async r=>{
+     await hold
+     await r.abort().catch(()=>{})
+   })
+   await p.click('#handsfree')
+   await p.waitForSelector('#useText:visible')
+   await p.fill('#command','60 min delay')
+   await p.press('#command','Enter')
+   await p.waitForFunction(()=>document.querySelector('#speech').textContent.includes('Voice is connecting'))
+   assert.match(await p.innerText('#incident'),/120 min/)
+   await p.click('#useText')
+   release()
+   assert.equal(await p.inputValue('#command'),'60 min delay')
+   await p.press('#command','Enter')
+   await p.waitForFunction(()=>document.querySelector('#incident').textContent.includes('60 min'))
+   console.log('Explicit text fallback preserved the unprocessed command.')
    await p.route('https://signal.voqalize.com/**',r=>r.fulfill({status:400,json:{error:{code:'invalid_config'}}}))
    await p.evaluate(()=>{
     window.SpeechRecognition=class {

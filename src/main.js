@@ -174,9 +174,11 @@ async function run(scenario,command='',spoken=null,after=null,readBack=false){
     else if(action==='messages')drafts()
     else if(action==='undo')undo()
     if(command&&text&&readBack&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang=lang()+'-IN';speechSynthesis.speak(u)}
+    return true
   }catch{
     const msg='Could not calculate this plan. Check the connection and retry.'
     if(!plans){$('load').innerHTML=msg+' '+btn('reset','Retry')}else notify(msg)
+    return false
   }finally{pending=false}
 }
 document.addEventListener('click',e=>{
@@ -236,17 +238,40 @@ document.addEventListener('click',e=>{
 $('search').oninput=renderRows
 $('desk').onclick=()=>window.scrollTo({top:0,behavior:'smooth'})
 dialog.onchange=e=>{const id=e.target.dataset.lang;if(id)$('msg'+id).textContent=draft(patient(+id),e.target.value)}
+let hostedTurn=null
+function clearHostedTurn(){
+  const turn=hostedTurn
+  if(turn)clearTimeout(turn.timer)
+  hostedTurn=null
+  return turn
+}
+function useText(message='Voice stopped. Type a command to use the direct planner.'){
+  if(active)void talk()
+  clearHostedTurn()
+  $('speech').textContent=message
+  $('command').focus()
+}
 async function sendCommand(text){
   if(!text)return
+  if(active&&!voice){
+    $('speech').textContent='Voice is connecting. Wait for it, or select Switch to text only.'
+    if(!$('command').value)$('command').value=text
+    return
+  }
   if(!voice?.sendText)return run(s,text)
- if(dialog.open)close()
-  if(pending)return notify('Please wait for the current plan.')
+  if(pending||hostedTurn)return notify('Please wait for the current plan.')
+  if(dialog.open)close()
   const field=$('command')
+  if(!field.value)field.value=text
+  const turn={text,timer:setTimeout(()=>{
+    if(hostedTurn!==turn)return
+    useText('The voice reply timed out. Your command is still here. Press Run command to use the text planner.')
+  },12000)}
+  hostedTurn=turn
   try{
     $('speech').textContent='Waiting for Voqalize…'
     await voice.sendText(text)
-    if(field.value.trim()===text)field.value=''
-  }catch{$('speech').textContent='Could not send. Stop voice and retry by typing.'}
+  }catch{if(hostedTurn===turn)useText('Could not send the voice command. Press Run command to retry in text.')}
 }
 $('ask').onsubmit=e=>{e.preventDefault();sendCommand($('command').value.trim())}
 $('language').onchange=()=>{if(cur)showContext();$('prompts').innerHTML=tips[lang()].map(t=>btn('example',t,'prompt',t)).join('');$('speech').textContent=''}
@@ -258,11 +283,12 @@ $('waves').innerHTML=Array.from({length:110},(_,i)=>{
 }).join('')
 function showVoice(mode=''){
   active=!!mode
-  if(!active)clearTimeout(sessionTimer)
+  if(!active){clearTimeout(sessionTimer);clearHostedTurn();$('networkNotice').textContent=''}
   $('mic').innerHTML=icon(active?'square':'mic')
   $('mic').setAttribute('aria-label',active?'End voice command':'Start voice command')
   $('language').disabled=active
   $('handsfree').hidden=active||!config
+  $('useText').hidden=!active
   $('fallback').hidden=active||!config||!failed||!(window.SpeechRecognition||window.webkitSpeechRecognition)
   $('waves').classList.toggle('active',active)
   $('provider').textContent=mode||(config?'Tap to speak · Voqalize':'Tap to speak · Browser voice')
@@ -272,13 +298,11 @@ let callNumber=0,failed=false,attempt
 async function talk(enableMic=true,browserOnly=false){
  if(active){
   callNumber++;const current=voice;voice=null
-  if(!current)attempt?.abort()
+  // The hosted attempt owns its own disconnect and cleanup. Cancelling it
+  // also works before the SDK has emitted bot-ready.
+  attempt?.abort()
   showVoice();$('speech').textContent='Voice stopped.'
-  if(current?.disconnect){
-    try{current.disconnectBot()}catch{}
-    await current.disconnect().catch(()=>{})
-  }
-  else current?.abort()
+  if(!current?.disconnect)current?.abort?.()
   return
  }
  const token=++callNumber
@@ -296,11 +320,14 @@ async function talk(enableMic=true,browserOnly=false){
    const {startVoice}=await import('./voice.js')
    if(token!==callNumber)return
    revision=0
-   const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,focus,onPlan:p=>{
+    const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,focus,onPlan:async p=>{
     if(token!==callNumber)return
+     const turn=clearHostedTurn()
     if(p.revision!==revision||pending){sync();notify('The plan changed. Repeat that command.');return}
-    run(p.scenario,'',p)
-   },onEnd:end,onReady:()=>{if(token===callNumber)showVoice(enableMic?'Listening · Voqalize':'Type to talk · Voqalize')}})
+     const ok=await run(p.scenario,'',p)
+     if(ok&&turn&&$('command').value.trim()===turn.text)$('command').value=''
+    },onEnd:end,onNotice:notice=>{if(token===callNumber)$('networkNotice').textContent=notice},
+      onReady:()=>{if(token===callNumber)showVoice(enableMic?'Listening · Voqalize':'Type to talk · Voqalize')}})
    if(token!==callNumber||!active){await client.disconnect();return}
    sessionTimer=setTimeout(async()=>{if(token===callNumber&&active){
     await talk();$('speech').textContent='Voice stopped after two minutes to conserve credits. Tap to reconnect.'
@@ -318,11 +345,12 @@ async function talk(enableMic=true,browserOnly=false){
    rec.start()
  }
  }catch(e){
-   const why=/^Voqalize returned [0-9]{3}|^Voice connection timed out$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
+    const why=/^Voqalize returned [0-9]{3}|^Voice (?:connection timed out|session request timed out|service could not be reached|connection ended before it was ready|session failed|service returned incomplete connection settings)$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
    end(why+'. You can still type below.')
  }
 }
 $('mic').onclick=()=>talk()
+$('useText').onclick=()=>useText()
 $('fallback').onclick=()=>talk(true,true)
 $('handsfree').onclick=()=>talk(false)
 showVoice()

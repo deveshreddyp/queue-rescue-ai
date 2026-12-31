@@ -86,6 +86,14 @@ node tests/recovery.cjs
 
 Run `node tests/voice.cjs` on the same local setup for the transport test. A simulated WebRTC peer receives the installed client’s messages, plays a synthetic tone and returns a test screen command. It uses simulated media and no hosted API credits.
 
+### Voice reliability and user testing
+
+The voice connection waits for both transport setup and the agent's readiness signal. If setup stalls, select **Switch to text only** or wait for the connection deadline. The desk keeps an unprocessed typed command available for an explicit retry. It never starts another call or replays a command automatically. Network warnings appear when the transport can report call health. The direct text planner can still work when hosting or audio is unavailable.
+
+Run the additional offline checks with `PYTHONPATH=. python tests/test_call_history.py` and `node --experimental-vm-modules --test tests/voice_lifecycle.test.mjs`. The latter mocks the SDK callbacks to cover both readiness checkpoints, early disconnects, timeout, cancellation and errors. The browser transport test also checks the installed SDK and switching to text during a stalled connection. None of these checks measure live speech quality.
+
+For genuine usability feedback, ask independent volunteers to open the public demo and work through a fictional delay in their own words. Keep recording off, do not request real patient details, and avoid concurrent calls on the free plan. If they choose **Evidence → Test a shift**, they can optionally download an anonymous task result. Clearly separate tester observations from automated development checks.
+
 For a live check, see [the hosted call test](https://github.com/deveshreddyp/queue-rescue-ai/actions/workflows/hosted-voice.yml). It drives the public app with a computer-generated spoken command and checks an actual remote audio stream, the simulated schedule, patient context, a second staffing proposal and manual edits. The follow-up turns use the Voqalize text channel. The workflow uses Playwright, eSpeak NG and FFmpeg. It consumes one Voqalize session per execution.
 
 ## Credits

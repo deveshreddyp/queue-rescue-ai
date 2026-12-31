@@ -103,7 +103,7 @@ const fs=require('node:fs')
      assert.match(await page.innerText('#provider'),/Listening · Voqalize/)
      await pause(650)
    }
-   await typedTurn('Who needs a callback?', 'Patient 5 needs')
+   await typedTurn('Who needs a callback?', 'Callback: Patient 5')
    await typedTurn('Why?', 'eligible slots')
    await page.waitForSelector('#limit',{timeout:5000})
    assert.match(await page.innerText('dialog'),/#5/)
@@ -168,3 +168,4 @@ const fs=require('node:fs')
    await browser.close()
  }
 })().catch(()=>{console.error('Browser could not start or stop');process.exitCode=1})
+
