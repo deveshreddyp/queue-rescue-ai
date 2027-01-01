@@ -140,3 +140,14 @@ test('signaling timeout is distinct from media timeout',async()=>{
   const h=await setup({networkError:new DOMException('private network detail','TimeoutError')})
   await assert.rejects(h.start(),e=>e.message==='Voice session request timed out')
 })
+test('a cancellation before dialing never starts a session',async()=>{
+  const h=await setup()
+  h.controller.abort()
+  await assert.rejects(h.start(),{name:'AbortError'})
+  assert.equal(h.log.ready,0)
+  assert.equal(h.callbacks,undefined)
+})
+test('an unreachable voice server gives a safe, actionable error',async()=>{
+  const h=await setup({status:503,providerCode:'brain_unreachable'})
+  await assert.rejects(h.start(),e=>e.message==='Voqalize returned 503 · brain_unreachable · The voice server could not be reached. Tap to retry.')
+})

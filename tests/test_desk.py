@@ -61,6 +61,10 @@ def test_health(monkeypatch):
     monkeypatch.setenv('VOQALIZE_PUBLIC_KEY','sk_invalid')
     monkeypatch.setenv('VOQALIZE_AGENT_ID','example')
     assert client.get('/api/health').json()['voice'] is None
+    monkeypatch.setenv('VOQALIZE_PUBLIC_KEY','pk_live_local')
+    response=client.get('/api/health')
+    assert 'no-store' in response.headers['cache-control']
+    assert response.json()==dict(status='ok',synthetic=True,voice=dict(agent='example',key='pk_live_local'))
     with client.websocket_connect('/api/voice?session_id=test') as ws:
         assert ws.receive()['code']==4000
 

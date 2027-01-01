@@ -4,6 +4,7 @@ import '@fontsource-variable/noto-sans-kannada'
 import '@fontsource-variable/noto-sans-devanagari'
 import './style.css'
 import {clock,proposal,evidencePanel,calendar} from './recovery.js'
+import {readVoiceConfig,VoiceNotReady} from './voiceReadiness.js'
 import {createIcons,PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert} from 'lucide'
 const icons=()=>createIcons({icons:{PanelsTopLeft,MessagesSquare,History,FlaskConical,CircleHelp,CalendarDays,RotateCcw,SlidersHorizontal,ChartNoAxesColumn,Search,AudioLines,Mic,ArrowUp,ArrowRight,Clock3,UsersRound,PhoneCall,ClockAlert,ChevronRight,Check,CheckCircle2,LockKeyhole,X,Square,Download,Copy,ArrowLeftRight,Timer,UserRoundCheck,TriangleAlert}})
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
@@ -130,7 +131,7 @@ function history(){
   modal('Activity','<p>Last 20 applied simulations on this device. Restore any as a preview.</p>'+journal.map((e,i)=>'<div class="case"><div class="line"><b>'+esc(e.title)+'</b>'+btn('restore','Preview','link',i)+'</div><small>'+esc(new Date(e.date).toLocaleString())+'</small></div>').join('')+(journal.length?'':'<p>No plans applied yet.</p>'))
 }
 function help(){
-  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by two hours, find extra cover','Who needs a callback?','Find extra cover from 1 PM','What if there is no cover?','Patient 5 declined cover','Patient 14 must leave by 4 PM','When can we fit everyone?','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config?'Voqalize with recording disabled':'browser speech recognition when available. Voqalize commissioning is pending')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
+  modal('Try the recovery desk','<p>Use only fictional data. A synthetic afternoon clinic has 18 visits. Dr Pradeep is 90 minutes late and patient 14 must leave by 3:30 PM.</p><div class="explain">Compare plans to see who gets a slot. Set a delay or select any row to change the patient’s departure deadline. Review and apply, then undo.</div><h3>Commands you can try</h3>'+['Doctor is delayed by two hours, find extra cover','Who needs a callback?','Find extra cover from 1 PM','What if there is no cover?','Patient 5 declined cover','Patient 14 must leave by 4 PM','When can we fit everyone?','Lock patient 3','Explain patient 14','Use same doctor','Compare plans','Show message drafts','Undo'].map(t=>btn('example',t,'example',t)).join('')+'<p>Commands use a limited vocabulary. English supports all actions. Hindi, Kannada and Telugu support selected phrases with digits. Voice uses '+(config===null?'browser speech recognition when available':'Voqalize with recording disabled after checking the voice server')+'. Your audio may be processed remotely. Please use fictional patient numbers only.</p>')
 }
 function undo(){
   if(trial)return notify('Exit the timed task before undoing a saved plan.')
@@ -287,11 +288,11 @@ function showVoice(mode=''){
   $('mic').innerHTML=icon(active?'square':'mic')
   $('mic').setAttribute('aria-label',active?'End voice command':'Start voice command')
   $('language').disabled=active
-  $('handsfree').hidden=active||!config
+  $('handsfree').hidden=active||config===null
   $('useText').hidden=!active
-  $('fallback').hidden=active||!config||!failed||!(window.SpeechRecognition||window.webkitSpeechRecognition)
+  $('fallback').hidden=active||config===null||!failed||!(window.SpeechRecognition||window.webkitSpeechRecognition)
   $('waves').classList.toggle('active',active)
-  $('provider').textContent=mode||(config?'Tap to speak · Voqalize':'Tap to speak · Browser voice')
+  $('provider').textContent=mode||(config===undefined?'Tap to check voice':config?'Tap to speak · Voqalize':'Tap to speak · Browser voice')
   icons()
 }
 let callNumber=0,failed=false,attempt
@@ -305,22 +306,32 @@ async function talk(enableMic=true,browserOnly=false){
   if(!current?.disconnect)current?.abort?.()
   return
  }
+ discovery.abort()
  const token=++callNumber
  attempt=new AbortController()
+ const {signal}=attempt
  const end=(message)=>{if(token!==callNumber)return;callNumber++;voice=null
-   if(!browserOnly&&config&&message)failed=true
+   if(!browserOnly&&message)failed=true
    showVoice()
    if(message||config&&!browserOnly)$('speech').textContent=message||'Voice session ended. You can still type.'}
- showVoice('Connecting…')
+ showVoice(browserOnly?'Connecting…':'Checking voice server…')
  $('speech').textContent='Use fictional data only. Voice may be processed remotely.'
  try{
- await checkProvider
- if(token!==callNumber)return
+ if(!browserOnly){
+   // The page-load result is only a hint. A tab can sit idle for hours.
+   const fresh=await readVoiceConfig(signal,{retry:true,onRetry:()=>{
+     if(token===callNumber)showVoice('Retrying voice server…')
+   }})
+   if(token!==callNumber)return
+   config=fresh
+   if(!config)return end('Voqalize unavailable. Select browser voice or type below.')
+ }
  if(config&&!browserOnly){
+   showVoice('Connecting · Voqalize…')
    const {startVoice}=await import('./voice.js')
    if(token!==callNumber)return
    revision=0
-    const client=await startVoice({config,enableMic,signal:attempt.signal,lang:lang(),scenario:s,focus,onPlan:async p=>{
+    const client=await startVoice({config,enableMic,signal,lang:lang(),scenario:s,focus,onPlan:async p=>{
     if(token!==callNumber)return
      const turn=clearHostedTurn()
     if(p.revision!==revision||pending){sync();notify('The plan changed. Repeat that command.');return}
@@ -345,16 +356,24 @@ async function talk(enableMic=true,browserOnly=false){
    rec.start()
  }
  }catch(e){
+   if(token!==callNumber)return
+   if(e instanceof VoiceNotReady){
+     config=undefined
+     return end(e.message+'. You can still type below.')
+   }
     const why=/^Voqalize returned [0-9]{3}|^Voice (?:connection timed out|session request timed out|service could not be reached|connection ended before it was ready|session failed|service returned incomplete connection settings)$/.test(e.message)?e.message:'Voice unavailable. Check your connection'+(enableMic?' or microphone':'')
-   end(why+'. You can still type below.')
+   end(why.replace(/\.$/,'')+'. You can still type below.')
  }
 }
-$('mic').onclick=()=>talk()
+$('mic').onclick=()=>talk(true,config===null)
 $('useText').onclick=()=>useText()
 $('fallback').onclick=()=>talk(true,true)
 $('handsfree').onclick=()=>talk(false)
+const discovery=new AbortController()
 showVoice()
-const checkProvider=fetch('/api/health',{signal:AbortSignal.timeout(12000)}).then(r=>r.json()).then(d=>{config=d.voice;if(!active)showVoice()}).catch(()=>{})
+readVoiceConfig(discovery.signal).then(value=>{
+  if(!discovery.signal.aborted){config=value;showVoice()}
+}).catch(()=>{/* A deliberate start performs a fresh check, even if discovery failed. */})
 run(s)
 
 function showContext(){

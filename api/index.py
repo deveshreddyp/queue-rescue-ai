@@ -1,7 +1,7 @@
 """QueueRescue simulator API and the authenticated Voqalize callback."""
 import os
 import contextlib
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Response, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 from voqalize.sdk import (Brain, Action, AppEvent, AppEvents, SpeechChunk, SpeechEnd,
                            SpeechStart, SessionRejected, run_session)
@@ -88,7 +88,9 @@ async def voice(ws:WebSocket,session_id:str):
 
 
 @app.get('/api/health')
-def health():
+async def health(response: Response):
+    # Reach the running callback application even after an idle browser session.
+    response.headers['Cache-Control']='private, no-store, max-age=0'
     key=os.getenv('VOQALIZE_PUBLIC_KEY','')
     agent=os.getenv('VOQALIZE_AGENT_ID','')
     return dict(status='ok',synthetic=True,voice=dict(agent=agent,key=key)

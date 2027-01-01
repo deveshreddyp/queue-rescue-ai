@@ -9,8 +9,14 @@ const assert=require('node:assert/strict')
    p.setDefaultTimeout(15000)
    p.on('pageerror',e=>console.error(e))
    p.on('console',e=>{if(e.type()==='error'||/ICE Con|answer|gathering|datachannel/i.test(e.text()))console.log(e.text().slice(0,165))})
-   await p.route('**/api/health',r=>r.fulfill({json:{voice:{agent:'test',key:'pk_live_local'}}}))
+   let checks=0,dials=0
+   await p.route('**/api/health',r=>{
+     // Discovery succeeds. The first intentional call then hits a cold worker.
+     if(++checks===2)return r.fulfill({status:503,body:'starting'})
+     return r.fulfill({json:{status:'ok',synthetic:true,voice:{agent:'test',key:'pk_live_local'}}})
+   })
    await p.route('https://signal.voqalize.com/**',r=>{
+    dials++
     const opts=r.request().postDataJSON()
     assert.equal(opts.config.record,false)
     return r.fulfill({json:{webrtc_request_params:{endpoint:'http://127.0.0.1:8100/test-offer',headers:{Authorization:'Bearer test'}}}})
@@ -18,6 +24,7 @@ const assert=require('node:assert/strict')
    await p.route('**/test-offer',r=>r.fulfill({json:{type:'answer',sdp:'fixture',pc_id:'test'}}))
    await p.goto('http://127.0.0.1:8100')
    await p.waitForSelector('#rows .row')
+   await p.waitForFunction(()=>document.querySelector('#provider').textContent.includes('Voqalize'))
    await p.evaluate(()=>{
     window.turns=[]
     const AudioBase=window.Audio
@@ -55,6 +62,8 @@ const assert=require('node:assert/strict')
    await p.click(mic?'#mic':'#handsfree')
    try{
     await p.waitForFunction(()=>/Listening|Type to talk/.test(document.querySelector('#provider').textContent))
+    assert.equal(checks,3)
+    assert.equal(dials,1)
     await p.click('[data-id="120 min delay"]')
     await p.waitForFunction(()=>document.querySelector('#speech').textContent==='Sample turn.')
     assert.equal(await p.inputValue('#command'),'')

@@ -2,6 +2,7 @@ import {PipecatClient} from '@pipecat-ai/client-js'
 import {VoqalizeMediaManager,createVoqalizeTransport} from '@voqalize/client-transport'
 
 export async function startVoice({config,enableMic,lang,scenario,focus,signal,onPlan,onEnd,onReady,onNotice=()=>{}}){
+  signal.throwIfAborted()
   if (!config.key.startsWith('pk_live_')) throw Error('Missing publishable key')
   // Do not ask for recording or start a second session automatically.
   const settings=lang==='en'?{record:false}:{
@@ -21,13 +22,15 @@ export async function startVoice({config,enableMic,lang,scenario,focus,signal,on
   if(!response.ok){
     const body=await response.json().catch(()=>({}))
     const messages={
+      brain_unreachable:'The voice server could not be reached. Tap to retry.',
+      brain_disconnected:'The voice server disconnected. Tap to reconnect.',
       concurrency_limit:'Another call is active. Wait until it ends before retrying.',
       invalid_config:'The selected voice or language is unavailable.',
       origin_not_allowed:'This website is not allowed to start the voice agent.',
       agent_not_configured:'The voice agent is not configured.',
       recording_not_permitted:'Recording is unavailable.'
     }
-    const code=body.error?.code
+    const code=body?.error?.code
     // Only show recognised provider error codes, never arbitrary response contents.
     const known=Object.hasOwn(messages,code)
     throw Error('Voqalize returned '+response.status+(known?' · '+code+' · '+messages[code]:''))
