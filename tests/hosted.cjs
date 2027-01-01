@@ -12,7 +12,9 @@ const fs=require('node:fs')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,
   args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',
         '--use-file-for-fake-audio-capture='+wav+'%noloop']})
- const capture=process.env.DEMO==='yes'
+ // The manual duration test runs against production, with synthetic data only.
+ const checkCutoff=process.env.GITHUB_EVENT_NAME==='workflow_dispatch'||process.env.CHECK_CUTOFF==='yes'
+ const capture=process.env.DEMO==='yes'&&!checkCutoff
  if(capture)fs.mkdirSync('capture',{recursive:true})
  const page=await browser.newPage({viewport:{width:1400,height:960},deviceScaleFactor:capture?1.5:1})
  const shot=async id=>{
@@ -21,9 +23,22 @@ const fs=require('node:fs')
    await page.screenshot({path:'capture/'+id+'.png'})
  }
  const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
- let stage='boot'
+ let stage='boot',started,checkTime=0,dials=0
+ const at=async seconds=>{
+   if(!checkCutoff)return
+   const remaining=seconds*1000-(Date.now()-started)
+   if(remaining>0)await pause(remaining)
+   assert.match(await page.innerText('#provider'),/Listening · Voqalize/)
+ }
+ page.on('request',r=>{
+   if(r.method()==='POST'&&r.url().includes('sessions.connect')){
+     dials++
+     console.log('Call attempt',dials,'successful preflight',checkTime>0)
+   }
+ })
  // Only log fixed state labels. Never log signal headers or negotiation data.
  page.on('response',r=>{
+   if(r.url().endsWith('/api/health')&&r.ok())checkTime=Date.now()
    if(r.url().includes('sessions.connect'))console.log('Session response',r.status())
    if(r.url().includes('/webrtc'))console.log('WebRTC response',r.status())
  })
@@ -53,10 +68,13 @@ const fs=require('node:fs')
      await page.click('[data-do="close"]')
    }
    stage='WebRTC + bot-ready'
+   checkTime=0
+   const clicked=Date.now()
    await page.click('#mic')
    await page.waitForFunction(()=>document.querySelector('#provider').textContent.includes('Listening · Voqalize')||!!document.querySelector('#speech').textContent.match(/unavailable|returned|time[d] out|failed|ended/i),null,{timeout:45000})
    assert.match(await page.innerText('#provider'),/Listening · Voqalize/)
-   console.log('Bot ready')
+   started=Date.now()
+   console.log('Bot ready after',started-clicked,'ms. Health response after',checkTime-clicked,'ms')
    if(capture){
      await page.waitForFunction(()=>window.testPlayer?.srcObject,null,{timeout:4500})
      await page.evaluate(()=>{
@@ -103,17 +121,21 @@ const fs=require('node:fs')
      assert.match(await page.innerText('#provider'),/Listening · Voqalize/)
      await pause(650)
    }
+   await at(21)
    await typedTurn('Who needs a callback?', 'Callback: Patient 5')
+   await at(34)
    await typedTurn('Why?', 'eligible slots')
    await page.waitForSelector('#limit',{timeout:5000})
    assert.match(await page.innerText('dialog'),/#5/)
    await page.click('[data-do="close"]')
    console.log('Follow-up identified the same patient over Voqalize')
    stage='fixed-return cover search'
+   await at(47)
    await typedTurn('Find extra cover','12:30 PM')
    assert.match(await page.innerText('dialog'),/12:30–12:45 PM/)
    await shot('cover')
    await page.click('[data-do="close"]')
+   await at(58)
    await typedTurn('Try later', '1:00 PM')
    assert.match(await page.innerText('dialog'),/1:00–1:15 PM/)
    assert.match(await page.innerText('#incident'),/5 cover slots/)
@@ -121,6 +143,7 @@ const fs=require('node:fs')
    await page.click('[data-do="close"]')
    console.log('Negotiated 12:30 to 1:00 PM with no silent changes to staffing')
    stage='find latest return'
+   await at(69)
    await page.click('[data-id="Fit everyone"]')
    await page.waitForSelector('[data-do="try-window"]',{timeout:9000})
    assert.match(await page.innerText('dialog'),/1:45 PM/)
@@ -135,6 +158,7 @@ const fs=require('node:fs')
    await page.waitForFunction(()=>document.querySelector('#incident').textContent.includes('105 min'))
    await shot('preview')
    stage='comparison'
+   await at(81)
    await page.click('[data-id="Compare plans"]')
    await page.waitForSelector('dialog[open]',{timeout:9000})
    assert.match(await page.innerText('dialog'),/105 minutes/)
@@ -154,6 +178,27 @@ const fs=require('node:fs')
      await page.click('[data-do="messages"]')
      await page.selectOption('[data-lang="1"]','te')
      await shot('draft')
+   }
+   if(checkCutoff){
+     stage='late-session context'
+     await at(92)
+     await typedTurn('Explain patient 14','Patient 14, 3:15 PM')
+     await page.waitForSelector('#limit',{timeout:5000})
+     await page.click('[data-do="close"]')
+     await at(104)
+     await typedTurn('Who needs a callback?', 'All 18 visits fit. No callbacks remain.')
+     console.log('Updated preview still in sync at',Math.round((Date.now()-started)/1000),'seconds')
+     stage='two-minute cutoff'
+     await at(117)
+     await page.waitForFunction(()=>document.querySelector('#speech').textContent.includes('Voice stopped after two minutes'),null,{timeout:9000})
+     const duration=(Date.now()-started)/1000
+     assert.ok(duration>=119&&duration<=126)
+     assert.equal(await page.locator('#useText').isVisible(),false)
+     assert.equal(dials,1)
+     assert.ok(checkTime>=clicked&&checkTime<=started)
+     console.log('Single session stopped automatically at',duration,'seconds')
+     // Give the queued hang-up time to reach the service before closing Chrome.
+     await pause(2500)
    }
    stage='speech recognition'
    assert.ok(recognized)
